@@ -1,0 +1,39 @@
+/*-- scss:defaults --*/
+// Light colours. Neutral greys for the page, one green ramp for magnitude (light to dark)
+// and one orange accent that means "my pick". Text never uses the accent.
+$body-bg: #fdfdfc;
+$body-color: #262625;
+$link-color: #136b5c;
+$primary: #1f8a77;
+$secondary: #5c5c59;
+$border-color: #e3e3e0;
+$code-color: #262625;
+$code-bg: #f3f3f1;
+$navbar-bg: #fdfdfc;
+$navbar-fg: #171717;
+$navbar-hl: #136b5c;
+$sidebar-bg: #fdfdfc;
+$footer-bg: #fdfdfc;
+$callout-color-note: #1f8a77;
+$callout-color-warning: #c9501f;
+
+/*-- scss:rules --*/
+:root {
+  --sc-bg: #fdfdfc;
+  --sc-fg: #171717;
+  --sc-text: #262625;
+  --sc-fg-light: #5c5c59;
+  --sc-fg-lighter: #a3a3a0;
+  --sc-data: #1f8a77;
+  --sc-link: #136b5c;
+  --sc-pick: #eb6834;
+  --sc-up: #1a7f4b;
+  --sc-down: #c0392b;
+  --sc-h1: #d5f0ea; --sc-h2: #a6dccf; --sc-h3: #72c4b2; --sc-h4: #3fa994;
+  --sc-h5: #1f8a77; --sc-h6: #136b5c; --sc-h7: #0b4c42;
+  --sc-ink-low: #0b0b0b;
+  --sc-ink-high: #ffffff;
+  --sc-surface-2: #f3f3f1;
+  --sc-line: #e3e3e0;
+  --sc-muted: #767673;
+}

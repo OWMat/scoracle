@@ -1,0 +1,8 @@
+---
+title: Page not found
+subtitle: There is no page at this address. It may have moved, or the link is mistyped.
+---
+
+::: {.sc-buttons}
+[Home](index.qmd){.primary} [About the project](about.qmd)
+:::

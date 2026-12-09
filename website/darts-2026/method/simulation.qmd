@@ -1,0 +1,95 @@
+---
+title: Simulation and team
+subtitle: >-
+  Steps 5 and 6: from match probabilities to each player's chance per round, and from there
+  to expected points, the team and the captain.
+toc: true
+---
+
+## Playing the tournament many times
+
+A player's chance of reaching the quarter-final depends on whom they can meet in each
+round, and on whom those players can meet before that. Instead of writing all those paths
+out, I let the computer play the tournament:
+
+1. every match in the bracket is decided by a random number, weighted by the match
+   probability: a player with a 70% chance wins if the number is below 0.70;
+2. the winners go through to the next round, until there is a champion;
+3. this is repeated 100,000 times. If a player wins their quarter-final in 30,400 of them,
+   their probability is 30.4%.
+
+This is a Monte Carlo simulation. The random error shrinks with the square root of the
+number of runs: with 100,000 runs, a probability of 30% has a standard error of 0.15
+percentage points. A full run takes about ten minutes.
+
+{{< include ../_generated/figure-simulation-error.md >}}
+
+## Ratings that keep moving inside a simulated tournament
+
+During the real tournament the ratings are updated after every round. A qualifier who wins
+twice is probably better than I thought, and by round 3 the model rates them higher. A
+simulation with fixed ratings ignores that, and is therefore too sure about the favourites
+in the late rounds.
+
+So the ratings move inside every simulated tournament too. After each simulated match the
+winner gains what the Elo model gives for a World Championship win: 48 × (1 − the winner's
+expected score), times 0.75 for players rated 2000 or more. The loser is out and needs no
+update, and there is no margin of victory, because a simulated match has no score.
+
+I tested this on the majors in the test period, on the 358 matches in which both players
+had already played earlier in the same tournament. Ratings updated during the tournament
+predicted better than ratings frozen at its start: log loss 0.5895 against 0.5936, better in
+85% of bootstrap resamples. In the simulation it lowers the title chances of the favourites by several percentage
+points (for Luke Humphries from 37.6% to 32.2% in the forecast of 9 December 2026); in
+experiment 014, 18 or 19 of the 20 picks stayed the same.
+
+## An exact cross-check
+
+With fixed ratings, each player's chance per round can also be calculated exactly. Each
+part of the bracket holds who can come out of it and with what probability, and two
+neighbouring parts combine into one for the next round. That takes about 0.2 seconds for
+128 players and has no random error. The tests check that the simulation with fixed ratings
+agrees with this calculation. With moving ratings the exact method no longer works, because
+a player's strength in round 4 depends on how they got there.
+
+## Expected points
+
+The simulation gives, for every player, the probability of winning their match in each
+round. Multiplied by the Scorito points for that round and the player's category, and added
+up over the rounds, that is the player's expected points
+([how it works](index.qmd#what-the-game-rewards)). This is where the categories come in: a
+category F player with a 40% chance in round 1 can be worth more than a category A player
+with 90%, because the F win pays several times as much.
+
+## Choosing the team
+
+Scorito asks for a fixed number of players per category and sets no budget. The best team
+is then simply the players with the most expected points within each category. A game with
+a budget would turn the choice into an optimisation problem (an integer program).
+
+Two players in my team can meet each other. That costs nothing in expected points: each
+player's expected points already include every opponent in their path, teammates too.
+
+## The captain
+
+The captain's points count three times in rounds 1 to 4 and four times from the
+quarter-finals. Who the best captain is depends on which of my players are still in and whom
+they face, so it cannot be valued per player before the tournament. The simulation therefore
+plays the captain choice as well: in each simulated round the captain is the team player
+with the highest probability of winning that round's match × points for their category ×
+captain multiplier.
+
+During the real tournament I make the same choice before every round, with that round's
+odds included. Depending on the points table, a quarter to half of the team's points come
+from the captain.
+
+I also tried choosing the team by its simulated total including the captain, instead of by
+expected points. On a placeholder draw this gained at most 0.3%, within the noise of the
+simulation, and on the real draw nothing (−0.3 ± 5.8 points on 3,276), so I kept the
+simpler method (experiment 013).
+
+## During the tournament
+
+Played matches are entered as results. The simulation then plays only what is still open,
+the ratings include the real results, and fresh odds come in for the next round. From that
+run I take the captain for the next round.

@@ -1,0 +1,116 @@
+---
+title: Validation
+subtitle: >-
+  How I tested the rating model before using it, what the tests show, and what they cannot
+  show.
+toc: true
+---
+
+## Forecasts made with only the past
+
+A test only means something if the model could not have seen the answer. Elo makes this
+easy, because it learns one match at a time. I go through all matches in date order; for
+each match I first record the forecast from the current ratings, and only then let the
+result update them. Every test forecast therefore uses only results from before that match
+(walk-forward testing).
+
+The test period runs from 1 July 2025 to early November 2026: 8,029 tour-level matches, of
+which 887 at majors and the World Championship. Those 887 are closest to the tournament I
+forecast, so they are the main measure.
+
+To guard against a change that looks good by luck in one period, I also split the test
+period into six quarters and kept a change only if it helped in most of them
+(rolling-origin evaluation). This mattered at least once: a personal bonus for players who
+play better on stage than on the floor looked convincing on one holdout period and turned
+out to be noise across the six quarters (experiments 005 and 006).
+
+## The score
+
+Each forecast is scored by the log loss: minus the logarithm of the probability the model
+gave to the player who actually won, averaged over the $n$ matches,
+
+$$
+\text{log loss} = -\frac{1}{n} \sum_{j=1}^{n} \ln p_j ,
+$$ {#eq-log-loss}
+
+where $p_j$ is the probability given to the winner of match $j$ before it was played. Lower
+is better; a forecast of 50% for every match scores $\ln 2 = 0.693$. The log loss is
+minimised, on average, by stating the true probabilities, and it punishes confident
+mistakes hard: giving the eventual winner 10% costs 2.30, giving them 40% costs 0.92. That
+suits this use, because an overconfident model leads to bad picks.
+
+## Results
+
+Each released version, scored over the whole test period. The versions are rebuilt by
+switching the later additions off, and all numbers are recomputed from the data by one
+script.
+
+{{< include ../_generated/validation-versions.md >}}
+
+{{< include ../_generated/figure-log-loss.md >}}
+
+The plain Elo is set up the way most public darts ratings are: everyone starts at 1500,
+$K$ is 32 at majors and 24 elsewhere, and the forecast is Elo's own expected score. The
+largest steps came from the batch-fit starting ratings (v1.1) and from tuning the step
+sizes (v1).^[The earlier model card listed the plain Elo at 0.6439 and the gain at 0.028.
+That baseline turned the plain ratings into match probabilities through a conversion fitted
+on leg scores, which experiment 002 had shown to be worse. Measured against the plain Elo's
+own formula the gain is 0.022; I report the smaller figure.]
+
+## Is the difference real?
+
+A handful of surprising matches can move a mean log loss. To see how much of a difference
+is down to the particular matches in the test, I draw 887 matches at random from the 887,
+with replacement, compute the difference again, and repeat this 2,000 times (a bootstrap).
+
+{{< include ../_generated/validation-bootstrap.md >}}
+
+{{< include ../_generated/figure-bootstrap.md >}}
+
+The gain over a plain Elo, 0.022 with a 95% interval of 0.007 to 0.037, is clearly larger
+than the noise in the matches. The steps after the batch fit are small, and their intervals
+include zero; I kept them because they helped in 5 or 6 of the 6 quarters, which luck rarely
+produces, and because the lower $K$ for top players corrected an implausible ranking
+([ratings](ratings.qmd#step-size-by-event)).
+
+## Calibration
+
+A forecast of 70% should come true about 70% of the time. Over all 8,029 test matches, the
+favourites won within about one percentage point of the predicted probability in every
+band:
+
+{{< include ../_generated/validation-calibration.md >}}
+
+{{< include ../_generated/figure-calibration.md >}}
+
+I also checked whether making every forecast slightly more or less confident would score
+better. It would not: the best such adjustment gained at most 0.0004 (experiment 012).
+
+## Where the model is off
+
+- **Tour players against outsiders:** 69.9% predicted, 65.7% won (1,442 matches). The
+  correction on the [match probability page](match-probability.qmd#correction-for-tour-players-against-outsiders)
+  is there for this.
+- **The World Championship itself:** favourites were given 75.0% and won 70.1%. That is
+  one edition of 127 matches, with a margin of about 8 percentage points either way on the
+  observed rate, so it may have been a year with many upsets. The other long formats show
+  no consistent pattern.
+- **Recent form:** the player in better recent form wins about 2 percentage points more
+  often than the ratings say. Small, but consistent; a separate form term is a candidate for
+  the next version.
+- **Missing inputs:** the model has no three-dart averages (they need a paid data plan), and
+  knows nothing about injuries or who throws first.
+
+## What the tests cannot show
+
+I tried about forty variants on the same 16 months of data. Even with six periods, the best
+of many attempts looks a little better than it will be on new data, and the bootstrap
+measures the luck in the matches, not this selection effect. So I expect the real gain to be
+somewhat smaller than measured. The 2025/26 World Championship also lies inside the period I
+tuned on, so its score is slightly optimistic.
+
+For a clean answer I froze the model before the draw and fixed a test in advance: the
+2026/27 World Championship itself, reported on the
+[evaluation page](../evaluation.qmd#round-by-round) round by round. A second test I had
+planned, on the matches played between the freeze and the World Championship, was dropped
+before any of those matches was scored; their results only update the ratings.

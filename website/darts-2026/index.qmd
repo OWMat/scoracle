@@ -1,0 +1,28 @@
+---
+title: "Darts: PDC World Championship 2026/27"
+subtitle: >-
+  The forecast behind my Scorito entry: 128 players, 127 matches, 11 December 2026 to
+  3 January 2027.
+toc: false
+page-layout: full
+---
+
+In Scorito's darts game I select 20 players before the first match, with a fixed number
+from each category A to F, and a captain in every round whose points are multiplied. The
+forecast below gives each player's probability of winning a match in each round. The team
+follows from those probabilities and the points table; the [method](method/index.qmd)
+describes each step.
+
+{{< include _generated/summary.md >}}
+
+## Probability of winning each round
+
+Each cell is the share of 100,000 simulated tournaments in which the player wins their
+match in that round, as forecast before the first match. Values decrease from left to right
+because a player must win every earlier round first; the last column is the probability of
+winning the title. Hovering over a cell shows the value to one decimal. The figure above
+the table draws the same values as one line per player.
+
+{{< include _generated/heatmap.md >}}
+
+{{< include _generated/team.md >}}

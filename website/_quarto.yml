@@ -1,0 +1,108 @@
+# The Scoracle website (Quarto). Build it with `uv run python scripts/build_site.py`, which first
+# writes the data fragments into <event>/_generated/ and then runs Quarto.
+#
+# A new event: a folder <event>/ with its pages, one entry in the navbar menu, and one
+# sidebar block with the event's pages.
+project:
+  type: website
+  output-dir: _site # copied to ../site by scripts/build_site.py
+  # Only the .qmd pages; README files and the included fragments are not pages.
+  render:
+    - "**/*.qmd"
+  resources:
+    - assets/fonts/
+    - assets/social-card.png
+
+website:
+  title: Scoracle
+  description: Probabilistic forecasts for the Scorito prediction games, one event at a time.
+  favicon: assets/favicon.svg
+  # The address the site is published at (GitHub Pages). It makes the links in the
+  # 404 page and the image of the link preview absolute.
+  site-url: https://owmat.github.io/scoracle
+  # What a shared link shows in a chat or on LinkedIn: title, description and this image.
+  image: assets/social-card.png
+  open-graph: true
+  twitter-card: true
+  page-navigation: true
+  bread-crumbs: false
+  search:
+    location: navbar
+    type: overlay
+  navbar:
+    logo: assets/favicon.svg
+    title: Scoracle
+    left:
+      # One menu per season, one line per event; an event's own pages are in its sidebar.
+      # A new event: a line here. A new season: a second menu next to this one.
+      - text: Events 2026/27
+        menu:
+          - text: "Darts: PDC World Championship 2026/27"
+            href: darts-2026/index.qmd
+    right:
+      - text: About
+        href: about.qmd
+  sidebar:
+    - id: darts-2026
+      title: Darts 2026/27
+      # floating: the sidebar sits next to the text and both are centred in the window.
+      style: floating
+      contents:
+        # The way back from any page of the event to the list of events on the home page.
+        - text: "← All events"
+          href: index.qmd
+        # Three groups, in the order of the questions a visitor has: what is forecast, how
+        # it turned out, how it is made.
+        - section: Tournament
+          contents:
+            - text: Forecast
+              href: darts-2026/index.qmd
+            - darts-2026/bracket.qmd
+            - darts-2026/ratings.qmd
+        - section: Results
+          contents:
+            - darts-2026/how-it-went.qmd
+            - darts-2026/evaluation.qmd
+        - section: Method
+          contents:
+            - text: How it works
+              href: darts-2026/method/index.qmd
+            - darts-2026/method/ratings.qmd
+            - darts-2026/method/match-probability.qmd
+            - darts-2026/method/market-odds.qmd
+            - darts-2026/method/simulation.qmd
+            - darts-2026/method/validation.qmd
+            # The pages per experiment (method/experiments/) are reached from the table there.
+            - darts-2026/method/experiments.qmd
+            - darts-2026/method/model-card.qmd
+  page-footer:
+    left: "Scoracle · forecasts only; picks are entered in Scorito by hand"
+    right: "[Source code](https://github.com/OWMat/scoracle) · built with [Quarto](https://quarto.org)"
+
+format:
+  html:
+    theme:
+      light: [default, assets/light.scss, assets/scoracle.scss]
+      dark: [default, assets/dark.scss, assets/scoracle.scss]
+    respect-user-color-scheme: true
+    css: assets/fonts.css
+    include-after-body: assets/scoracle-js.html
+    html-math-method: katex
+    # Contents list at the top of the page, only on the long pages (toc: true there).
+    toc: false
+    toc-location: body
+    toc-title: Contents
+    toc-depth: 2
+    # No right-hand column: footnotes at the end of the page, and the text column wider.
+    reference-location: document
+    grid:
+      sidebar-width: 240px
+      body-width: 880px
+      margin-width: 0px
+    link-external-newwindow: true
+    anchor-sections: true
+    smooth-scroll: false
+
+crossref:
+  eq-prefix: Eq.
+  fig-prefix: Figure

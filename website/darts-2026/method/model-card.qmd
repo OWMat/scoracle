@@ -1,0 +1,8 @@
+---
+title: Model card
+subtitle: >-
+  The darts rating model on one page: what it does, how it was built, how good it is, and
+  where it can go wrong.
+---
+
+{{< include ../_generated/model-card.md >}}

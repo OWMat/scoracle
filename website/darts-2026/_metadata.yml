@@ -1,0 +1,2 @@
+# Applies to every page in this folder and below it.
+include-before-body: _event-label.html

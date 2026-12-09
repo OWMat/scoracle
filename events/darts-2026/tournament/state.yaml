@@ -1,0 +1,305 @@
+# Tournament state for the PDC World Championship 2026/27.
+# Edited by hand; read by `uv run python scripts/darts/darts_forecast.py` on every run.
+
+tournament_start: 2026-12-11
+
+# The draw: 128 player names in bracket order (1st plays 2nd, 3rd plays 4th, and the winners
+# of those two matches meet in round 2, ...). null = not drawn yet: the script then uses a
+# placeholder (today's top 128 of the Order of Merit, top 32 seeded, the rest drawn at random).
+# Draw as published on Wikipedia (fetch_darts_results.py --draw), 4 Dec 2026.
+draw:
+  - Luke Littler
+  - Christian Kist
+  - Maik Kuivenhoven
+  - Adam Sevada
+  - Joe Cullen
+  - Tommy Morris
+  - Scott Williams
+  - Jeffrey de Zwaan
+  - Chris Dobey
+  - Cor Dekker
+  - Ian White
+  - Kam Weng Cheng
+  - Kevin Doets
+  - Dawid Herberg
+  - Connor Scutt
+  - Carl Wilson
+  - James Wade
+  - Beau Greaves
+  - Gabriel Clemens
+  - Mal Cuming
+  - Cameron Menzies
+  - Jack Drayton
+  - Jeffrey de Graaf
+  - David Fidler
+  - Nathan Aspinall
+  - Jimmy van Schie
+  - Callan Rydz
+  - Kaya Baysal
+  - Rob Cross
+  - Derek Coulson
+  - Ricardo Pietreczko
+  - Daniel Klose
+  - Luke Humphries
+  - Owen Bates
+  - Bradley Brooks
+  - Paul Krohne
+  - William O'Connor
+  - Lihao Wen
+  - Ritchie Edhouse
+  - Darius Labanauskas
+  - Josh Rock
+  - Adam Gawlas
+  - James Hurrell
+  - Charlie Manby
+  - Jermaine Wattimena
+  - Jesus Salate
+  - Ricky Evans
+  - Darryl Pilgrim
+  - Jonny Clayton
+  - Joe Hunt
+  - Cristo Reyes
+  - Archie Self
+  - Andrew Gilding
+  - Lok Yin Lee
+  - Kim Huybrechts
+  - Haruki Muramatsu
+  - Martin Schindler
+  - Mario Vandenbogaerde
+  - Karel Sedláček
+  - David Munyua
+  - Krzysztof Ratajski
+  - Jim Long
+  - Sebastian Bialecki
+  - Christian Perez
+  - Gian van Veen
+  - Fred Krueger
+  - Peter Wright
+  - Henry Coates
+  - Daryl Gurney
+  - Andras Borbely
+  - Mensur Suljović
+  - Stef Kosters
+  - Danny Noppert
+  - Brayden Hall
+  - Justin Hood
+  - Daniel Larsson
+  - Gary Anderson
+  - Jurjen van der Velde
+  - Michael Smith
+  - Brody Klinge
+  - Ross Smith
+  - Rusty-Jake Rodriguez
+  - Rob Owen
+  - David Cameron
+  - Niels Zonneveld
+  - Gary Mawson
+  - Madars Razma
+  - Paolo Nebrida
+  - Stephen Bunting
+  - Motomu Sakai
+  - Lukas Wenig
+  - Vicky Pruim
+  - Dirk van Duijvenbode
+  - Rudie Van Staden
+  - Raymond van Barneveld
+  - Gemma Hayter
+  - Gerwyn Price
+  - Raymond Smith
+  - Alan Soutar
+  - Alexander Merkx
+  - Niko Springer
+  - Tom Bissell
+  - Brendan Dolan
+  - Ryuta Arihara
+  - Ryan Searle
+  - Tom Sykes
+  - Mickey Mansell
+  - Cam Crabtree
+  - Luke Woodhouse
+  - Ben Robb
+  - Richard Veenstra
+  - Man Lok Leung
+  - Michael van Gerwen
+  - Jose Marques
+  - Keane Barry
+  - Fallon Sherrock
+  - Ryan Joyce
+  - Leon Weber
+  - Mike De Decker
+  - Nitin Kumar
+  - Wessel Nijman
+  - Jamai van den Herik
+  - Max Hopp
+  - Greg Ritchie
+  - Damon Heta
+  - Anton Ostlund
+  - Dave Chisnall
+  - Lisa Ashton
+
+# Scorito's categories, typed over from the app on 4 Dec 2026 (Scorito writes 'R. Smith' for
+# both Ross Smith, B, and Raymond Smith, F).
+categories:
+  # A
+  Luke Littler: A
+  Luke Humphries: A
+  Gian van Veen: A
+  Gerwyn Price: A
+  Michael van Gerwen: A
+  # B
+  Kevin Doets: B
+  James Wade: B
+  Nathan Aspinall: B
+  Jonny Clayton: B
+  Gary Anderson: B
+  Ross Smith: B
+  Stephen Bunting: B
+  Wessel Nijman: B
+  # C
+  Chris Dobey: C
+  Josh Rock: C
+  Jermaine Wattimena: C
+  Martin Schindler: C
+  Krzysztof Ratajski: C
+  Danny Noppert: C
+  Ryan Searle: C
+  Luke Woodhouse: C
+  # D
+  Joe Cullen: D
+  Cameron Menzies: D
+  Rob Cross: D
+  William O'Connor: D
+  Andrew Gilding: D
+  Daryl Gurney: D
+  Niels Zonneveld: D
+  Dirk van Duijvenbode: D
+  Niko Springer: D
+  Tom Sykes: D
+  Ryan Joyce: D
+  Damon Heta: D
+  Dave Chisnall: D
+  # E
+  Christian Kist: E
+  Maik Kuivenhoven: E
+  Tommy Morris: E
+  Scott Williams: E
+  Ian White: E
+  Connor Scutt: E
+  Beau Greaves: E
+  Gabriel Clemens: E
+  Jeffrey de Graaf: E
+  Jimmy van Schie: E
+  Callan Rydz: E
+  Ricardo Pietreczko: E
+  Owen Bates: E
+  Bradley Brooks: E
+  Ritchie Edhouse: E
+  Darius Labanauskas: E
+  Adam Gawlas: E
+  James Hurrell: E
+  Charlie Manby: E
+  Ricky Evans: E
+  Darryl Pilgrim: E
+  Joe Hunt: E
+  Cristo Reyes: E
+  Archie Self: E
+  Kim Huybrechts: E
+  Mario Vandenbogaerde: E
+  Karel Sedláček: E
+  Jim Long: E
+  Sebastian Bialecki: E
+  Peter Wright: E
+  Henry Coates: E
+  Mensur Suljović: E
+  Justin Hood: E
+  Jurjen van der Velde: E
+  Michael Smith: E
+  Rob Owen: E
+  Madars Razma: E
+  Lukas Wenig: E
+  Raymond van Barneveld: E
+  Alan Soutar: E
+  Alexander Merkx: E
+  Tom Bissell: E
+  Brendan Dolan: E
+  Mickey Mansell: E
+  Richard Veenstra: E
+  Keane Barry: E
+  Mike De Decker: E
+  Max Hopp: E
+  # F
+  Adam Sevada: F
+  Jeffrey de Zwaan: F
+  Cor Dekker: F
+  Kam Weng Cheng: F
+  Dawid Herberg: F
+  Carl Wilson: F
+  Mal Cuming: F
+  Jack Drayton: F
+  David Fidler: F
+  Kaya Baysal: F
+  Derek Coulson: F
+  Daniel Klose: F
+  Paul Krohne: F
+  Lihao Wen: F
+  Jesus Salate: F
+  Lok Yin Lee: F
+  Haruki Muramatsu: F
+  David Munyua: F
+  Christian Perez: F
+  Fred Krueger: F
+  Andras Borbely: F
+  Stef Kosters: F
+  Brayden Hall: F
+  Daniel Larsson: F
+  Brody Klinge: F
+  Rusty-Jake Rodriguez: F
+  David Cameron: F
+  Gary Mawson: F
+  Paolo Nebrida: F
+  Motomu Sakai: F
+  Vicky Pruim: F
+  Rudie Van Staden: F
+  Gemma Hayter: F
+  Raymond Smith: F
+  Ryuta Arihara: F
+  Cam Crabtree: F
+  Ben Robb: F
+  Man Lok Leung: F
+  Jose Marques: F
+  Fallon Sherrock: F
+  Leon Weber: F
+  Nitin Kumar: F
+  Jamai van den Herik: F
+  Greg Ritchie: F
+  Anton Ostlund: F
+  Lisa Ashton: F
+
+# Withdrawals before the tournament, e.g.
+#   - {out: Player Name, replaced_by: Other Name}
+replacements: []
+
+# Other spellings of a player in our database, as `Name in the draw: Name in the database`.
+# The draw, results and odds keep the first name; the rating comes from the second.
+aliases:
+  David Cameron: Dave Cameron
+
+# Results are not kept here: they are in results.csv in this folder, written by
+# scripts/darts/fetch_darts_results.py (Wikipedia) and scripts/darts/darts_result.py (by hand).
+
+# Our Scorito team once it's entered (20 names). null = the script proposes a team.
+my_team: null
+
+# The captain we chose per round, filled in as we go, e.g. {R1: Player Name, R2: Other Name}.
+# The forecast of the team total counts these captains for those rounds.
+captains: {}
+
+# What Scorito shows for my team after each round, typed over from the game: my total, my
+# place in the general ranking and the number of teams in it. Only shown on the website
+# ("How it went"); a rebuild of the site is enough, the forecast does not use it. E.g.
+#   R1: {points_total: 310, place: 9400, teams: 46200}
+#   R2: {points_total: 680, place: 4100, teams: 46200}
+scorito: {}
+
+# Weight of bookmaker odds against the model (0 = model only, 1 = odds only).
+market_weight: 0.7

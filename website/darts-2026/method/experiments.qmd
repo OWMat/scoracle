@@ -1,0 +1,65 @@
+---
+title: Experiments
+subtitle: >-
+  Every change to the darts model started as an experiment with its hypothesis and test
+  written down before running it. Most ideas were rejected.
+---
+
+## Procedure
+
+Each experiment states its hypothesis and the measurement that will decide it before
+anything is run. The criterion is the walk-forward log loss on majors and the World
+Championship ([validation](validation.qmd)); from experiment 006 onward a change also has to
+help in most of the six test quarters. The outcome is one of four: *promoted* into the
+model, *parked* as a candidate for a later version, *dropped*, or *recorded* when the
+experiment was a review rather than a proposed change. Failed experiments are kept: a
+documented negative result prevents the same idea from being tried again unnoticed.
+
+## All experiments
+
+{{< include ../_generated/figure-version-steps.md >}}
+
+One tile per experiment, with its decision; a tile opens the write-up.
+
+{{< include ../_generated/experiment-tiles.md >}}
+
+Each number links to the full write-up: the question, the method, the results and the
+decision, as recorded when the experiment ran. Each result is given as measured in that
+experiment, with the test it used. Most use the
+average log loss on majors and the World Championship over the six test quarters; the
+first experiments used a single holdout period or one tournament. Numbers are comparable
+within a row, not always between rows.
+
+| # | Question | Result | Decision |
+|---|---|---|---|
+| [001](experiments/001-elo-player-pools.qmd) | Do separate player pools distort the ratings? | Without the Women's Series, the log loss on the 2025/26 World Championship fell from 0.709 to 0.597 | Promoted |
+| [002](experiments/002-elo-settings.qmd) | Which step sizes, and is the model overconfident? | $K$ = 8 for minor events and the leg scale fitted on match winners: 0.6369 → 0.6293 on the holdout period | Partly promoted |
+| [003](experiments/003-recency-history-wc-weight.qmd) | Do recency weighting, longer history or extra World Championship weight help? | Elo already leans on recent results; more than one year of history does not help. Found and fixed a leak in the order of same-day matches | Dropped |
+| [004](experiments/004-inactivity-opponents-majors.qmd) | Inactivity decline, opponent experience, a higher $K$ at majors? | Decline and $K$ = 48 at majors: 0.6414 → 0.6354 on the holdout, majors and World Championship | Partly promoted |
+| [005](experiments/005-stage-vs-floor.qmd) | Do some players perform better on stage than on the floor? | Tuning and holdout period disagree; the offsets mostly track overall strength | Dropped (in 006) |
+| [006](experiments/006-stage-conversion.qmd) | Rolling-origin test; stage conversion; data errors | The stage ideas fail across quarters; an amateur event was removed from the majors | Dropped; fixes promoted |
+| [007](experiments/007-pool-scales.qmd) | Can a batch fit put tour players and amateurs on one scale? | Bradley–Terry starting ratings: 0.6352 → 0.6272, better in 5 of 6 quarters; Ricky Evans from rank 284 to around 100 | Promoted → v1.1 |
+| [008](experiments/008-margin-of-victory.qmd) | Does the margin of victory carry information? | A 6–0 counts more than a 6–5: 0.6271 → 0.6223, better in 6 of 6 quarters | Promoted → v1.2 |
+| [009](experiments/009-elite-k.qmd) | Should top players move less per result? | 0.75 × $K$ from a rating of 2000: 0.6223 → 0.6200, better in 5 of 6 quarters | Promoted → v1.3 |
+| [010](experiments/010-longer-history.qmd) | Does one more year of history help? | No robust gain; a longer batch fit overrates tour players against qualifiers | Dropped |
+| [011](experiments/011-inactivity-revisited.qmd) | Is the inactivity decline too harsh? | Too harsh only after breaks of 180 days or more (48 matches); a gentler form gains 0.001 to 0.002 | Parked for the next version |
+| [012](experiments/012-model-review.qmd) | Is the model sound? A review | Calibrated within about one point on 8,029 matches; weak spots at World Championship favourites (one edition) and a small unused form effect | Recorded |
+| [013](experiments/013-captain-aware-team.qmd) | Should the team be chosen with the captain in mind? | A search over team swaps gains at most 0.3% on fresh simulations on the placeholder draw, and nothing on the real draw (−0.3 ± 5.8 points on 3,276) | Parked |
+| [014](experiments/014-ratings-move-during-tournament.qmd) | Should ratings move inside a simulated tournament? | On 358 later-round matches at majors: 0.5936 → 0.5895, better in 85% of resamples; title chances less extreme, picks nearly unchanged | Promoted |
+| [015](experiments/015-margin-removal.qmd) | How should the bookmaker's margin be removed from the odds? | No darts odds with results to test on; published comparisons favour Shin's method over normalisation. On 13 priced matches it lowers outsiders at 12% to 24% by 1.3 to 1.8 points. On the real round 1 prices it changes one pick and the round 1 captain, both through one match priced by one bookmaker | Promoted (judgement call) |
+
+Experiments 001 to 006 ran before a data audit removed 302 duplicate matches; the settings
+they adopted were rechecked on the clean data before version 1 was frozen. The released
+versions are compared on one common test on the [validation page](validation.qmd#results).
+
+## Summary
+
+Of the fifteen experiments, six were promoted in full and two in part; experiment 006
+rejected its own proposal but led to data fixes; three were dropped, two were parked, and
+one was a review. Across them about forty variants were evaluated.
+
+## Version history
+
+The released versions and their git tags are listed in the
+[model card](model-card.qmd#versions). Version 1.3.1 is frozen for the 2026/27 World
+Championship. Any later change requires a new experiment, a version bump and a new tag.

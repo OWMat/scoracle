@@ -1,0 +1,474 @@
+/*-- scss:defaults --*/
+// Shared by the light and the dark theme; the colours come from light.scss / dark.scss.
+// Text in a serif (Source Serif 4), interface, tables and figures in a sans (Inter).
+$font-family-sans-serif: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+$font-family-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+$font-family-monospace: "JetBrains Mono", ui-monospace, Consolas, monospace;
+$font-family-base: $font-family-serif;
+$headings-font-family: $font-family-sans-serif;
+$headings-font-weight: 650;
+$font-size-root: 17px;
+$line-height-base: 1.6;
+$navbar-font-family: $font-family-sans-serif;
+$toc-font-size: 0.82rem;
+$sidebar-font-size: 0.86rem;
+$sidebar-font-size-section: 0.86rem;
+$border-radius: 6px;
+$enable-shadows: false;
+
+/*-- scss:rules --*/
+:root { --sc-font-ui: #{$font-family-sans-serif}; }
+
+body { background: var(--sc-bg); font-feature-settings: "kern", "liga"; }
+
+// --- the frame: navbar, sidebar, table of contents, footer: all sans ---------------------
+.navbar, .sidebar, #TOC, #quarto-margin-sidebar, .nav-footer, .quarto-title-meta,
+.dropdown-menu, figcaption, .sc-note, .sc-key, .sc-legend, .sc-filters, .callout-title-container,
+.sc-eyebrow, .sc-cards, .sc-tiles, table, .aside, .column-margin, .footnotes,
+.margin-aside, .sidebar-title, .page-navigation, .quarto-search {
+  font-family: var(--sc-font-ui);
+}
+.navbar { border-bottom: 1px solid var(--sc-line); box-shadow: none; }
+.navbar-brand .navbar-title { font-weight: 680; letter-spacing: -0.01em; }
+.navbar-logo { max-height: 22px; }
+.nav-footer { border-top: 1px solid var(--sc-line); font-size: 0.8rem; color: var(--sc-muted); }
+// Sidebar: one group per part of the event, a quiet header above each, generous spacing,
+// and the current page marked with a tinted background and a bar in the data colour.
+#quarto-sidebar { border-right: 1px solid var(--sc-line); padding: 1.6rem 0.9rem 2rem 0.6rem; }
+#quarto-sidebar .sidebar-menu-container > ul > li.sidebar-item-section { margin-bottom: 1.3rem; }
+// Top-level sections are small headings; a section inside one (Experiments) is a normal link
+// with an arrow that folds its pages open.
+#quarto-sidebar .sidebar-menu-container > ul > li.sidebar-item-section > .sidebar-item-container
+  .sidebar-item-text {
+  font-size: 0.7rem; font-weight: 650; text-transform: uppercase; letter-spacing: .08em;
+  color: var(--sc-muted); padding: 0 0.7rem 0.45rem; pointer-events: none; }
+#quarto-sidebar .sidebar-menu-container > ul > li.sidebar-item-section > .sidebar-item-container
+  .bi-chevron-right { display: none; }
+#quarto-sidebar .sidebar-section .sidebar-item-section > .sidebar-item-container {
+  display: flex; align-items: center; }
+#quarto-sidebar .sidebar-section .sidebar-item-section .sidebar-item-toggle {
+  padding: 0 0.6rem; color: var(--sc-muted); }
+#quarto-sidebar .sidebar-section .sidebar-section .sidebar-link {
+  padding-left: 1.4rem; font-size: 0.82rem; }
+#quarto-sidebar .sidebar-section { padding: 0; margin: 0; }
+#quarto-sidebar .sidebar-section .sidebar-item { margin: 1px 0; }
+#quarto-sidebar .sidebar-section .sidebar-link { display: block; width: 100%;
+  padding: 0.36rem 0.7rem; border-radius: 6px; font-size: 0.88rem; line-height: 1.35;
+  color: var(--sc-fg-light); text-decoration: none; }
+#quarto-sidebar .sidebar-section .sidebar-link:hover { background: var(--sc-surface-2);
+  color: var(--sc-fg); }
+#quarto-sidebar .sidebar-section .sidebar-link.active { background: var(--sc-surface-2);
+  color: var(--sc-fg); font-weight: 600; box-shadow: inset 3px 0 0 var(--sc-data); }
+
+// --- type ------------------------------------------------------------------------------------
+h1, h2, h3, h4, .title { color: var(--sc-fg); letter-spacing: -0.015em; }
+h1.title { font-size: 2.1rem; font-weight: 700; letter-spacing: -0.03em; }
+h2 { font-size: 1.4rem; margin-top: 2.2rem; border-bottom: none; }
+h3 { font-size: 1.1rem; margin-top: 1.6rem; }
+.subtitle.lead, p.subtitle { font-family: $font-family-serif; font-size: 1.15rem;
+  color: var(--sc-fg-light); line-height: 1.5; }
+.quarto-title-block .quarto-title-banner { background: none; }
+a { text-underline-offset: 2px; text-decoration-thickness: 1px; }
+.katex { font-size: 1.05em; }
+.katex-display { margin: 1.1em 0; overflow-x: auto; overflow-y: hidden; padding: 0.2em 0; }
+// The definitions under an equation ("where ..."): slightly smaller, in a hanging list.
+.symbols { font-size: 0.93em; color: var(--sc-fg-light); margin: -0.4em 0 1.2em 1.4em; }
+.symbols p { margin: 0.15em 0; }
+
+// Margin notes, footnotes in the margin.
+.column-margin, .margin-aside, #quarto-margin-sidebar .footnote-back, .aside {
+  font-size: 0.8rem; line-height: 1.45; color: var(--sc-fg-light);
+}
+.column-margin p, .aside p { margin-bottom: 0.5em; }
+
+// Judgement calls and other callouts: quiet, a coloured rule on the left.
+div.callout { border-left-width: 3px !important; box-shadow: none; }
+div.callout.callout-style-simple { padding: 0.3em 0.9em; }
+.callout.judgement { border-left-color: var(--sc-pick) !important; }
+.callout.judgement .callout-icon::before { filter: grayscale(1); }
+
+// Tables written in Markdown (method pages).
+table.table { font-size: 0.86rem; font-variant-numeric: tabular-nums; }
+table.table thead th { font-size: 0.75rem; text-transform: uppercase; letter-spacing: .04em;
+  color: var(--sc-muted); font-weight: 600; border-bottom: 1px solid var(--sc-line); }
+table.table td, table.table th { border-color: var(--sc-line); }
+// Quarto lets links break between any two letters; in a narrow column that stacks "001"
+// one digit per line. Links in tables break only at spaces.
+table.table a { word-break: normal; white-space: nowrap; }
+
+// --- home page ---------------------------------------------------------------------------------
+.sc-hero { padding: 1.8rem 0 0.6rem; }
+.sc-hero h1 { font-size: 2.8rem; line-height: 1.05; margin: 0 0 0.4em; letter-spacing: -0.04em;
+  border: 0; }
+.sc-hero p { font-size: 1.2rem; line-height: 1.5; color: var(--sc-fg-light); }
+// Home page: the introduction and everything below share one centred reading width.
+// Quarto's grid keeps margin columns on the left only, which put the column off-centre;
+// spanning the whole grid and centring it there puts it in the middle of the window.
+.sc-home main.content { grid-column: screen-start-inset / screen-end-inset; max-width: 46rem;
+  margin-left: auto; margin-right: auto; }
+.sc-eyebrow { font-size: 0.72rem; font-weight: 650; text-transform: uppercase;
+  letter-spacing: .08em; color: var(--sc-muted); margin: 2.8rem 0 -1.2rem; }
+.sc-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 1rem; margin: 1.4rem 0; }
+.sc-card { border: 1px solid var(--sc-line); border-radius: 10px; padding: 1rem 1.1rem;
+  font-size: 0.9rem; line-height: 1.5; }
+.sc-card b { display: block; font-size: 1rem; color: var(--sc-fg); margin-bottom: 0.3em; }
+.sc-card .status { font-size: 0.68rem; font-weight: 650; text-transform: uppercase;
+  letter-spacing: .07em; color: var(--sc-muted); }
+.sc-card .status.live { color: var(--sc-data); }
+.sc-card p { margin: 0.3em 0; }
+a.sc-card { color: inherit; text-decoration: none; display: block; }
+a.sc-card:hover { border-color: var(--sc-data); }
+.sc-plain .sc-card { border: 0; border-top: 2px solid var(--sc-fg); border-radius: 0;
+  padding: 0.8rem 0 0; }
+.sc-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin: 1rem 0; font-family: var(--sc-font-ui); }
+.sc-buttons a { border: 1px solid var(--sc-fg-lighter); border-radius: 8px; padding: 6px 14px;
+  font-weight: 600; font-size: 0.9rem; color: var(--sc-fg); text-decoration: none; }
+.sc-buttons a:hover { background: var(--sc-surface-2); }
+.sc-buttons a.primary { background: var(--sc-h6); border-color: var(--sc-h6); color: var(--sc-bg); }
+
+// --- figures -----------------------------------------------------------------------------------
+.sc-figure { margin: 1.6rem 0; }
+.sc-figure figcaption { font-size: 0.8rem; color: var(--sc-fg-light); margin-top: 0.4rem;
+  line-height: 1.45; }
+svg.sc-fig { width: 100%; height: auto; max-width: 760px; overflow: visible; display: block; }
+svg.sc-fig text { fill: var(--sc-fg-light); }
+svg.sc-fig .tick { font-size: 11px; fill: var(--sc-muted); font-variant-numeric: tabular-nums; }
+svg.sc-fig .axis { font-size: 12px; fill: var(--sc-fg-light); }
+svg.sc-fig .label { font-size: 12px; fill: var(--sc-text); }
+svg.sc-fig .note { font-size: 11px; fill: var(--sc-muted); font-style: italic; }
+svg.sc-fig .grid { stroke: var(--sc-line); stroke-width: 1; }
+svg.sc-fig .zero, svg.sc-fig .diagonal { stroke: var(--sc-fg-lighter); stroke-width: 1;
+  stroke-dasharray: 4 3; }
+svg.sc-fig .whisker, svg.sc-fig .link { stroke: var(--sc-data); stroke-width: 2; }
+svg.sc-fig .link { stroke: var(--sc-fg-lighter); }
+svg.sc-fig .dot { fill: var(--sc-data); }
+svg.sc-fig .dot-hollow { fill: var(--sc-bg); stroke: var(--sc-data); stroke-width: 2; }
+
+// --- data components (from the MkDocs site) ----------------------------------------------------
+.sc-note { font-size: 0.78rem; color: var(--sc-muted); margin: 0.4em 0 1.2em; }
+.sc-scroll { overflow-x: auto; padding-bottom: 4px; }
+.sc-cat { color: var(--sc-muted); font-size: 0.72rem; }
+.sc-tag { font-size: 0.66rem; color: var(--sc-muted); border: 1px solid var(--sc-line);
+  border-radius: 4px; padding: 0 5px; margin-left: 6px; white-space: nowrap; }
+.sc-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%;
+  background: var(--sc-pick); margin-right: 6px; }
+.sc-bar { display: inline-block; height: 8px; border-radius: 0 4px 4px 0;
+  background: var(--sc-data); vertical-align: middle; }
+td.sc-barcell { width: 140px; } td.sc-barcell.wide { width: 240px; }
+
+table.sc-table { border-collapse: collapse; font-size: 0.82rem; font-variant-numeric: tabular-nums;
+  margin: 0; }
+.sc-table th, .sc-table td { padding: 5px 10px; text-align: right; white-space: nowrap; }
+.sc-table th { color: var(--sc-muted); font-weight: 600; font-size: 0.7rem;
+  text-transform: uppercase; letter-spacing: .04em; border-bottom: 1px solid var(--sc-line); }
+.sc-table td.name, .sc-table th.name { text-align: left; }
+.sc-table tbody tr { border-bottom: 1px solid var(--sc-line); }
+.sc-table tbody tr:hover { background: var(--sc-surface-2); }
+.sc-table td.rank { color: var(--sc-muted); }
+.sc-table td.strong { font-weight: 650; }
+.sc-table .move { display: inline-block; min-width: 3.2em; }
+.sc-table .move.none { color: var(--sc-muted); }
+.sc-table .move .up { color: var(--sc-up); }
+.sc-table .move .down { color: var(--sc-down); }
+
+.sc-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px;
+  margin: 14px 0; }
+.sc-tile { border: 1px solid var(--sc-line); border-radius: 10px; padding: 12px 16px; }
+.sc-tile b { display: block; font-size: 1.65rem; line-height: 1.2; font-weight: 680;
+  letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: var(--sc-fg); }
+.sc-tile span { font-size: 0.78rem; color: var(--sc-muted); }
+
+.sc-heat th, .sc-heat td { padding: 4px 9px; }
+// Every round column equally wide: a long header (Quarter-finals) breaks at its hyphen.
+.sc-heat th:not(.name):not(:nth-child(2)) { width: 92px; white-space: normal; text-align: center;
+  vertical-align: bottom; line-height: 1.25; }
+.sc-heat td.cell { width: 64px; text-align: center; border: 2px solid var(--sc-bg);
+  border-radius: 6px; color: var(--sc-ink-low); }
+.sc-heat td.heat0 { color: var(--sc-muted); }
+.sc-heat td.heat1 { background: var(--sc-h1); } .sc-heat td.heat2 { background: var(--sc-h2); }
+.sc-heat td.heat3 { background: var(--sc-h3); } .sc-heat td.heat4 { background: var(--sc-h4); }
+.sc-heat td.heat5 { background: var(--sc-h5); } .sc-heat td.heat6 { background: var(--sc-h6); }
+.sc-heat td.heat7 { background: var(--sc-h7); }
+.sc-heat td.heat5, .sc-heat td.heat6, .sc-heat td.heat7 { color: var(--sc-ink-high); }
+.sc-heat tbody tr:hover { background: none; }
+.sc-heat tbody tr:hover td.name { font-weight: 700; }
+.sc-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px;
+  font-size: 0.78rem; color: var(--sc-fg-light); margin: 8px 0; }
+.sc-legend i { display: inline-block; width: 26px; height: 14px; border-radius: 3px;
+  margin-right: 4px; vertical-align: -2px; }
+.sc-filters { display: flex; gap: 8px; margin: 12px 0; flex-wrap: wrap; align-items: center; }
+.sc-filters button { font: inherit; font-size: 0.82rem; padding: 4px 14px; border-radius: 16px;
+  border: 1px solid var(--sc-line); background: transparent; color: var(--sc-fg); cursor: pointer; }
+.sc-filters button[aria-pressed="true"] { border-color: var(--sc-data);
+  box-shadow: 0 0 0 1px var(--sc-data); font-weight: 600; }
+.sc-filters input { font: inherit; font-size: 0.82rem; padding: 4px 12px; border-radius: 16px;
+  border: 1px solid var(--sc-line); background: var(--sc-bg); color: var(--sc-fg);
+  min-width: 200px; }
+
+// Bracket: every match sits in a cell of equal height; the lines between rounds are drawn on
+// the cells: a stub out of each match, joined per pair, and a stub into the next round.
+// The rounds share the width of the page, down to 780px in total; narrower screens scroll.
+.sc-bracket { display: flex; min-width: 780px; font-family: var(--sc-font-ui); }
+.sc-round { display: flex; flex-direction: column; flex: 1 1 0; min-width: 0; max-width: 240px; }
+.sc-round-names { display: flex; min-width: 780px; margin-bottom: 4px;
+  font-family: var(--sc-font-ui); }
+.sc-round-names span { flex: 1 1 0; max-width: 240px; padding: 0 12px; font-size: 0.7rem; font-weight: 600;
+  color: var(--sc-muted); text-transform: uppercase; letter-spacing: .04em; }
+.sc-cell { flex: 1; display: flex; align-items: center; position: relative; padding: 4px 12px; }
+.sc-round:not(:last-child) .sc-cell::after { content: ""; position: absolute; right: 0;
+  width: 12px; height: 50%; border-right: 1px solid var(--sc-fg-lighter); }
+.sc-round:not(:last-child) .sc-cell:nth-child(odd)::after { top: 50%;
+  border-top: 1px solid var(--sc-fg-lighter); border-top-right-radius: 5px; }
+.sc-round:not(:last-child) .sc-cell:nth-child(even)::after { top: 0;
+  border-bottom: 1px solid var(--sc-fg-lighter); border-bottom-right-radius: 5px; }
+.sc-round:not(:first-child) .sc-cell::before { content: ""; position: absolute; left: 0;
+  top: 50%; width: 12px; border-top: 1px solid var(--sc-fg-lighter); }
+.sc-match { flex: 1; min-width: 0; border: 1px solid var(--sc-line); border-radius: 7px;
+  overflow: hidden; background: var(--sc-bg); }
+.sc-slot { display: flex; align-items: center; gap: 4px; padding: 2px 8px; font-size: 0.76rem;
+  min-height: 25px; border-left: 3px solid transparent; }
+.sc-slot + .sc-slot { border-top: 1px solid var(--sc-line); }
+.sc-slot .who { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sc-slot .num { font-variant-numeric: tabular-nums; color: var(--sc-fg-light); }
+.sc-slot.pick { border-left-color: var(--sc-pick); background: var(--sc-surface-2); }
+.sc-slot.won .who, .sc-slot.won .num { font-weight: 700; color: var(--sc-fg); }
+.sc-slot.lost .who, .sc-slot.lost .num { color: var(--sc-muted); }
+.sc-slot.likely .who { color: var(--sc-muted); font-style: italic; }
+.sc-slot.trace { outline: 2px solid var(--sc-data); outline-offset: -2px; }
+a.sc-section { display: block; color: inherit; text-decoration: none; }
+a.sc-section:hover { border-color: var(--sc-data); }
+.sc-section-title { font-size: 0.66rem; font-weight: 650; text-transform: uppercase;
+  letter-spacing: .05em; color: var(--sc-muted); padding: 3px 8px 2px 11px;
+  border-bottom: 1px solid var(--sc-line); }
+.sc-key { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.78rem;
+  color: var(--sc-fg-light); margin: 10px 0; }
+
+@media (max-width: 576px) {
+  .sc-hero h1 { font-size: 2.1rem; }
+  h1.title { font-size: 1.7rem; }
+}
+
+// Contents list at the top of a long page: compact, two columns, no bullets.
+main nav#TOC { font-family: var(--sc-font-ui); font-size: 0.82rem; border-left: 2px solid var(--sc-line);
+  padding: 0.1rem 0 0.1rem 1rem; margin: 1.2rem 0 2rem; }
+main nav#TOC h2 { font-size: 0.68rem; font-weight: 650; text-transform: uppercase;
+  letter-spacing: .07em; color: var(--sc-muted); margin: 0 0 0.4rem; border: 0; }
+main nav#TOC > ul { list-style: none; padding: 0; margin: 0; columns: 2; column-gap: 2rem; }
+main nav#TOC li { margin: 0 0 0.25rem; break-inside: avoid; }
+main nav#TOC a { text-decoration: none; color: var(--sc-fg-light); border: 0; padding: 0; }
+main nav#TOC a:hover { color: var(--sc-link); }
+@media (max-width: 576px) { main nav#TOC > ul { columns: 1; } }
+
+// The pipeline diagram on "How it works".
+.sc-pipeline svg.sc-fig { max-width: 100%; }
+svg.sc-fig .box { fill: var(--sc-surface-2); stroke: var(--sc-line); stroke-width: 1; }
+svg.sc-fig .box-model { fill: var(--sc-h1); stroke: var(--sc-h3); stroke-width: 1; }
+svg.sc-fig .step-n { font-size: 10px; font-weight: 650; letter-spacing: .07em; fill: var(--sc-data); }
+svg.sc-fig .step-title { font-size: 14px; font-weight: 650; fill: var(--sc-fg); }
+svg.sc-fig .step-out { font-size: 11px; fill: var(--sc-fg-light); }
+svg.sc-fig .step-link:hover .box, svg.sc-fig .step-link:hover .box-model { stroke: var(--sc-data);
+  stroke-width: 2; }
+svg.sc-fig .pill { fill: none; stroke: var(--sc-fg-lighter); stroke-dasharray: 3 3; }
+svg.sc-fig .pill-text { font-size: 11px; fill: var(--sc-fg-light); }
+svg.sc-fig .flow { stroke: var(--sc-fg-lighter); stroke-width: 1.5; }
+svg.sc-fig .arrowhead { fill: var(--sc-fg-lighter); }
+svg.sc-fig .bracket { fill: none; stroke: var(--sc-fg-lighter); stroke-width: 1; }
+svg.sc-fig .group { font-size: 10px; font-weight: 650; letter-spacing: .07em; fill: var(--sc-muted); }
+svg.sc-fig .loop { fill: none; stroke: var(--sc-data); stroke-width: 1.5; stroke-dasharray: 5 4; }
+svg.sc-fig .loop-text { font-size: 11px; fill: var(--sc-data); }
+// The numbered steps under the diagram.
+.sc-steps ol { padding-left: 1.4rem; }
+.sc-steps li { margin-bottom: 0.45rem; }
+@media (max-width: 640px) {
+  main figure.sc-pipeline { display: none !important; } // the numbered list below says the same
+  main table.table { display: block; overflow-x: auto; } // wide tables scroll, not the page
+}
+
+// --- status note, badges ---------------------------------------------------------------------
+.sc-status { border: 1px solid var(--sc-line); border-radius: 8px; padding: 6px 10px;
+  color: var(--sc-fg-light); }
+.sc-badge { display: inline-block; font-size: 0.66rem; font-weight: 650; text-transform: uppercase;
+  letter-spacing: .06em; border: 1px solid var(--sc-line); border-radius: 4px; padding: 0 6px;
+  margin-right: 6px; color: var(--sc-fg-light); }
+.sc-badge.warn { border-color: var(--sc-pick); color: var(--sc-fg); }
+
+// --- figures: extra marks ----------------------------------------------------------------------
+svg.sc-fig .strong { font-weight: 650; fill: var(--sc-fg); }
+svg.sc-fig .ring { stroke: var(--sc-bg); stroke-width: 2; }
+svg.sc-fig .dot.pick { fill: var(--sc-pick); }
+svg.sc-fig .bar { fill: var(--sc-h5); }
+svg.sc-fig .bar.light { fill: var(--sc-h3); }
+
+// --- the team by category ----------------------------------------------------------------------
+.sc-team { display: grid; grid-template-columns: 1.6rem 1fr; gap: 8px 10px; align-items: start;
+  font-family: var(--sc-font-ui); margin: 12px 0 6px; }
+.sc-team-cat { font-weight: 680; color: var(--sc-fg); padding-top: 7px; }
+.sc-chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 6px; }
+.sc-chip { display: grid; grid-template-columns: 1fr auto; gap: 4px 8px; border: 1px solid var(--sc-line);
+  border-left: 3px solid var(--sc-pick); border-radius: 7px; padding: 6px 9px; font-size: 0.8rem; }
+.sc-chip .who { color: var(--sc-fg); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sc-chip .num { color: var(--sc-fg-light); font-variant-numeric: tabular-nums; }
+.sc-chip.out { border-left-color: var(--sc-fg-lighter); }
+.sc-chip.out .who { color: var(--sc-muted); text-decoration: line-through; }
+.sc-strip { grid-column: 1 / -1; display: flex; gap: 2px; }
+.sc-strip i { flex: 1; height: 8px; border-radius: 2px; background: var(--sc-surface-2); }
+.sc-strip i.heat1 { background: var(--sc-h1); } .sc-strip i.heat2 { background: var(--sc-h2); }
+.sc-strip i.heat3 { background: var(--sc-h3); } .sc-strip i.heat4 { background: var(--sc-h4); }
+.sc-strip i.heat5 { background: var(--sc-h5); } .sc-strip i.heat6 { background: var(--sc-h6); }
+.sc-strip i.heat7 { background: var(--sc-h7); }
+
+// --- evaluation: one tile per round ------------------------------------------------------------
+.sc-rounds { display: grid; grid-template-columns: repeat(auto-fit, minmax(108px, 1fr)); gap: 8px;
+  font-family: var(--sc-font-ui); margin: 14px 0; }
+.sc-rd { border: 1px solid var(--sc-line); border-radius: 8px; padding: 9px 10px; font-size: 0.76rem;
+  color: var(--sc-fg-light); display: flex; flex-direction: column; gap: 2px; }
+.sc-rd b { color: var(--sc-fg); font-size: 0.82rem; }
+.sc-rd .state { color: var(--sc-fg); font-weight: 600; margin-top: 2px; }
+.sc-rd.pending { border-style: dashed; }
+.sc-rd.pending .state { color: var(--sc-muted); font-weight: 400; }
+
+// --- experiments: decision tiles and the block under an experiment's title --------------------
+.sc-exps { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 6px;
+  font-family: var(--sc-font-ui); margin: 14px 0; }
+a.sc-exp { display: block; border: 1px solid var(--sc-line); border-radius: 7px; padding: 6px 8px;
+  text-decoration: none; font-size: 0.7rem; line-height: 1.3; color: var(--sc-muted); }
+a.sc-exp b { display: block; font-size: 0.88rem; color: var(--sc-fg); }
+a.sc-exp:hover { border-color: var(--sc-data); }
+a.sc-exp.promoted { background: var(--sc-h6); border-color: var(--sc-h6); color: var(--sc-bg); }
+a.sc-exp.promoted b { color: var(--sc-bg); }
+a.sc-exp.partly-promoted { border-color: var(--sc-data); color: var(--sc-fg-light); }
+.sc-meta { font-family: var(--sc-font-ui); font-size: 0.84rem; border-left: 2px solid var(--sc-line);
+  padding-left: 1rem; margin: 0.6rem 0 1.6rem; color: var(--sc-fg-light); }
+.sc-meta p { margin: 0.2em 0; }
+.sc-meta .k { display: inline-block; min-width: 7.5em; font-size: 0.7rem; font-weight: 650;
+  text-transform: uppercase; letter-spacing: .06em; color: var(--sc-muted); }
+
+// --- heatmap: comparing players ------------------------------------------------------------------
+// On a narrow screen the chart keeps a readable size and scrolls sideways.
+.sc-compare { font-family: var(--sc-font-ui); margin: 10px 0 4px; overflow-x: auto; }
+.sc-compare svg { width: 100%; min-width: 600px; height: auto; max-width: 760px; display: block; }
+.sc-compare text { font-size: 11px; fill: var(--sc-fg-light); font-variant-numeric: tabular-nums; }
+.sc-compare .grid { stroke: var(--sc-line); }
+.sc-compare .name { fill: var(--sc-fg); font-weight: 600; }
+.sc-compare path.s0, .sc-compare path.s2 { stroke: var(--sc-data); }
+.sc-compare path.s1, .sc-compare path.s3 { stroke: var(--sc-fg-light); }
+.sc-compare circle.s0, .sc-compare circle.s2 { fill: var(--sc-data); }
+.sc-compare circle.s1, .sc-compare circle.s3 { fill: var(--sc-fg-light); }
+.sc-compare path.s2, .sc-compare path.s3 { stroke-dasharray: 6 4; }
+.sc-compare path { fill: none; stroke-width: 2; }
+.sc-compare circle { stroke: var(--sc-bg); stroke-width: 2; }
+table.sc-comparable tbody tr { cursor: pointer; }
+table.sc-comparable tr.compared td.name { font-weight: 700; box-shadow: inset 3px 0 0 var(--sc-data); }
+
+// --- bracket: one section at a time, and a marked path -------------------------------------------
+.sc-tabs { margin-top: 1.4rem; }
+.sc-tracing .sc-slot:not(.trace) { opacity: 0.4; }
+.sc-slot[data-player] { cursor: pointer; }
+
+// --- home page: the approach and the events ------------------------------------------------------
+.sc-flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 1.4rem 0;
+  font-family: var(--sc-font-ui); counter-reset: step; }
+.sc-flow div { border-top: 2px solid var(--sc-fg); padding-top: 0.6rem; font-size: 0.84rem;
+  line-height: 1.45; color: var(--sc-fg-light); }
+.sc-flow b { display: block; color: var(--sc-fg); font-size: 0.95rem; margin-bottom: 0.2em; }
+.sc-flow div::before { counter-increment: step; content: counter(step); display: block;
+  font-size: 0.7rem; font-weight: 650; color: var(--sc-data); letter-spacing: .08em; }
+.sc-event { border: 1px solid var(--sc-line); border-radius: 12px; padding: 1.1rem 1.3rem 0.6rem;
+  margin: 1.2rem 0; }
+.sc-event h3 { margin: 0.2rem 0 0.5rem; font-size: 1.35rem; }
+// The event box leads to the event: a teal outline on hover, the title as a link.
+.sc-event { transition: border-color .15s, box-shadow .15s; }
+.sc-event:hover { border-color: var(--sc-data); box-shadow: 0 0 0 1px var(--sc-data); }
+.sc-event h3 a { color: inherit; font-weight: inherit; text-decoration: none; }
+.sc-event h3 a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.sc-event h3 .arrow { color: var(--sc-data); margin-left: 0.15em; }
+.sc-event h3 .anchorjs-link { display: none; } // the title is already a link
+.sc-event .sc-buttons a { padding-left: 12px; padding-right: 12px; } // seven buttons on one row
+.sc-event-head { display: flex; gap: 10px; align-items: center; font-family: var(--sc-font-ui);
+  font-size: 0.7rem; font-weight: 650; text-transform: uppercase; letter-spacing: .08em; }
+.sc-event-head .sport { color: var(--sc-fg); }
+.sc-event-head .status { color: var(--sc-muted); }
+.sc-event-head .status.live { color: var(--sc-data); }
+.sc-event-head p { margin: 0; }
+.sc-planned { font-family: var(--sc-font-ui); margin: 1rem 0; border-top: 1px solid var(--sc-line); }
+.sc-planned > div { display: grid; grid-template-columns: 8.5rem 1fr auto; gap: 4px 14px;
+  padding: 0.7rem 0.2rem; border-bottom: 1px solid var(--sc-line); font-size: 0.88rem;
+  align-items: baseline; }
+.sc-planned .sport { font-size: 0.7rem; font-weight: 650; text-transform: uppercase;
+  letter-spacing: .08em; color: var(--sc-fg); }
+.sc-planned b { color: var(--sc-fg); }
+.sc-planned .what { color: var(--sc-fg-light); }
+.sc-planned .when { color: var(--sc-muted); font-size: 0.8rem; white-space: nowrap; }
+
+@media (max-width: 640px) {
+  .sc-flow { grid-template-columns: 1fr 1fr; }
+  .sc-planned > div { grid-template-columns: 1fr auto; }
+  .sc-planned .sport { grid-column: 1 / -1; }
+  .sc-tiles { grid-template-columns: 1fr 1fr; }
+  .sc-tile b { font-size: 1.3rem; }
+  .sc-event { padding: 0.9rem 0.7rem 0.4rem; } // room for the forecast table on a 390 px phone
+}
+
+// Figure details: a name keeps a rim in the page colour where it crosses points or lines.
+svg.sc-fig .halo { paint-order: stroke; stroke: var(--sc-bg); stroke-width: 3px; stroke-linejoin: round; }
+svg.sc-fig a { text-decoration: none; }
+
+// On a wide screen the data pages (heatmap, bracket, ranking) may run into the right margin;
+// the text pages keep their measure.
+@media (min-width: 1500px) { .page-layout-full main.content { margin-right: -130px; } }
+
+// A link back (About, experiment pages) and the same in the sidebar.
+a.sc-back, .sc-back a { font-family: var(--sc-font-ui); font-size: 0.84rem; text-decoration: none;
+  color: var(--sc-fg-light); }
+a.sc-back:hover, .sc-back a:hover { color: var(--sc-link); }
+p:has(> a.sc-back) { margin: 0 0 0.6rem; }
+#quarto-sidebar .sidebar-menu-container > ul > li.sidebar-item:not(.sidebar-item-section) {
+  margin-bottom: 1.1rem; }
+#quarto-sidebar .sidebar-menu-container > ul > li.sidebar-item:not(.sidebar-item-section) .sidebar-link {
+  display: block; padding: 0.3rem 0.7rem; font-size: 0.84rem; color: var(--sc-fg-light);
+  text-decoration: none; border-radius: 6px; }
+#quarto-sidebar .sidebar-menu-container > ul > li.sidebar-item:not(.sidebar-item-section) .sidebar-link:hover {
+  background: var(--sc-surface-2); color: var(--sc-fg); }
+
+// With a sidebar, the text column (not sidebar plus text) sits in the middle of the window,
+// in the same place as on the home page; the sidebar hangs to its left.
+@media (min-width: 1400px) { .nav-sidebar #quarto-content { position: relative; left: -110px; } }
+
+// Buttons written as Markdown links (the 404 page): the paragraph around them takes no part.
+.sc-buttons p { display: contents; }
+
+// The menus of the top bar: on hover the text takes the link colour, as the bar's own items do.
+.navbar .dropdown-menu { border: 1px solid var(--sc-line); background: var(--sc-bg); }
+.navbar .dropdown-item { color: var(--sc-fg-light); font-size: 0.88rem; }
+.navbar .dropdown-item:hover, .navbar .dropdown-item:focus, .navbar .dropdown-item.active {
+  background: none; color: var(--sc-link); }
+
+// --- how it went -------------------------------------------------------------------------------
+svg.sc-fig .expected { stroke: var(--sc-fg); stroke-width: 3; }
+svg.sc-fig .expected.early { stroke: var(--sc-muted); stroke-width: 2; stroke-dasharray: 5 4; }
+svg.sc-fig .band { fill: var(--sc-h2); }
+svg.sc-fig .band.mid { fill: var(--sc-h4); }
+// The team, match by match: one row per pick, one cell per round.
+.sc-grid { display: grid; gap: 3px; align-items: center; min-width: 620px;
+  font-family: var(--sc-font-ui); font-size: 0.78rem; font-variant-numeric: tabular-nums; }
+.sc-grid .h { font-size: 0.66rem; font-weight: 600; text-transform: uppercase; letter-spacing: .05em;
+  color: var(--sc-muted); text-align: center; }
+.sc-grid .h.name { text-align: left; }
+.sc-grid .cat { color: var(--sc-muted); font-weight: 650; }
+.sc-grid .who { color: var(--sc-fg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sc-grid .sum { text-align: right; font-weight: 650; color: var(--sc-fg); }
+.sc-grid .c { height: 26px; border-radius: 5px; display: flex; align-items: center;
+  justify-content: center; }
+.sc-grid .c.won { background: var(--sc-h5); color: var(--sc-ink-high); font-weight: 600; }
+.sc-grid .c.lost { border: 1px solid var(--sc-line); color: var(--sc-muted); }
+.sc-grid .c.cap { outline: 2px solid var(--sc-pick); outline-offset: -2px; }
+.sc-key i { display: inline-block; width: 22px; height: 12px; border-radius: 3px; margin-right: 5px;
+  vertical-align: -1px; }
+.sc-key i.won { background: var(--sc-h5); }
+.sc-key i.lost { border: 1px solid var(--sc-line); }
+.sc-key i.cap { outline: 2px solid var(--sc-pick); outline-offset: -2px; }
+
+// The name of the event at the top of each of its pages.
+.sc-event-label { font-family: var(--sc-font-ui); font-size: 0.72rem; font-weight: 650;
+  text-transform: uppercase; letter-spacing: .08em; color: var(--sc-data); margin: 0; }

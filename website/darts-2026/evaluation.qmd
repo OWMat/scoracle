@@ -1,0 +1,43 @@
+---
+title: Evaluation
+subtitle: >-
+  How good the forecasts were: scored against the results round by round, and after the
+  final on the choices I made by judgement.
+---
+
+This page is about the forecasts, not about my team: how the team did is on
+[How it went](how-it-went.qmd). I froze the rating model as version 1.3.1 in November 2026, before the draw. Its settings
+have not changed since; only the ratings move, as new results are added. What is scored,
+and how, was fixed before the first match, so that no outcome can have influenced a model
+choice.
+
+## The World Championship, round by round {#round-by-round}
+
+Every match forecast is stored before the match. After each round the forecasts of that
+round are scored against the results.
+
+{{< include _generated/results.md >}}
+
+The World Championship is a small sample: 127 matches, of which seven in the last three
+rounds. With 127 instead of 887 matches, a bootstrap interval is about
+$\sqrt{887/127} \approx 2.6$ times as wide, roughly ±0.04 on a difference in log loss, so
+the tournament on its own can only reveal large differences between models
+([validation](method/validation.qmd#is-the-difference-real)).
+
+## The choices made by judgement {#judgement}
+
+Two settings of the forecast rest on judgement rather than on a measurement, because I had
+no darts odds with results to test them on. Both are scored after the final.
+
+**The market weight.** For matches with bookmaker odds the forecast combines model and
+market with a market weight of 0.7 ([market odds](method/market-odds.qmd)). The model is
+frozen and every downloaded price is stored with its time stamp, so the model probability,
+the market probability and the blend at any weight between 0 and 1 can be recomputed for
+each match as it stood before the match, and scored.
+
+**The margin method.** The bookmaker's margin is removed with Shin's method instead of by
+normalisation ([experiment 015](method/experiments/015-margin-removal.qmd)). The same
+stored prices give both conversions for every priced match.
+
+Both comparisons rest on one tournament, so only a large difference between the settings
+would be informative.

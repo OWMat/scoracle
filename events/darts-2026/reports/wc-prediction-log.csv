@@ -1,0 +1,321 @@
+logged_at,model,round,player_a,player_b,p_a,from_odds,market_weight,p_model,p_market
+2026-12-04T20:24+01:00,darts-elo-v1.3.1,R1,Luke Littler,Christian Kist,0.9595,1,0.7,0.9566,0.9607
+2026-12-04T20:24+01:00,darts-elo-v1.3.1,R1,Maik Kuivenhoven,Adam Sevada,0.7347,1,0.7,0.8416,0.6769
+2026-12-04T20:24+01:00,darts-elo-v1.3.1,R1,Joe Cullen,Tommy Morris,0.3525,1,0.7,0.2528,0.4003
+2026-12-04T20:24+01:00,darts-elo-v1.3.1,R1,Scott Williams,Jeffrey de Zwaan,0.6256,1,0.7,0.6181,0.6288
+2026-12-04T20:24+01:00,darts-elo-v1.3.1,R1,Chris Dobey,Cor Dekker,0.8239,1,0.7,0.8,0.8334
+2026-12-04T20:24+01:00,darts-elo-v1.3.1,R1,Ian White,Kam Weng Cheng,0.7765,1,0.7,0.7465,0.7886
+2026-12-04T20:24+01:00,darts-elo-v1.3.1,R1,Kevin Doets,Dawid Herberg,0.9596,1,0.7,0.9643,0.9574
+2026-12-04T20:24+01:00,darts-elo-v1.3.1,R1,Connor Scutt,Carl Wilson,0.7306,1,0.7,0.7665,0.7141
+2026-12-04T20:24+01:00,darts-elo-v1.3.1,R1,James Wade,Beau Greaves,0.6494,1,0.7,0.6272,0.6587
+2026-12-04T20:24+01:00,darts-elo-v1.3.1,R1,Gabriel Clemens,Mal Cuming,0.7618,1,0.7,0.8901,0.6823
+2026-12-04T20:24+01:00,darts-elo-v1.3.1,R1,Cameron Menzies,Jack Drayton,0.8277,1,0.7,0.9384,0.7456
+2026-12-04T20:24+01:00,darts-elo-v1.3.1,R1,Jeffrey de Graaf,David Fidler,0.8672,1,0.7,0.9103,0.8439
+2026-12-04T20:24+01:00,darts-elo-v1.3.1,R1,Nathan Aspinall,Jimmy van Schie,0.8187,1,0.7,0.8407,0.8085
+2026-12-04T20:24+01:00,darts-elo-v1.3.1,R1,Callan Rydz,Kaya Baysal,0.7214,1,0.7,0.8413,0.6557
+2026-12-04T20:24+01:00,darts-elo-v1.3.1,R1,Rob Cross,Derek Coulson,0.7109,1,0.7,0.7607,0.6878
+2026-12-04T20:24+01:00,darts-elo-v1.3.1,R1,Ricardo Pietreczko,Daniel Klose,0.5636,1,0.7,0.652,0.5241
+2026-12-04T20:24+01:00,darts-elo-v1.3.1,R1,Luke Humphries,Owen Bates,0.935,1,0.7,0.952,0.9262
+2026-12-04T20:24+01:00,darts-elo-v1.3.1,R1,Bradley Brooks,Paul Krohne,0.7176,1,0.7,0.8039,0.6742
+2026-12-04T20:24+01:00,darts-elo-v1.3.1,R1,William O'Connor,Lihao Wen,0.8978,1,0.7,0.9037,0.8951
+2026-12-04T20:24+01:00,darts-elo-v1.3.1,R1,Ritchie Edhouse,Darius Labanauskas,0.4278,1,0.7,0.3493,0.4629
+2026-12-04T20:24+01:00,darts-elo-v1.3.1,R1,Josh Rock,Adam Gawlas,0.7696,1,0.7,0.7162,0.7903
+2026-12-04T20:24+01:00,darts-elo-v1.3.1,R1,James Hurrell,Charlie Manby,0.451,1,0.7,0.5375,0.4144
+2026-12-04T20:24+01:00,darts-elo-v1.3.1,R1,Jermaine Wattimena,Jesus Salate,0.908,1,0.7,0.9236,0.9005
+2026-12-04T20:24+01:00,darts-elo-v1.3.1,R1,Ricky Evans,Darryl Pilgrim,0.5194,1,0.7,0.4942,0.5302
+2026-12-04T20:24+01:00,darts-elo-v1.3.1,R1,Jonny Clayton,Joe Hunt,0.7722,1,0.7,0.7657,0.775
+2026-12-04T20:24+01:00,darts-elo-v1.3.1,R1,Cristo Reyes,Archie Self,0.6602,1,0.7,0.8432,0.5568
+2026-12-04T20:24+01:00,darts-elo-v1.3.1,R1,Andrew Gilding,Lok Yin Lee,0.815,1,0.7,0.8517,0.7972
+2026-12-04T20:24+01:00,darts-elo-v1.3.1,R1,Kim Huybrechts,Haruki Muramatsu,0.8392,1,0.7,0.926,0.7819
+2026-12-04T20:24+01:00,darts-elo-v1.3.1,R1,Martin Schindler,Mario Vandenbogaerde,0.7801,1,0.7,0.7426,0.7949
+2026-12-04T20:24+01:00,darts-elo-v1.3.1,R1,Karel Sedláček,David Munyua,0.8696,1,0.7,0.8888,0.8606
+2026-12-04T20:24+01:00,darts-elo-v1.3.1,R1,Krzysztof Ratajski,Jim Long,0.7841,1,0.7,0.6987,0.8149
+2026-12-04T20:24+01:00,darts-elo-v1.3.1,R1,Sebastian Bialecki,Christian Perez,0.8344,1,0.7,0.9093,0.7895
+2026-12-04T20:24+01:00,darts-elo-v1.3.1,R1,Gian van Veen,Fred Krueger,0.9401,1,0.7,0.9636,0.9262
+2026-12-04T20:24+01:00,darts-elo-v1.3.1,R1,Peter Wright,Henry Coates,0.2803,1,0.7,0.2916,0.2756
+2026-12-04T20:24+01:00,darts-elo-v1.3.1,R1,Daryl Gurney,Andras Borbely,0.8017,1,0.7,0.7426,0.8237
+2026-12-04T20:24+01:00,darts-elo-v1.3.1,R1,Mensur Suljović,Stef Kosters,0.7872,1,0.7,0.8522,0.7536
+2026-12-04T20:24+01:00,darts-elo-v1.3.1,R1,Danny Noppert,Brayden Hall,0.9146,1,0.7,0.9407,0.9005
+2026-12-04T20:24+01:00,darts-elo-v1.3.1,R1,Justin Hood,Daniel Larsson,0.8338,1,0.7,0.9173,0.7813
+2026-12-04T20:24+01:00,darts-elo-v1.3.1,R1,Gary Anderson,Jurjen van der Velde,0.8533,1,0.7,0.8388,0.8591
+2026-12-04T20:24+01:00,darts-elo-v1.3.1,R1,Michael Smith,Brody Klinge,0.6538,1,0.7,0.84,0.5493
+2026-12-04T20:24+01:00,darts-elo-v1.3.1,R1,Ross Smith,Rusty-Jake Rodriguez,0.9034,1,0.7,0.9621,0.8591
+2026-12-04T20:24+01:00,darts-elo-v1.3.1,R1,Rob Owen,David Cameron,0.6569,1,0.7,0.5727,0.6905
+2026-12-04T20:24+01:00,darts-elo-v1.3.1,R1,Niels Zonneveld,Gary Mawson,0.8921,1,0.7,0.9319,0.8695
+2026-12-04T20:24+01:00,darts-elo-v1.3.1,R1,Madars Razma,Paolo Nebrida,0.6296,1,0.7,0.7124,0.5913
+2026-12-04T20:24+01:00,darts-elo-v1.3.1,R1,Stephen Bunting,Motomu Sakai,0.8517,1,0.7,0.9248,0.8056
+2026-12-04T20:24+01:00,darts-elo-v1.3.1,R1,Lukas Wenig,Vicky Pruim,0.9056,1,0.7,0.7862,0.9353
+2026-12-04T20:24+01:00,darts-elo-v1.3.1,R1,Dirk van Duijvenbode,Rudie Van Staden,0.9286,1,0.7,0.9105,0.9353
+2026-12-04T20:24+01:00,darts-elo-v1.3.1,R1,Raymond van Barneveld,Gemma Hayter,0.8426,1,0.7,0.8484,0.8401
+2026-12-04T20:24+01:00,darts-elo-v1.3.1,R1,Gerwyn Price,Raymond Smith,0.9327,1,0.7,0.9827,0.8831
+2026-12-04T20:24+01:00,darts-elo-v1.3.1,R1,Alan Soutar,Alexander Merkx,0.5799,1,0.7,0.4512,0.6329
+2026-12-04T20:24+01:00,darts-elo-v1.3.1,R1,Niko Springer,Tom Bissell,0.5568,1,0.7,0.5208,0.5721
+2026-12-04T20:24+01:00,darts-elo-v1.3.1,R1,Brendan Dolan,Ryuta Arihara,0.7101,1,0.7,0.8745,0.6101
+2026-12-04T20:24+01:00,darts-elo-v1.3.1,R1,Ryan Searle,Tom Sykes,0.5519,1,0.7,0.5542,0.5509
+2026-12-04T20:24+01:00,darts-elo-v1.3.1,R1,Mickey Mansell,Cam Crabtree,0.5907,1,0.7,0.6737,0.5532
+2026-12-04T20:24+01:00,darts-elo-v1.3.1,R1,Luke Woodhouse,Ben Robb,0.859,1,0.7,0.9143,0.8274
+2026-12-04T20:24+01:00,darts-elo-v1.3.1,R1,Richard Veenstra,Man Lok Leung,0.7385,1,0.7,0.8503,0.6767
+2026-12-04T20:24+01:00,darts-elo-v1.3.1,R1,Michael van Gerwen,Jose Marques,0.9574,1,0.7,0.9587,0.9569
+2026-12-04T20:24+01:00,darts-elo-v1.3.1,R1,Keane Barry,Fallon Sherrock,0.7857,1,0.7,0.825,0.767
+2026-12-04T20:24+01:00,darts-elo-v1.3.1,R1,Ryan Joyce,Leon Weber,0.7939,1,0.7,0.8212,0.7813
+2026-12-04T20:24+01:00,darts-elo-v1.3.1,R1,Mike De Decker,Nitin Kumar,0.8128,1,0.7,0.7694,0.8293
+2026-12-04T20:24+01:00,darts-elo-v1.3.1,R1,Wessel Nijman,Jamai van den Herik,0.8752,1,0.7,0.9067,0.8591
+2026-12-04T20:24+01:00,darts-elo-v1.3.1,R1,Max Hopp,Greg Ritchie,0.6216,1,0.7,0.6886,0.5913
+2026-12-04T20:24+01:00,darts-elo-v1.3.1,R1,Damon Heta,Anton Ostlund,0.7863,1,0.7,0.8111,0.775
+2026-12-04T20:24+01:00,darts-elo-v1.3.1,R1,Dave Chisnall,Lisa Ashton,0.888,1,0.7,0.8245,0.9085
+2026-12-04T21:04+01:00,darts-elo-v1.3.1,R1,Luke Littler,Christian Kist,0.9595,1,0.7,0.9566,0.9607
+2026-12-04T21:04+01:00,darts-elo-v1.3.1,R1,Maik Kuivenhoven,Adam Sevada,0.7347,1,0.7,0.8416,0.6769
+2026-12-04T21:04+01:00,darts-elo-v1.3.1,R1,Joe Cullen,Tommy Morris,0.3525,1,0.7,0.2528,0.4003
+2026-12-04T21:04+01:00,darts-elo-v1.3.1,R1,Scott Williams,Jeffrey de Zwaan,0.6256,1,0.7,0.6181,0.6288
+2026-12-04T21:04+01:00,darts-elo-v1.3.1,R1,Chris Dobey,Cor Dekker,0.8239,1,0.7,0.8,0.8334
+2026-12-04T21:04+01:00,darts-elo-v1.3.1,R1,Ian White,Kam Weng Cheng,0.7765,1,0.7,0.7465,0.7886
+2026-12-04T21:04+01:00,darts-elo-v1.3.1,R1,Kevin Doets,Dawid Herberg,0.9596,1,0.7,0.9643,0.9574
+2026-12-04T21:04+01:00,darts-elo-v1.3.1,R1,Connor Scutt,Carl Wilson,0.7306,1,0.7,0.7665,0.7141
+2026-12-04T21:04+01:00,darts-elo-v1.3.1,R1,James Wade,Beau Greaves,0.6494,1,0.7,0.6272,0.6587
+2026-12-04T21:04+01:00,darts-elo-v1.3.1,R1,Gabriel Clemens,Mal Cuming,0.7618,1,0.7,0.8901,0.6823
+2026-12-04T21:04+01:00,darts-elo-v1.3.1,R1,Cameron Menzies,Jack Drayton,0.8277,1,0.7,0.9384,0.7456
+2026-12-04T21:04+01:00,darts-elo-v1.3.1,R1,Jeffrey de Graaf,David Fidler,0.8672,1,0.7,0.9103,0.8439
+2026-12-04T21:04+01:00,darts-elo-v1.3.1,R1,Nathan Aspinall,Jimmy van Schie,0.8187,1,0.7,0.8407,0.8085
+2026-12-04T21:04+01:00,darts-elo-v1.3.1,R1,Callan Rydz,Kaya Baysal,0.7214,1,0.7,0.8413,0.6557
+2026-12-04T21:04+01:00,darts-elo-v1.3.1,R1,Rob Cross,Derek Coulson,0.7109,1,0.7,0.7607,0.6878
+2026-12-04T21:04+01:00,darts-elo-v1.3.1,R1,Ricardo Pietreczko,Daniel Klose,0.5636,1,0.7,0.652,0.5241
+2026-12-04T21:04+01:00,darts-elo-v1.3.1,R1,Luke Humphries,Owen Bates,0.935,1,0.7,0.952,0.9262
+2026-12-04T21:04+01:00,darts-elo-v1.3.1,R1,Bradley Brooks,Paul Krohne,0.7176,1,0.7,0.8039,0.6742
+2026-12-04T21:04+01:00,darts-elo-v1.3.1,R1,William O'Connor,Lihao Wen,0.8978,1,0.7,0.9037,0.8951
+2026-12-04T21:04+01:00,darts-elo-v1.3.1,R1,Ritchie Edhouse,Darius Labanauskas,0.4278,1,0.7,0.3493,0.4629
+2026-12-04T21:04+01:00,darts-elo-v1.3.1,R1,Josh Rock,Adam Gawlas,0.7696,1,0.7,0.7162,0.7903
+2026-12-04T21:04+01:00,darts-elo-v1.3.1,R1,James Hurrell,Charlie Manby,0.451,1,0.7,0.5375,0.4144
+2026-12-04T21:04+01:00,darts-elo-v1.3.1,R1,Jermaine Wattimena,Jesus Salate,0.908,1,0.7,0.9236,0.9005
+2026-12-04T21:04+01:00,darts-elo-v1.3.1,R1,Ricky Evans,Darryl Pilgrim,0.5194,1,0.7,0.4942,0.5302
+2026-12-04T21:04+01:00,darts-elo-v1.3.1,R1,Jonny Clayton,Joe Hunt,0.7722,1,0.7,0.7657,0.775
+2026-12-04T21:04+01:00,darts-elo-v1.3.1,R1,Cristo Reyes,Archie Self,0.6602,1,0.7,0.8432,0.5568
+2026-12-04T21:04+01:00,darts-elo-v1.3.1,R1,Andrew Gilding,Lok Yin Lee,0.815,1,0.7,0.8517,0.7972
+2026-12-04T21:04+01:00,darts-elo-v1.3.1,R1,Kim Huybrechts,Haruki Muramatsu,0.8392,1,0.7,0.926,0.7819
+2026-12-04T21:04+01:00,darts-elo-v1.3.1,R1,Martin Schindler,Mario Vandenbogaerde,0.7801,1,0.7,0.7426,0.7949
+2026-12-04T21:04+01:00,darts-elo-v1.3.1,R1,Karel Sedláček,David Munyua,0.8696,1,0.7,0.8888,0.8606
+2026-12-04T21:04+01:00,darts-elo-v1.3.1,R1,Krzysztof Ratajski,Jim Long,0.7841,1,0.7,0.6987,0.8149
+2026-12-04T21:04+01:00,darts-elo-v1.3.1,R1,Sebastian Bialecki,Christian Perez,0.8344,1,0.7,0.9093,0.7895
+2026-12-04T21:04+01:00,darts-elo-v1.3.1,R1,Gian van Veen,Fred Krueger,0.9401,1,0.7,0.9636,0.9262
+2026-12-04T21:04+01:00,darts-elo-v1.3.1,R1,Peter Wright,Henry Coates,0.2803,1,0.7,0.2916,0.2756
+2026-12-04T21:04+01:00,darts-elo-v1.3.1,R1,Daryl Gurney,Andras Borbely,0.8017,1,0.7,0.7426,0.8237
+2026-12-04T21:04+01:00,darts-elo-v1.3.1,R1,Mensur Suljović,Stef Kosters,0.7872,1,0.7,0.8522,0.7536
+2026-12-04T21:04+01:00,darts-elo-v1.3.1,R1,Danny Noppert,Brayden Hall,0.9146,1,0.7,0.9407,0.9005
+2026-12-04T21:04+01:00,darts-elo-v1.3.1,R1,Justin Hood,Daniel Larsson,0.8338,1,0.7,0.9173,0.7813
+2026-12-04T21:04+01:00,darts-elo-v1.3.1,R1,Gary Anderson,Jurjen van der Velde,0.8533,1,0.7,0.8388,0.8591
+2026-12-04T21:04+01:00,darts-elo-v1.3.1,R1,Michael Smith,Brody Klinge,0.6538,1,0.7,0.84,0.5493
+2026-12-04T21:04+01:00,darts-elo-v1.3.1,R1,Ross Smith,Rusty-Jake Rodriguez,0.9034,1,0.7,0.9621,0.8591
+2026-12-04T21:04+01:00,darts-elo-v1.3.1,R1,Rob Owen,David Cameron,0.6569,1,0.7,0.5727,0.6905
+2026-12-04T21:04+01:00,darts-elo-v1.3.1,R1,Niels Zonneveld,Gary Mawson,0.8921,1,0.7,0.9319,0.8695
+2026-12-04T21:04+01:00,darts-elo-v1.3.1,R1,Madars Razma,Paolo Nebrida,0.6296,1,0.7,0.7124,0.5913
+2026-12-04T21:04+01:00,darts-elo-v1.3.1,R1,Stephen Bunting,Motomu Sakai,0.8517,1,0.7,0.9248,0.8056
+2026-12-04T21:04+01:00,darts-elo-v1.3.1,R1,Lukas Wenig,Vicky Pruim,0.9056,1,0.7,0.7862,0.9353
+2026-12-04T21:04+01:00,darts-elo-v1.3.1,R1,Dirk van Duijvenbode,Rudie Van Staden,0.9286,1,0.7,0.9105,0.9353
+2026-12-04T21:04+01:00,darts-elo-v1.3.1,R1,Raymond van Barneveld,Gemma Hayter,0.8426,1,0.7,0.8484,0.8401
+2026-12-04T21:04+01:00,darts-elo-v1.3.1,R1,Gerwyn Price,Raymond Smith,0.9327,1,0.7,0.9827,0.8831
+2026-12-04T21:04+01:00,darts-elo-v1.3.1,R1,Alan Soutar,Alexander Merkx,0.5799,1,0.7,0.4512,0.6329
+2026-12-04T21:04+01:00,darts-elo-v1.3.1,R1,Niko Springer,Tom Bissell,0.5568,1,0.7,0.5208,0.5721
+2026-12-04T21:04+01:00,darts-elo-v1.3.1,R1,Brendan Dolan,Ryuta Arihara,0.7101,1,0.7,0.8745,0.6101
+2026-12-04T21:04+01:00,darts-elo-v1.3.1,R1,Ryan Searle,Tom Sykes,0.5519,1,0.7,0.5542,0.5509
+2026-12-04T21:04+01:00,darts-elo-v1.3.1,R1,Mickey Mansell,Cam Crabtree,0.5907,1,0.7,0.6737,0.5532
+2026-12-04T21:04+01:00,darts-elo-v1.3.1,R1,Luke Woodhouse,Ben Robb,0.859,1,0.7,0.9143,0.8274
+2026-12-04T21:04+01:00,darts-elo-v1.3.1,R1,Richard Veenstra,Man Lok Leung,0.7385,1,0.7,0.8503,0.6767
+2026-12-04T21:04+01:00,darts-elo-v1.3.1,R1,Michael van Gerwen,Jose Marques,0.9574,1,0.7,0.9587,0.9569
+2026-12-04T21:04+01:00,darts-elo-v1.3.1,R1,Keane Barry,Fallon Sherrock,0.7857,1,0.7,0.825,0.767
+2026-12-04T21:04+01:00,darts-elo-v1.3.1,R1,Ryan Joyce,Leon Weber,0.7939,1,0.7,0.8212,0.7813
+2026-12-04T21:04+01:00,darts-elo-v1.3.1,R1,Mike De Decker,Nitin Kumar,0.8128,1,0.7,0.7694,0.8293
+2026-12-04T21:04+01:00,darts-elo-v1.3.1,R1,Wessel Nijman,Jamai van den Herik,0.8752,1,0.7,0.9067,0.8591
+2026-12-04T21:04+01:00,darts-elo-v1.3.1,R1,Max Hopp,Greg Ritchie,0.6216,1,0.7,0.6886,0.5913
+2026-12-04T21:04+01:00,darts-elo-v1.3.1,R1,Damon Heta,Anton Ostlund,0.7863,1,0.7,0.8111,0.775
+2026-12-04T21:04+01:00,darts-elo-v1.3.1,R1,Dave Chisnall,Lisa Ashton,0.888,1,0.7,0.8245,0.9085
+2026-12-07T20:41+01:00,darts-elo-v1.3.1,R1,Luke Littler,Christian Kist,0.9565,1,0.7,0.9571,0.9563
+2026-12-07T20:41+01:00,darts-elo-v1.3.1,R1,Maik Kuivenhoven,Adam Sevada,0.7429,1,0.7,0.853,0.6818
+2026-12-07T20:41+01:00,darts-elo-v1.3.1,R1,Joe Cullen,Tommy Morris,0.3342,1,0.7,0.2001,0.4036
+2026-12-07T20:41+01:00,darts-elo-v1.3.1,R1,Scott Williams,Jeffrey de Zwaan,0.6335,1,0.7,0.6185,0.6399
+2026-12-07T20:41+01:00,darts-elo-v1.3.1,R1,Chris Dobey,Cor Dekker,0.8287,1,0.7,0.788,0.8441
+2026-12-07T20:41+01:00,darts-elo-v1.3.1,R1,Ian White,Kam Weng Cheng,0.7791,1,0.7,0.7473,0.7919
+2026-12-07T20:41+01:00,darts-elo-v1.3.1,R1,Kevin Doets,Dawid Herberg,0.959,1,0.7,0.9689,0.9538
+2026-12-07T20:41+01:00,darts-elo-v1.3.1,R1,Connor Scutt,Carl Wilson,0.7316,1,0.7,0.7673,0.7153
+2026-12-07T20:41+01:00,darts-elo-v1.3.1,R1,James Wade,Beau Greaves,0.6671,1,0.7,0.6368,0.6797
+2026-12-07T20:41+01:00,darts-elo-v1.3.1,R1,Gabriel Clemens,Mal Cuming,0.7649,1,0.7,0.9009,0.6769
+2026-12-07T20:41+01:00,darts-elo-v1.3.1,R1,Cameron Menzies,Jack Drayton,0.8175,1,0.7,0.9344,0.7317
+2026-12-07T20:41+01:00,darts-elo-v1.3.1,R1,Jeffrey de Graaf,David Fidler,0.862,1,0.7,0.9019,0.8412
+2026-12-07T20:41+01:00,darts-elo-v1.3.1,R1,Nathan Aspinall,Jimmy van Schie,0.8219,1,0.7,0.8415,0.8129
+2026-12-07T20:41+01:00,darts-elo-v1.3.1,R1,Callan Rydz,Kaya Baysal,0.7162,1,0.7,0.8421,0.6468
+2026-12-07T20:41+01:00,darts-elo-v1.3.1,R1,Rob Cross,Derek Coulson,0.7039,1,0.7,0.7615,0.6769
+2026-12-07T20:41+01:00,darts-elo-v1.3.1,R1,Ricardo Pietreczko,Daniel Klose,0.5672,1,0.7,0.6525,0.529
+2026-12-07T20:41+01:00,darts-elo-v1.3.1,R1,Luke Humphries,Owen Bates,0.9359,1,0.7,0.9499,0.9289
+2026-12-07T20:41+01:00,darts-elo-v1.3.1,R1,Bradley Brooks,Paul Krohne,0.7097,1,0.7,0.7857,0.6726
+2026-12-07T20:41+01:00,darts-elo-v1.3.1,R1,William O'Connor,Lihao Wen,0.9023,1,0.7,0.9045,0.9013
+2026-12-07T20:41+01:00,darts-elo-v1.3.1,R1,Ritchie Edhouse,Darius Labanauskas,0.4309,1,0.7,0.3678,0.4589
+2026-12-07T20:41+01:00,darts-elo-v1.3.1,R1,Josh Rock,Adam Gawlas,0.7676,1,0.7,0.7168,0.7873
+2026-12-07T20:41+01:00,darts-elo-v1.3.1,R1,James Hurrell,Charlie Manby,0.4491,1,0.7,0.5253,0.4169
+2026-12-07T20:41+01:00,darts-elo-v1.3.1,R1,Jermaine Wattimena,Jesus Salate,0.9122,1,0.7,0.915,0.9109
+2026-12-07T20:41+01:00,darts-elo-v1.3.1,R1,Ricky Evans,Darryl Pilgrim,0.5229,1,0.7,0.4942,0.5352
+2026-12-07T20:41+01:00,darts-elo-v1.3.1,R1,Jonny Clayton,Joe Hunt,0.7724,1,0.7,0.7805,0.7688
+2026-12-07T20:41+01:00,darts-elo-v1.3.1,R1,Cristo Reyes,Archie Self,0.6606,1,0.7,0.844,0.5568
+2026-12-07T20:41+01:00,darts-elo-v1.3.1,R1,Andrew Gilding,Lok Yin Lee,0.8479,1,0.7,0.8525,0.8459
+2026-12-07T20:41+01:00,darts-elo-v1.3.1,R1,Kim Huybrechts,Haruki Muramatsu,0.8492,1,0.7,0.9274,0.7985
+2026-12-07T20:41+01:00,darts-elo-v1.3.1,R1,Martin Schindler,Mario Vandenbogaerde,0.7961,1,0.7,0.8138,0.7882
+2026-12-07T20:41+01:00,darts-elo-v1.3.1,R1,Karel Sedláček,David Munyua,0.8882,1,0.7,0.8822,0.8906
+2026-12-07T20:41+01:00,darts-elo-v1.3.1,R1,Krzysztof Ratajski,Jim Long,0.7978,1,0.7,0.6993,0.8319
+2026-12-07T20:41+01:00,darts-elo-v1.3.1,R1,Sebastian Bialecki,Christian Perez,0.8316,1,0.7,0.9151,0.7796
+2026-12-07T20:41+01:00,darts-elo-v1.3.1,R1,Gian van Veen,Fred Krueger,0.9389,1,0.7,0.9641,0.9237
+2026-12-07T20:41+01:00,darts-elo-v1.3.1,R1,Peter Wright,Henry Coates,0.2867,1,0.7,0.3214,0.2725
+2026-12-07T20:41+01:00,darts-elo-v1.3.1,R1,Daryl Gurney,Andras Borbely,0.8175,1,0.7,0.7433,0.8437
+2026-12-07T20:41+01:00,darts-elo-v1.3.1,R1,Mensur Suljović,Stef Kosters,0.8162,1,0.7,0.8531,0.7984
+2026-12-07T20:41+01:00,darts-elo-v1.3.1,R1,Danny Noppert,Brayden Hall,0.9181,1,0.7,0.9358,0.9092
+2026-12-07T20:41+01:00,darts-elo-v1.3.1,R1,Justin Hood,Daniel Larsson,0.8281,1,0.7,0.9119,0.7763
+2026-12-07T20:41+01:00,darts-elo-v1.3.1,R1,Gary Anderson,Jurjen van der Velde,0.8746,1,0.7,0.8396,0.8874
+2026-12-07T20:41+01:00,darts-elo-v1.3.1,R1,Michael Smith,Brody Klinge,0.6064,1,0.7,0.8306,0.484
+2026-12-07T20:41+01:00,darts-elo-v1.3.1,R1,Ross Smith,Rusty-Jake Rodriguez,0.9046,1,0.7,0.9626,0.8608
+2026-12-07T20:41+01:00,darts-elo-v1.3.1,R1,Rob Owen,David Cameron,0.6558,1,0.7,0.5729,0.6889
+2026-12-07T20:41+01:00,darts-elo-v1.3.1,R1,Niels Zonneveld,Gary Mawson,0.925,1,0.7,0.9377,0.9189
+2026-12-07T20:41+01:00,darts-elo-v1.3.1,R1,Madars Razma,Paolo Nebrida,0.613,1,0.7,0.7131,0.5664
+2026-12-07T20:41+01:00,darts-elo-v1.3.1,R1,Stephen Bunting,Motomu Sakai,0.8591,1,0.7,0.9317,0.8119
+2026-12-07T20:41+01:00,darts-elo-v1.3.1,R1,Lukas Wenig,Vicky Pruim,0.898,1,0.7,0.787,0.9274
+2026-12-07T20:41+01:00,darts-elo-v1.3.1,R1,Dirk van Duijvenbode,Rudie Van Staden,0.9382,1,0.7,0.8999,0.95
+2026-12-07T20:41+01:00,darts-elo-v1.3.1,R1,Raymond van Barneveld,Gemma Hayter,0.848,1,0.7,0.8492,0.8475
+2026-12-07T20:41+01:00,darts-elo-v1.3.1,R1,Gerwyn Price,Raymond Smith,0.9279,1,0.7,0.983,0.8711
+2026-12-07T20:41+01:00,darts-elo-v1.3.1,R1,Alan Soutar,Alexander Merkx,0.591,1,0.7,0.451,0.648
+2026-12-07T20:41+01:00,darts-elo-v1.3.1,R1,Niko Springer,Tom Bissell,0.5313,1,0.7,0.5208,0.5357
+2026-12-07T20:41+01:00,darts-elo-v1.3.1,R1,Brendan Dolan,Ryuta Arihara,0.7028,1,0.7,0.8753,0.5974
+2026-12-07T20:41+01:00,darts-elo-v1.3.1,R1,Ryan Searle,Tom Sykes,0.5571,1,0.7,0.5567,0.5573
+2026-12-07T20:41+01:00,darts-elo-v1.3.1,R1,Mickey Mansell,Cam Crabtree,0.6427,1,0.7,0.6978,0.6178
+2026-12-07T20:41+01:00,darts-elo-v1.3.1,R1,Luke Woodhouse,Ben Robb,0.848,1,0.7,0.9004,0.8194
+2026-12-07T20:41+01:00,darts-elo-v1.3.1,R1,Richard Veenstra,Man Lok Leung,0.7279,1,0.7,0.8511,0.659
+2026-12-07T20:41+01:00,darts-elo-v1.3.1,R1,Michael van Gerwen,Jose Marques,0.9538,1,0.7,0.9668,0.9468
+2026-12-07T20:41+01:00,darts-elo-v1.3.1,R1,Keane Barry,Fallon Sherrock,0.7981,1,0.7,0.8258,0.7852
+2026-12-07T20:41+01:00,darts-elo-v1.3.1,R1,Ryan Joyce,Leon Weber,0.8002,1,0.7,0.822,0.7903
+2026-12-07T20:41+01:00,darts-elo-v1.3.1,R1,Mike De Decker,Nitin Kumar,0.827,1,0.7,0.7702,0.8478
+2026-12-07T20:41+01:00,darts-elo-v1.3.1,R1,Wessel Nijman,Jamai van den Herik,0.8935,1,0.7,0.9075,0.887
+2026-12-07T20:41+01:00,darts-elo-v1.3.1,R1,Max Hopp,Greg Ritchie,0.6117,1,0.7,0.6892,0.5764
+2026-12-07T20:41+01:00,darts-elo-v1.3.1,R1,Damon Heta,Anton Ostlund,0.8003,1,0.7,0.8075,0.7972
+2026-12-07T20:41+01:00,darts-elo-v1.3.1,R1,Dave Chisnall,Lisa Ashton,0.8927,1,0.7,0.8253,0.9138
+2026-12-08T20:23+01:00,darts-elo-v1.3.1,R1,Luke Littler,Christian Kist,0.9561,1,0.7,0.9571,0.9557
+2026-12-08T20:23+01:00,darts-elo-v1.3.1,R1,Maik Kuivenhoven,Adam Sevada,0.7466,1,0.7,0.853,0.6878
+2026-12-08T20:23+01:00,darts-elo-v1.3.1,R1,Joe Cullen,Tommy Morris,0.336,1,0.7,0.2001,0.4064
+2026-12-08T20:23+01:00,darts-elo-v1.3.1,R1,Scott Williams,Jeffrey de Zwaan,0.6392,1,0.7,0.6185,0.6479
+2026-12-08T20:23+01:00,darts-elo-v1.3.1,R1,Chris Dobey,Cor Dekker,0.8297,1,0.7,0.788,0.8455
+2026-12-08T20:23+01:00,darts-elo-v1.3.1,R1,Ian White,Kam Weng Cheng,0.7803,1,0.7,0.7473,0.7934
+2026-12-08T20:23+01:00,darts-elo-v1.3.1,R1,Kevin Doets,Dawid Herberg,0.959,1,0.7,0.9689,0.9538
+2026-12-08T20:23+01:00,darts-elo-v1.3.1,R1,Connor Scutt,Carl Wilson,0.7351,1,0.7,0.7673,0.7205
+2026-12-08T20:23+01:00,darts-elo-v1.3.1,R1,James Wade,Beau Greaves,0.6631,1,0.7,0.6368,0.6741
+2026-12-08T20:23+01:00,darts-elo-v1.3.1,R1,Gabriel Clemens,Mal Cuming,0.7617,1,0.7,0.9009,0.6714
+2026-12-08T20:23+01:00,darts-elo-v1.3.1,R1,Cameron Menzies,Jack Drayton,0.8207,1,0.7,0.9344,0.7378
+2026-12-08T20:23+01:00,darts-elo-v1.3.1,R1,Jeffrey de Graaf,David Fidler,0.8626,1,0.7,0.9019,0.842
+2026-12-08T20:23+01:00,darts-elo-v1.3.1,R1,Nathan Aspinall,Jimmy van Schie,0.8337,1,0.7,0.8415,0.8302
+2026-12-08T20:23+01:00,darts-elo-v1.3.1,R1,Callan Rydz,Kaya Baysal,0.7169,1,0.7,0.8421,0.6479
+2026-12-08T20:23+01:00,darts-elo-v1.3.1,R1,Rob Cross,Derek Coulson,0.7031,1,0.7,0.7615,0.6757
+2026-12-08T20:23+01:00,darts-elo-v1.3.1,R1,Ricardo Pietreczko,Daniel Klose,0.5672,1,0.7,0.6525,0.529
+2026-12-08T20:23+01:00,darts-elo-v1.3.1,R1,Luke Humphries,Owen Bates,0.9359,1,0.7,0.9499,0.9289
+2026-12-08T20:23+01:00,darts-elo-v1.3.1,R1,Bradley Brooks,Paul Krohne,0.7089,1,0.7,0.7857,0.6714
+2026-12-08T20:23+01:00,darts-elo-v1.3.1,R1,William O'Connor,Lihao Wen,0.9023,1,0.7,0.9045,0.9013
+2026-12-08T20:23+01:00,darts-elo-v1.3.1,R1,Ritchie Edhouse,Darius Labanauskas,0.4309,1,0.7,0.3678,0.4589
+2026-12-08T20:23+01:00,darts-elo-v1.3.1,R1,Josh Rock,Adam Gawlas,0.7688,1,0.7,0.7168,0.7889
+2026-12-08T20:23+01:00,darts-elo-v1.3.1,R1,James Hurrell,Charlie Manby,0.4503,1,0.7,0.5253,0.4187
+2026-12-08T20:23+01:00,darts-elo-v1.3.1,R1,Jermaine Wattimena,Jesus Salate,0.9242,1,0.7,0.915,0.9278
+2026-12-08T20:23+01:00,darts-elo-v1.3.1,R1,Ricky Evans,Darryl Pilgrim,0.5229,1,0.7,0.4942,0.5352
+2026-12-08T20:23+01:00,darts-elo-v1.3.1,R1,Jonny Clayton,Joe Hunt,0.7652,1,0.7,0.7805,0.7584
+2026-12-08T20:23+01:00,darts-elo-v1.3.1,R1,Cristo Reyes,Archie Self,0.6606,1,0.7,0.844,0.5568
+2026-12-08T20:23+01:00,darts-elo-v1.3.1,R1,Andrew Gilding,Lok Yin Lee,0.8511,1,0.7,0.8525,0.8504
+2026-12-08T20:23+01:00,darts-elo-v1.3.1,R1,Kim Huybrechts,Haruki Muramatsu,0.8483,1,0.7,0.9274,0.7968
+2026-12-08T20:23+01:00,darts-elo-v1.3.1,R1,Martin Schindler,Mario Vandenbogaerde,0.7961,1,0.7,0.8138,0.7882
+2026-12-08T20:23+01:00,darts-elo-v1.3.1,R1,Karel Sedláček,David Munyua,0.8906,1,0.7,0.8822,0.8941
+2026-12-08T20:23+01:00,darts-elo-v1.3.1,R1,Krzysztof Ratajski,Jim Long,0.7992,1,0.7,0.6993,0.8336
+2026-12-08T20:23+01:00,darts-elo-v1.3.1,R1,Sebastian Bialecki,Christian Perez,0.8315,1,0.7,0.9151,0.7793
+2026-12-08T20:23+01:00,darts-elo-v1.3.1,R1,Gian van Veen,Fred Krueger,0.9384,1,0.7,0.9641,0.9227
+2026-12-08T20:23+01:00,darts-elo-v1.3.1,R1,Peter Wright,Henry Coates,0.2867,1,0.7,0.3214,0.2725
+2026-12-08T20:23+01:00,darts-elo-v1.3.1,R1,Daryl Gurney,Andras Borbely,0.8189,1,0.7,0.7433,0.8455
+2026-12-08T20:23+01:00,darts-elo-v1.3.1,R1,Mensur Suljović,Stef Kosters,0.8162,1,0.7,0.8531,0.7984
+2026-12-08T20:23+01:00,darts-elo-v1.3.1,R1,Danny Noppert,Brayden Hall,0.9181,1,0.7,0.9358,0.9092
+2026-12-08T20:23+01:00,darts-elo-v1.3.1,R1,Justin Hood,Daniel Larsson,0.8279,1,0.7,0.9119,0.776
+2026-12-08T20:23+01:00,darts-elo-v1.3.1,R1,Gary Anderson,Jurjen van der Velde,0.8746,1,0.7,0.8396,0.8874
+2026-12-08T20:23+01:00,darts-elo-v1.3.1,R1,Michael Smith,Brody Klinge,0.6064,1,0.7,0.8306,0.484
+2026-12-08T20:23+01:00,darts-elo-v1.3.1,R1,Ross Smith,Rusty-Jake Rodriguez,0.9046,1,0.7,0.9626,0.8608
+2026-12-08T20:23+01:00,darts-elo-v1.3.1,R1,Rob Owen,David Cameron,0.6599,1,0.7,0.5729,0.6944
+2026-12-08T20:23+01:00,darts-elo-v1.3.1,R1,Niels Zonneveld,Gary Mawson,0.9304,1,0.7,0.9377,0.927
+2026-12-08T20:23+01:00,darts-elo-v1.3.1,R1,Madars Razma,Paolo Nebrida,0.6318,1,0.7,0.7131,0.5941
+2026-12-08T20:23+01:00,darts-elo-v1.3.1,R1,Stephen Bunting,Motomu Sakai,0.8591,1,0.7,0.9317,0.8119
+2026-12-08T20:23+01:00,darts-elo-v1.3.1,R1,Lukas Wenig,Vicky Pruim,0.9012,1,0.7,0.787,0.9308
+2026-12-08T20:23+01:00,darts-elo-v1.3.1,R1,Dirk van Duijvenbode,Rudie Van Staden,0.9382,1,0.7,0.8999,0.95
+2026-12-08T20:23+01:00,darts-elo-v1.3.1,R1,Raymond van Barneveld,Gemma Hayter,0.848,1,0.7,0.8492,0.8475
+2026-12-08T20:23+01:00,darts-elo-v1.3.1,R1,Gerwyn Price,Raymond Smith,0.9279,1,0.7,0.983,0.8711
+2026-12-08T20:23+01:00,darts-elo-v1.3.1,R1,Alan Soutar,Alexander Merkx,0.5962,1,0.7,0.451,0.655
+2026-12-08T20:23+01:00,darts-elo-v1.3.1,R1,Niko Springer,Tom Bissell,0.5313,1,0.7,0.5208,0.5357
+2026-12-08T20:23+01:00,darts-elo-v1.3.1,R1,Brendan Dolan,Ryuta Arihara,0.7028,1,0.7,0.8753,0.5974
+2026-12-08T20:23+01:00,darts-elo-v1.3.1,R1,Ryan Searle,Tom Sykes,0.5591,1,0.7,0.5567,0.5601
+2026-12-08T20:23+01:00,darts-elo-v1.3.1,R1,Mickey Mansell,Cam Crabtree,0.6427,1,0.7,0.6978,0.6178
+2026-12-08T20:23+01:00,darts-elo-v1.3.1,R1,Luke Woodhouse,Ben Robb,0.8496,1,0.7,0.9004,0.8221
+2026-12-08T20:23+01:00,darts-elo-v1.3.1,R1,Richard Veenstra,Man Lok Leung,0.7254,1,0.7,0.8511,0.655
+2026-12-08T20:23+01:00,darts-elo-v1.3.1,R1,Michael van Gerwen,Jose Marques,0.9538,1,0.7,0.9668,0.9468
+2026-12-08T20:23+01:00,darts-elo-v1.3.1,R1,Keane Barry,Fallon Sherrock,0.8016,1,0.7,0.8258,0.7905
+2026-12-08T20:23+01:00,darts-elo-v1.3.1,R1,Ryan Joyce,Leon Weber,0.8094,1,0.7,0.822,0.8038
+2026-12-08T20:23+01:00,darts-elo-v1.3.1,R1,Mike De Decker,Nitin Kumar,0.8239,1,0.7,0.7702,0.8437
+2026-12-08T20:23+01:00,darts-elo-v1.3.1,R1,Wessel Nijman,Jamai van den Herik,0.8935,1,0.7,0.9075,0.887
+2026-12-08T20:23+01:00,darts-elo-v1.3.1,R1,Max Hopp,Greg Ritchie,0.6153,1,0.7,0.6892,0.5817
+2026-12-08T20:23+01:00,darts-elo-v1.3.1,R1,Damon Heta,Anton Ostlund,0.8159,1,0.7,0.8075,0.8194
+2026-12-08T20:23+01:00,darts-elo-v1.3.1,R1,Dave Chisnall,Lisa Ashton,0.8927,1,0.7,0.8253,0.9138
+2026-12-09T18:20+01:00,darts-elo-v1.3.1,R1,Luke Littler,Christian Kist,0.9561,1,0.7,0.9571,0.9557
+2026-12-09T18:20+01:00,darts-elo-v1.3.1,R1,Maik Kuivenhoven,Adam Sevada,0.7364,1,0.7,0.853,0.6714
+2026-12-09T18:20+01:00,darts-elo-v1.3.1,R1,Joe Cullen,Tommy Morris,0.3422,1,0.7,0.2001,0.416
+2026-12-09T18:20+01:00,darts-elo-v1.3.1,R1,Scott Williams,Jeffrey de Zwaan,0.6392,1,0.7,0.6185,0.6479
+2026-12-09T18:20+01:00,darts-elo-v1.3.1,R1,Chris Dobey,Cor Dekker,0.8317,1,0.7,0.788,0.8481
+2026-12-09T18:20+01:00,darts-elo-v1.3.1,R1,Ian White,Kam Weng Cheng,0.7869,1,0.7,0.7473,0.8025
+2026-12-09T18:20+01:00,darts-elo-v1.3.1,R1,Kevin Doets,Dawid Herberg,0.959,1,0.7,0.9689,0.9538
+2026-12-09T18:20+01:00,darts-elo-v1.3.1,R1,Connor Scutt,Carl Wilson,0.7351,1,0.7,0.7673,0.7205
+2026-12-09T18:20+01:00,darts-elo-v1.3.1,R1,James Wade,Beau Greaves,0.6631,1,0.7,0.6368,0.6741
+2026-12-09T18:20+01:00,darts-elo-v1.3.1,R1,Gabriel Clemens,Mal Cuming,0.7633,1,0.7,0.9009,0.6741
+2026-12-09T18:20+01:00,darts-elo-v1.3.1,R1,Cameron Menzies,Jack Drayton,0.8215,1,0.7,0.9344,0.7393
+2026-12-09T18:20+01:00,darts-elo-v1.3.1,R1,Jeffrey de Graaf,David Fidler,0.8698,1,0.7,0.9019,0.8535
+2026-12-09T18:20+01:00,darts-elo-v1.3.1,R1,Nathan Aspinall,Jimmy van Schie,0.8337,1,0.7,0.8415,0.8302
+2026-12-09T18:20+01:00,darts-elo-v1.3.1,R1,Callan Rydz,Kaya Baysal,0.7093,1,0.7,0.8421,0.6358
+2026-12-09T18:20+01:00,darts-elo-v1.3.1,R1,Rob Cross,Derek Coulson,0.7031,1,0.7,0.7615,0.6757
+2026-12-09T18:20+01:00,darts-elo-v1.3.1,R1,Ricardo Pietreczko,Daniel Klose,0.5672,1,0.7,0.6525,0.529
+2026-12-09T18:20+01:00,darts-elo-v1.3.1,R1,Luke Humphries,Owen Bates,0.9359,1,0.7,0.9499,0.9289
+2026-12-09T18:20+01:00,darts-elo-v1.3.1,R1,Bradley Brooks,Paul Krohne,0.7089,1,0.7,0.7857,0.6714
+2026-12-09T18:20+01:00,darts-elo-v1.3.1,R1,William O'Connor,Lihao Wen,0.9045,1,0.7,0.9045,0.9045
+2026-12-09T18:20+01:00,darts-elo-v1.3.1,R1,Ritchie Edhouse,Darius Labanauskas,0.4309,1,0.7,0.3678,0.4589
+2026-12-09T18:20+01:00,darts-elo-v1.3.1,R1,Josh Rock,Adam Gawlas,0.7688,1,0.7,0.7168,0.7889
+2026-12-09T18:20+01:00,darts-elo-v1.3.1,R1,James Hurrell,Charlie Manby,0.4503,1,0.7,0.5253,0.4187
+2026-12-09T18:20+01:00,darts-elo-v1.3.1,R1,Jermaine Wattimena,Jesus Salate,0.9235,1,0.7,0.915,0.927
+2026-12-09T18:20+01:00,darts-elo-v1.3.1,R1,Ricky Evans,Darryl Pilgrim,0.5229,1,0.7,0.4942,0.5352
+2026-12-09T18:20+01:00,darts-elo-v1.3.1,R1,Jonny Clayton,Joe Hunt,0.7652,1,0.7,0.7805,0.7584
+2026-12-09T18:20+01:00,darts-elo-v1.3.1,R1,Cristo Reyes,Archie Self,0.6606,1,0.7,0.844,0.5568
+2026-12-09T18:20+01:00,darts-elo-v1.3.1,R1,Andrew Gilding,Lok Yin Lee,0.8527,1,0.7,0.8525,0.8528
+2026-12-09T18:20+01:00,darts-elo-v1.3.1,R1,Kim Huybrechts,Haruki Muramatsu,0.8492,1,0.7,0.9274,0.7986
+2026-12-09T18:20+01:00,darts-elo-v1.3.1,R1,Martin Schindler,Mario Vandenbogaerde,0.7961,1,0.7,0.8138,0.7882
+2026-12-09T18:20+01:00,darts-elo-v1.3.1,R1,Karel Sedláček,David Munyua,0.8906,1,0.7,0.8822,0.8941
+2026-12-09T18:20+01:00,darts-elo-v1.3.1,R1,Krzysztof Ratajski,Jim Long,0.7978,1,0.7,0.6993,0.8319
+2026-12-09T18:20+01:00,darts-elo-v1.3.1,R1,Sebastian Bialecki,Christian Perez,0.8338,1,0.7,0.9151,0.7833
+2026-12-09T18:20+01:00,darts-elo-v1.3.1,R1,Gian van Veen,Fred Krueger,0.9401,1,0.7,0.9641,0.9257
+2026-12-09T18:20+01:00,darts-elo-v1.3.1,R1,Peter Wright,Henry Coates,0.2991,1,0.7,0.3214,0.2898
+2026-12-09T18:20+01:00,darts-elo-v1.3.1,R1,Daryl Gurney,Andras Borbely,0.8189,1,0.7,0.7433,0.8455
+2026-12-09T18:20+01:00,darts-elo-v1.3.1,R1,Mensur Suljović,Stef Kosters,0.8173,1,0.7,0.8531,0.8001
+2026-12-09T18:20+01:00,darts-elo-v1.3.1,R1,Danny Noppert,Brayden Hall,0.9181,1,0.7,0.9358,0.9092
+2026-12-09T18:20+01:00,darts-elo-v1.3.1,R1,Justin Hood,Daniel Larsson,0.8289,1,0.7,0.9119,0.7777
+2026-12-09T18:20+01:00,darts-elo-v1.3.1,R1,Gary Anderson,Jurjen van der Velde,0.8758,1,0.7,0.8396,0.889
+2026-12-09T18:20+01:00,darts-elo-v1.3.1,R1,Michael Smith,Brody Klinge,0.6018,1,0.7,0.8306,0.4771
+2026-12-09T18:20+01:00,darts-elo-v1.3.1,R1,Ross Smith,Rusty-Jake Rodriguez,0.9056,1,0.7,0.9626,0.8628
+2026-12-09T18:20+01:00,darts-elo-v1.3.1,R1,Rob Owen,David Cameron,0.6599,1,0.7,0.5729,0.6944
+2026-12-09T18:20+01:00,darts-elo-v1.3.1,R1,Niels Zonneveld,Gary Mawson,0.9226,1,0.7,0.9377,0.9151
+2026-12-09T18:20+01:00,darts-elo-v1.3.1,R1,Madars Razma,Paolo Nebrida,0.6266,1,0.7,0.7131,0.5865
+2026-12-09T18:20+01:00,darts-elo-v1.3.1,R1,Stephen Bunting,Motomu Sakai,0.8591,1,0.7,0.9317,0.8119
+2026-12-09T18:20+01:00,darts-elo-v1.3.1,R1,Lukas Wenig,Vicky Pruim,0.9012,1,0.7,0.787,0.9308
+2026-12-09T18:20+01:00,darts-elo-v1.3.1,R1,Dirk van Duijvenbode,Rudie Van Staden,0.9382,1,0.7,0.8999,0.95
+2026-12-09T18:20+01:00,darts-elo-v1.3.1,R1,Raymond van Barneveld,Gemma Hayter,0.848,1,0.7,0.8492,0.8475
+2026-12-09T18:20+01:00,darts-elo-v1.3.1,R1,Gerwyn Price,Raymond Smith,0.9286,1,0.7,0.983,0.8728
+2026-12-09T18:20+01:00,darts-elo-v1.3.1,R1,Alan Soutar,Alexander Merkx,0.5962,1,0.7,0.451,0.655
+2026-12-09T18:20+01:00,darts-elo-v1.3.1,R1,Niko Springer,Tom Bissell,0.5313,1,0.7,0.5208,0.5357
+2026-12-09T18:20+01:00,darts-elo-v1.3.1,R1,Brendan Dolan,Ryuta Arihara,0.7028,1,0.7,0.8753,0.5974
+2026-12-09T18:20+01:00,darts-elo-v1.3.1,R1,Ryan Searle,Tom Sykes,0.5608,1,0.7,0.5567,0.5625
+2026-12-09T18:20+01:00,darts-elo-v1.3.1,R1,Mickey Mansell,Cam Crabtree,0.6427,1,0.7,0.6978,0.6178
+2026-12-09T18:20+01:00,darts-elo-v1.3.1,R1,Luke Woodhouse,Ben Robb,0.8496,1,0.7,0.9004,0.8221
+2026-12-09T18:20+01:00,darts-elo-v1.3.1,R1,Richard Veenstra,Man Lok Leung,0.7254,1,0.7,0.8511,0.655
+2026-12-09T18:20+01:00,darts-elo-v1.3.1,R1,Michael van Gerwen,Jose Marques,0.9538,1,0.7,0.9668,0.9468
+2026-12-09T18:20+01:00,darts-elo-v1.3.1,R1,Keane Barry,Fallon Sherrock,0.8005,1,0.7,0.8258,0.7889
+2026-12-09T18:20+01:00,darts-elo-v1.3.1,R1,Ryan Joyce,Leon Weber,0.8094,1,0.7,0.822,0.8038
+2026-12-09T18:20+01:00,darts-elo-v1.3.1,R1,Mike De Decker,Nitin Kumar,0.8239,1,0.7,0.7702,0.8437
+2026-12-09T18:20+01:00,darts-elo-v1.3.1,R1,Wessel Nijman,Jamai van den Herik,0.8954,1,0.7,0.9075,0.8897
+2026-12-09T18:20+01:00,darts-elo-v1.3.1,R1,Max Hopp,Greg Ritchie,0.6153,1,0.7,0.6892,0.5817
+2026-12-09T18:20+01:00,darts-elo-v1.3.1,R1,Damon Heta,Anton Ostlund,0.8159,1,0.7,0.8075,0.8194
+2026-12-09T18:20+01:00,darts-elo-v1.3.1,R1,Dave Chisnall,Lisa Ashton,0.8934,1,0.7,0.8253,0.9146

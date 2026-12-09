@@ -1,0 +1,45 @@
+---
+title: About
+subtitle: What Scorito is, what its games ask of a forecast, and how Scoracle is built.
+---
+
+[← Home](index.qmd){.sc-back}
+
+## What Scorito is
+
+[Scorito](https://www.scorito.com/) is a Dutch platform for prediction games around large
+sports events: football tournaments, the cycling classics and grand tours, Formula 1,
+tennis, darts. A game opens some weeks before its event
+([game centre](https://www.scorito.com/gamecenter)). Each participant then makes an entry
+within the rules of that game, usually a team of players, riders or drivers under
+constraints such as a team size, categories or a budget, and sometimes a prediction per
+match or race. During the event the entry earns points for what the selected competitors
+do, and participants compare their totals in a general ranking and in groups they form
+with friends or colleagues.
+
+Scoracle is an independent personal project, not affiliated with or endorsed by Scorito.
+
+## What that asks of a forecast
+
+The scoring rules differ per game, so the quantity worth forecasting differs too. In the
+darts game the title favourite matters less than the expected number of match wins of each
+player, weighted by the points their category earns. A forecast for a Scorito game is
+therefore a probability for every result that earns points, not a prediction of the
+winner.
+
+## How it is built
+
+Every model choice is recorded with its evidence, and choices made on judgement rather
+than measurement are labelled as such
+([model card](darts-2026/method/model-card.qmd)). Ideas that did not improve the out-of-sample score
+are kept on record: the [darts experiments](darts-2026/method/experiments.qmd) list both.
+
+| Part | Tools |
+|---|---|
+| Code | Python 3.12, with DuckDB for data and Pydantic for validated inputs |
+| Tests | pytest; the model code and the scoring rules are covered by unit tests |
+| Data (darts) | DartsAPI (match results), OddsPapi (bookmaker odds), Wikipedia (live results) |
+| Reproducibility | each model version is a git tag; experiments pin their baseline settings |
+| Website | Quarto, built from the report files; figures drawn as SVG from the same data |
+
+The source code is published together with this site.

@@ -1,0 +1,38 @@
+/*-- scss:defaults --*/
+// Dark colours. The green ramp is reversed, so "almost never" fades into the background.
+$body-bg: #141414;
+$body-color: #dededb;
+$link-color: #72c4b2;
+$primary: #3fa994;
+$secondary: #b0b0ad;
+$border-color: #343432;
+$code-color: #d6d6d2;
+$code-bg: #1e1e1d;
+$navbar-bg: #141414;
+$navbar-fg: #ededeb;
+$navbar-hl: #72c4b2;
+$sidebar-bg: #141414;
+$footer-bg: #141414;
+$callout-color-note: #3fa994;
+$callout-color-warning: #f08a5d;
+
+/*-- scss:rules --*/
+:root {
+  --sc-bg: #141414;
+  --sc-fg: #ededeb;
+  --sc-text: #dededb;
+  --sc-fg-light: #b0b0ad;
+  --sc-fg-lighter: #73736f;
+  --sc-data: #3fa994;
+  --sc-link: #72c4b2;
+  --sc-pick: #e2632e;
+  --sc-up: #4cc38a;
+  --sc-down: #f0776a;
+  --sc-h1: #0b4c42; --sc-h2: #105a4e; --sc-h3: #136b5c; --sc-h4: #1f8a77;
+  --sc-h5: #3fa994; --sc-h6: #72c4b2; --sc-h7: #a6dccf;
+  --sc-ink-low: #f0efec;
+  --sc-ink-high: #0b0b0b;
+  --sc-surface-2: #1e1e1d;
+  --sc-line: #343432;
+  --sc-muted: #8f8f8b;
+}

@@ -1,0 +1,97 @@
+---
+pagetitle: Scoracle
+toc: false
+page-layout: article
+body-classes: sc-home  # one reading width for the whole page (scoracle.scss)
+sidebar: false  # the "All events" link in an event sidebar points here; this page has none
+---
+
+::: {.sc-hero}
+# Scoracle
+
+Probabilistic forecasts for the sports prediction games of [Scorito](https://www.scorito.com/). For each event I rate the
+competitors from public match data, simulate the event, and choose the entry that maximises
+expected points under the game's scoring rules. Every forecast is logged before the match
+and scored against the result.
+
+```{=html}
+<div class="sc-buttons"><a class="primary" href="darts-2026/index.html">Current event: Darts 2026/27 →</a><a href="#events">Events</a><a href="about.html">About the project</a><a href="https://github.com/OWMat/scoracle">Source code</a></div>
+```
+:::
+
+::: {.sc-eyebrow}
+Approach
+:::
+
+## The same five steps for every event
+
+Scorito is a Dutch platform for prediction games around large sports events. Before an
+event starts, each participant picks players, riders or drivers within the rules of that
+game, and earns points for what those picks achieve; the current games are in Scorito's
+[game centre](https://www.scorito.com/gamecenter). The games differ per sport: a team of
+darts players, a tennis bracket, a cycling team within a budget. The sport decides the
+model; the sequence around it stays the same.
+
+```{=html}
+<div class="sc-flow">
+<div><b>Data</b>Public results of past matches or races and, where a bookmaker prices the event, the odds.</div>
+<div><b>Rating model</b>A strength estimate per competitor, tested on past events with only the results that preceded each of them.</div>
+<div><b>Simulation</b>The event is played many times from the draw or start list, which gives each competitor's probability per round or stage.</div>
+<div><b>Entry</b>Those probabilities and the game's points table give expected points; the entry is the best one the rules allow.</div>
+<div><b>Evaluation</b>Each forecast is stored before the match and scored against the result afterwards.</div>
+</div>
+```
+
+::: {.sc-eyebrow}
+Events
+:::
+
+## Events {#events}
+
+Each event is a project of its own, with its own model, validation and pages. The numbers
+in an event's box belong to that event only.
+
+::: {.sc-event}
+::: {.sc-event-head}
+[Darts]{.sport} [Current event]{.status .live}
+:::
+
+### [PDC World Championship 2026/27 [→]{.arrow}](darts-2026/index.qmd)
+
+128 players, 127 matches, 11 December 2026 to 3 January 2027. Scorito's game asks for a
+team of 20 players before the first match, with a fixed number from each of six categories
+(A for the favourites to F for the outsiders), and a captain in every round. A win by a
+lower-category player is worth more points.
+
+{{< include darts-2026/_generated/home.md >}}
+
+```{=html}
+<div class="sc-buttons"><a class="primary" href="darts-2026/index.html">Forecast →</a><a href="darts-2026/bracket.html">Bracket</a><a href="darts-2026/ratings.html">Elo</a><a href="darts-2026/how-it-went.html">How it went</a><a href="darts-2026/evaluation.html">Evaluation</a><a href="darts-2026/method/index.html">Method</a><a href="darts-2026/method/experiments.html">Experiments</a></div>
+```
+:::
+
+Planned for 2027, in order of their start:
+
+```{=html}
+<div class="sc-planned">
+<div><span class="sport">Tennis</span><span><b>Australian Open</b> <span class="what">· 128 players in each singles draw, hard court</span></span><span class="when">January</span></div>
+<div><span class="sport">Formula 1</span><span><b>2027 season</b> <span class="what">· a prediction for every race weekend instead of one tournament</span></span><span class="when">March to December</span></div>
+<div><span class="sport">Tennis</span><span><b>Roland Garros</b> <span class="what">· the same draw format on clay</span></span><span class="when">May to June</span></div>
+<div><span class="sport">Tennis</span><span><b>Wimbledon</b> <span class="what">· grass, the third surface of the tennis year</span></span><span class="when">June to July</span></div>
+<div><span class="sport">Cycling</span><span><b>Tour de France</b> <span class="what">· a team of riders chosen before the start, three weeks</span></span><span class="when">July</span></div>
+</div>
+```
+
+::: {.sc-eyebrow}
+Principles
+:::
+
+## How the forecasts are kept honest
+
+```{=html}
+<div class="sc-cards sc-plain">
+<div class="sc-card"><b>Forecasts only</b><p>Scoracle produces probabilities and a recommended entry. I enter the picks in Scorito by hand. Nothing in the project logs in to Scorito, submits picks or collects data from Scorito's website.</p></div>
+<div class="sc-card"><b>Frozen before the event</b><p>The rating model used for an event is fixed with a version tag before the draw. Changes require an experiment with an out-of-sample test chosen in advance, and a new version.</p></div>
+<div class="sc-card"><b>Scored afterwards</b><p>Every match forecast is stored with its time stamp before the match. After the event the forecasts are scored against the results, including the ones that were wrong. A single tournament carries a large random component, which limits what one event can show.</p></div>
+</div>
+```

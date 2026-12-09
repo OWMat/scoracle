@@ -1,0 +1,11 @@
+---
+title: Bracket
+subtitle: >-
+  All 127 matches. A match whose two players are known shows each player's probability of
+  winning it; a match further ahead shows the players most likely to get there and each
+  one's probability of reaching it; a finished match shows the score in sets.
+toc: false
+page-layout: full
+---
+
+{{< include _generated/bracket.md >}}

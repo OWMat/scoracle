@@ -1,0 +1,51 @@
+---
+title: How it went
+subtitle: >-
+  My Scorito team at the PDC World Championship 2026/27: the points per round, where they
+  came from, and what the forecast expected.
+toc: false
+page-layout: full
+---
+
+This page follows the team through the tournament. Whether the forecasts themselves were
+good, apart from what my team made of them, is on the [evaluation page](evaluation.qmd).
+
+{{< include _generated/went-summary.md >}}
+
+## Points per round
+
+A win by a player in my team earns the points of that round for the player's category; the
+points of the captain count three or four times. The expectation is the same sum with each
+win weighted by its probability ([simulation and team](method/simulation.qmd#expected-points)).
+
+{{< include _generated/went-rounds.md >}}
+
+## Place in Scorito's ranking
+
+{{< include _generated/went-standing.md >}}
+
+## The team, match by match
+
+{{< include _generated/went-team.md >}}
+
+## Each pick against its expectation
+
+{{< include _generated/went-picks.md >}}
+
+## The forecast round by round
+
+After every round the forecast runs again with the results so far, and simulates only what
+is still to be played. The figure shows how the forecast of my final total moved, next to
+the points the team had scored at each stage.
+
+{{< include _generated/went-progress.md >}}
+
+## The total among the simulated tournaments
+
+A single tournament has a large random component: the same team, with the same
+probabilities, scores very different totals from one simulated tournament to the next. The
+figure shows that spread as forecast before the first match, and places the total I scored
+in it once the tournament is over, which separates a good forecast from a fortunate draw of
+results only in part.
+
+{{< include _generated/went-distribution.md >}}

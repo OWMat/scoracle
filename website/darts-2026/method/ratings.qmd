@@ -1,0 +1,177 @@
+---
+title: Ratings
+subtitle: >-
+  Step 2: an Elo rating for every player, built from the match results. This is the only
+  part of the forecast that is fitted to past data; it is frozen as version 1.3.1.
+toc: true
+---
+
+## The Elo update
+
+Every player has a rating $R$. Before a match between players $A$ and $B$, the expected
+score of $A$ is
+
+$$
+E_A = \frac{1}{1 + 10^{-(R_A - R_B)/400}} ,
+$$ {#eq-elo-expected}
+
+so a difference of 400 points corresponds to odds of 10 to 1, and a difference of 100
+points gives the stronger player 0.64. After the match both ratings move by the difference
+between the result and that expectation:
+
+$$
+R_A \leftarrow R_A + K \,(S_A - E_A) ,
+$$ {#eq-elo-update}
+
+where $S_A$ is 1 if $A$ won and 0 if not, and $K$ sets the size of the step. $B$ moves by
+the same amount in the other direction. A surprising result moves the ratings more than an
+expected one:
+
+| Win against | Expected score | Rating change ($K = 24$) |
+|---|---|---|
+| an equal opponent | 0.50 | +12 |
+| a player rated 200 points higher | 0.24 | +18 |
+| a player rated 200 points lower | 0.76 | +6 |
+
+The strength of the opponent is built in, and old results lose weight without any explicit
+rule, because every new match moves the rating: for a typical top player, a match from six
+months ago still counts for about 13% and one from a year ago for less than 2%.
+
+A plain Elo of this kind, with everyone starting at 1500 and $K$ = 32 at majors and 24
+elsewhere, is how most public darts ratings work, and it is the baseline for what follows.
+Each of the six changes below had to beat it in the [rolling-origin test](validation.qmd)
+before I kept it. The log losses quoted on this page are averages over the six test
+quarters on majors and the World Championship, as reported in each experiment.
+
+## 1. Clean data
+
+The results come from DartsAPI and start on 1 November 2024. Before the model sees them,
+
+- 302 duplicate matches are removed (the provider stores some events twice);
+- amateur WDF events count as minor events, also when they are filed under a PDC
+  competition;
+- the Women's Series is left out: it is largely a closed group, so its winners reached high
+  ratings that said little about their level against the tour (experiment 001);
+- matches are processed by date and, within a day, by round, so that a final is never
+  processed before its own quarter-final.
+
+## 2. Starting ratings from a batch fit
+
+Elo is a closed system: points only move between players who meet. Tour players mostly
+meet each other, and regional amateurs mostly meet each other, so if everyone starts at
+1500 the two groups never get a proper exchange rate. Ricky Evans, a tour player with a
+slightly losing record and world number 52, ended up level with unknown amateurs at rank
+284.
+
+So the first four months, November 2024 to February 2025, are fitted in one go with a
+Bradley–Terry model: the same formula as @eq-elo-expected, but with the ratings chosen so
+that all results of the period together are as likely as possible. Because it uses every
+match between the two groups at once, it puts everyone on one scale. A weak pull towards
+1500 keeps players with only wins or only losses at a finite rating. The Elo updates take
+over on 1 March 2025, and players who first appear later start at 1457, the typical fitted
+rating of a player who only played minor events.
+
+This lowered the log loss from 0.6352 to 0.6272, better in 5 of 6 quarters, and moved
+Ricky Evans from rank 284 to around 100 (experiment 007).
+
+## 3. Step size by event
+
+| Match type | $K$ |
+|---|---|
+| Majors and the World Championship | 48 |
+| Tour events (Players Championship, European Tour, World Series) | 24 |
+| Qualifiers and other minor events | 8 |
+| Players rated 2000 or more (roughly the top 10) | 0.75 × the above |
+
+Qualifiers are often played against amateurs and say little about tour strength; lowering
+their $K$ from 24 to 8 was the largest single improvement among the step sizes tried
+(experiment 002). The higher $K$ at majors helped on average
+but in only 3 of 6 quarters, the weakest evidence behind any setting in the model
+(experiment 004).
+
+The smaller step for top players follows FIDE's practice in chess. A player who is
+expected to win 90% of the time loses many points with every defeat: after four losses in
+six weeks, Luke Littler had dropped below Luke Humphries. With the factor 0.75 a bad month
+moves the very best less. This helped in 5 of 6 quarters, from 0.6223 to 0.6200
+(experiment 009).
+
+## 4. Margin of victory
+
+A 6–0 says more about two players than a 6–5, which often comes down to one missed double.
+The step size is therefore scaled by the score:
+
+$$
+K_\text{match} = K \times \bigl(1 + 1.5\,(m - 0.5)\bigr) \times d ,
+\qquad m = \frac{\text{winner's legs} - \text{loser's legs}}{\text{winner's legs}} .
+$$ {#eq-margin}
+
+A 6–0 ($m = 1$) then counts 1.75 times an ordinary win and a 6–5 ($m = 1/6$) half as much.
+The damping factor $d = 2.2 / (0.001 \times \text{rating advantage of the winner} + 2.2)$,
+taken from FiveThirtyEight's NFL Elo, reduces this for favourites: strong players are
+expected to win big against weak ones, and without it they would gain rating just by doing
+what was expected. The margin only changes how far ratings move; the forecasts are still
+about who wins.
+
+This helped in all six quarters, from 0.6271 to 0.6223 (experiment 008).
+
+## 5. Decline during long breaks
+
+A player who has not played for months is probably not as sharp as their last rating
+says. After 60 days without a match the rating drifts towards the newcomer level of 1457,
+halving the distance every 180 days:
+
+$$
+R = 1457 + (R_\text{last} - 1457) \times 0.5^{(t - 60)/180} ,
+$$ {#eq-decay}
+
+where $t$ is the number of days since the last match. Without it, Boris Krčmar, who had not
+played since March, ranked 38th.
+
+{{< include ../_generated/figure-inactivity.md >}}
+
+::: {.callout-note .judgement title="Judgement call" appearance="simple"}
+This setting rests on judgement rather than measurement. With the batch fit in place,
+switching the decline off scored 0.003 better (experiment 007), but left players who had
+stopped playing far too high. A later check found that some decline is clearly needed, but
+that this version takes off too much after breaks of six months or more: strong players
+won 65% of their first matches back where the model gave them 54%, over 48 matches. A
+gentler decline gains 0.001 to 0.002 and is the first candidate for the next version
+(experiment 011).
+:::
+
+## 6. A fixed order
+
+Matches on the same day are processed by round, and remaining ties by match id. Every run
+therefore gives exactly the same ratings, which makes the test results reproducible. This
+is the only difference between versions 1.3 and 1.3.1.
+
+## What did not make it
+
+I tried about forty variants. These sounded reasonable and did not survive the test:
+
+| Idea | Result |
+|---|---|
+| A lower starting rating for newcomers | Worse at the World Championship |
+| Pulling forecasts for inexperienced players towards 50% | Worse at every strength level |
+| More weight on recent form | Worse; Elo already leans on recent results |
+| More than one year of history before the batch fit | No gain; rated tour players too high against qualifiers |
+| Extra weight for World Championship matches | Too few matches to tell |
+| Wins over inexperienced opponents count less | Worse |
+| A personal bonus for players who do better on stage than on the floor | Better on one holdout period, noise across six quarters |
+| A higher $K$ for a player's first 20 matches | No gain once the data were clean |
+
+## All settings
+
+| Setting | Value |
+|---|---|
+| Data from | 1 November 2024 |
+| Batch fit (Bradley–Terry) | November 2024 to February 2025 |
+| Newcomers start at | 1457 |
+| $K$ majors / tour / minor | 48 / 24 / 8 |
+| Top players | 0.75 × $K$ from a rating of 2000 |
+| Margin of victory | weight 1.5, with the damping factor |
+| Decline | after 60 days, half the distance to 1457 every 180 days |
+| Left out | Women's Series |
+
+The [model card](model-card.qmd) has the same information on one page, with the version
+history.

@@ -1,0 +1,99 @@
+# Scorito "WK Darts" managerspel: PDC World Darts Championship 2026/27
+#
+# Every rule is a "fact" with:
+#   value:  the rule itself (null while unknown)
+#   status: confirmed | assumed | unknown
+#   source: where it came from (URL, screenshot, app, own guess)
+#   note:   optional explanation
+#
+# Found out something new? Change the value, set the status, add the source,
+# then run `uv run pytest` to check the file is still valid.
+
+game:
+  id: scorito_darts_wc_2027
+  name: WK Darts 2027
+  sport: darts
+  format: manager # pick a team of players and score as they progress
+  tournament: PDC World Darts Championship 2026/27
+  info_url: https://www.scorito.com/gameinfo/317
+  last_checked: 2026-12-04
+
+registration_opens:
+  value: 2026-11-26
+  status: confirmed
+  source: https://blog.scorito.com/spellen/dartsmanager-wk-darts-spel/ ("vanaf donderdag 26 november")
+  note: exact time unknown; gameinfo countdown agrees
+
+picks_lock:
+  value: before the first match of the tournament (Fri 11 Dec 2026)
+  status: confirmed
+  source: Scorito app, help page 317 (Uitleg, Punten, Spelregels, Deadlines), typed over on 2026-12-04
+  note: >-
+    The 20-player team must be complete before the tournament starts. The exact time is the
+    start of the first match; Scorito's tip is to check the team on the last day (withdrawals, opponents).
+
+rounds:
+  value: [R1, R2, R3, R4, QF, SF, F]
+  status: confirmed
+  source: Scorito points table (round 1-4, quarter-final, semi-final, final), 2026-12-04; the draw on Wikipedia is a 128-player knockout
+
+sets_to_win:
+  value: {R1: 3, R2: 3, R3: 4, R4: 4, QF: 5, SF: 6, F: 7}
+  status: assumed
+  source: PDC World Championship 2025/26 format (best of 5, 5, 7, 7, 9, 11, 13 sets)
+  note: tournament format, not a Scorito rule; each set is first to 3 legs; taken from the 2025/26 edition.
+
+team_size:
+  value: 20
+  status: confirmed
+  source: https://www.scorito.com/gameinfo/317
+
+categories:
+  value: [A, B, C, D, E, F]
+  status: confirmed
+  source: https://www.scorito.com/gameinfo/317
+  note: players assigned mainly by ranking (A = highest)
+
+players_per_category:
+  value: {A: 3, B: 3, C: 3, D: 3, E: 4, F: 4}
+  status: confirmed
+  source: Scorito app, help page 317 (Uitleg, Punten, Spelregels, Deadlines), typed over on 2026-12-04
+
+points_per_round:
+  value:
+    R1: {A: 10, B: 15, C: 25, D: 35, E: 50, F: 75}
+    R2: {A: 15, B: 25, C: 35, D: 50, E: 75, F: 100}
+    R3: {A: 25, B: 35, C: 50, D: 75, E: 100, F: 150}
+    R4: {A: 35, B: 50, C: 100, D: 125, E: 150, F: 180}
+    QF: {A: 50, B: 100, C: 150, D: 180, E: 180, F: 180}
+    SF: {A: 100, B: 150, C: 180, D: 180, E: 180, F: 180}
+    F: {A: 125, B: 180, C: 180, D: 180, E: 180, F: 180}
+  status: confirmed
+  source: Scorito app, help page 317 (Uitleg, Punten, Spelregels, Deadlines), typed over on 2026-12-04
+  note: >-
+    Points for winning a match in that round (the final: winning the tournament), times the
+    captain multiplier. Capped at 180, so from the quarter-finals the low categories pay the
+    same. A win by walkover, no-show or disqualification of the opponent scores too. A player
+    replaced before his first match scores nothing, also not through his replacement.
+
+captain_multiplier:
+  value: {R1: 3, R2: 3, R3: 3, R4: 3, QF: 4, SF: 4, F: 4}
+  status: confirmed
+  source: Scorito app, help page 317 (Uitleg, Punten, Spelregels, Deadlines), typed over on 2026-12-04
+  note: >-
+    One captain per round, optional (none = no multiplier). Can be chosen or changed as long
+    as that player's match has not started; locked for the round once it has. So within a
+    nine-day round 1 the choice can wait for the newest odds of a later match.
+
+transfers:
+  value: false
+  status: assumed
+  source: Scorito app, help page 317 (Uitleg, Punten, Spelregels, Deadlines), typed over on 2026-12-04
+  note: >-
+    The rules mention no changes to the team after the deadline, only the captain per round,
+    and no budget or player prices.
+
+tiebreaker:
+  value: earliest sign-up ranks higher
+  status: confirmed
+  source: Scorito app, help page 317 (Uitleg, Punten, Spelregels, Deadlines), typed over on 2026-12-04

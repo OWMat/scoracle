@@ -1,0 +1,45 @@
+# Candidate Scorito points tables for the WK Darts game, written before Scorito published
+# the real table (typed over on 4 Dec 2026). ALL ASSUMED. The pipeline uses them only while
+# points_per_round in scorito_darts_wc_2027.yaml is not confirmed; with the real table in
+# place they no longer affect the forecast, and they remain for the placeholder mode and
+# its tests.
+#
+# Known when they were written: a player scores per match won, points rise per round, lower
+# categories score more, and a screenshot of an earlier edition showed round 2:
+#   A 10, B 15, C 25, D 50, E 50, F 100.
+#
+# Each scenario: points per category for a round with factor 1 (`base`), and a factor per
+# round. Points for a win = base x factor.
+
+# Assumed before Scorito published them (A, B and C had 3 players each; the split of the
+# other 11 over D-F was a guess, which turned out right).
+players_per_category: {A: 3, B: 3, C: 3, D: 3, E: 4, F: 4}
+
+# Assumed: categories follow the Order of Merit position within the field.
+category_by_rank:
+  A: [1, 8]
+  B: [9, 16]
+  C: [17, 32]
+  D: [33, 64]
+  E: [65, 96]
+  F: [97, 128]
+
+baseline: rising
+
+scenarios:
+  flat:
+    description: The screenshot's round 2 points in every round
+    base: {A: 10, B: 15, C: 25, D: 50, E: 50, F: 100}
+    round_factors: {R1: 1, R2: 1, R3: 1, R4: 1, QF: 1, SF: 1, F: 1}
+  rising:
+    description: Screenshot points in round 2, rising steadily per round
+    base: {A: 10, B: 15, C: 25, D: 50, E: 50, F: 100}
+    round_factors: {R1: 0.5, R2: 1, R3: 1.5, R4: 2, QF: 2.5, SF: 3, F: 4}
+  steep:
+    description: Screenshot points in round 2, roughly doubling per round
+    base: {A: 10, B: 15, C: 25, D: 50, E: 50, F: 100}
+    round_factors: {R1: 0.5, R2: 1, R3: 2, R4: 4, QF: 8, SF: 16, F: 32}
+  compressed:
+    description: Rising per round, but low categories pay only 3x instead of 10x
+    base: {A: 10, B: 12, C: 15, D: 20, E: 25, F: 30}
+    round_factors: {R1: 0.5, R2: 1, R3: 1.5, R4: 2, QF: 2.5, SF: 3, F: 4}

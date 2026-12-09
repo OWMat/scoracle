@@ -1,0 +1,169 @@
+<script>
+// Small page behaviour for the generated Scoracle pages. No libraries. Every page works
+// without it: the tables, the bracket and all sections are in the HTML.
+
+// Tables with a search box (ranking, heatmap). The heatmap also has buttons that choose a
+// group of players; searching always looks through all players.
+function setUpFilters() {
+  const rows = document.querySelectorAll("table.sc-filterable tbody tr");
+  if (!rows.length) return;
+  const buttons = document.querySelectorAll(".sc-filters:not(.sc-tabs) button");
+  const search = document.querySelector(".sc-filters input");
+  let group = buttons.length ? "top" : "all";
+
+  function apply() {
+    const query = search ? search.value.trim().toLowerCase() : "";
+    rows.forEach((row) => {
+      const inGroup = group === "all" || row.classList.contains(group);
+      row.hidden = query ? !row.dataset.name.includes(query) : !inGroup;
+    });
+  }
+
+  buttons.forEach((button) => {
+    button.addEventListener("click", () => {
+      group = button.dataset.show;
+      buttons.forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
+      if (search) search.value = "";
+      apply();
+    });
+  });
+  if (search) search.addEventListener("input", apply);
+}
+
+// Heatmap: a line chart of the selected players' chance per round. The numbers are read
+// from the table rows (data-chances), so the chart always shows what the table shows.
+// Clicking a row adds or removes a player; four at most, told apart by colour, by a solid
+// or dashed line and by the name at the end of the line.
+function setUpCompare() {
+  const holder = document.querySelector(".sc-compare");
+  const table = document.querySelector("table.sc-comparable");
+  if (!holder || !table) return;
+  const NS = "http://www.w3.org/2000/svg";
+  const rounds = holder.dataset.rounds.split("|");
+  const rows = new Map();
+  table.querySelectorAll("tbody tr").forEach((row) => rows.set(row.dataset.label, row));
+  // Four fixed places: a player keeps its line style while others come and go.
+  const places = [null, null, null, null];
+  holder.dataset.selected.split("|").filter((name) => rows.has(name))
+    .slice(0, 4).forEach((name, i) => (places[i] = name));
+  let oldest = 0; // the place that is given away when a fifth player is clicked
+  const note = holder.querySelector("p");
+  const svg = document.createElementNS(NS, "svg");
+  holder.insertBefore(svg, note);
+
+  const W = 760, H = 280, left = 44, right = 600, top = 14, bottom = 232;
+  const x = (i) => left + (i * (right - left)) / (rounds.length - 1);
+  const y = (v) => bottom - (v / 100) * (bottom - top);
+  function add(tag, attrs, text) {
+    const node = document.createElementNS(NS, tag);
+    for (const key in attrs) node.setAttribute(key, attrs[key]);
+    if (text !== undefined) node.textContent = text;
+    svg.appendChild(node);
+    return node;
+  }
+
+  function draw() {
+    svg.replaceChildren();
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    svg.setAttribute("role", "img");
+    const selected = places.filter(Boolean);
+    svg.setAttribute("aria-label", "Probability of winning each round: " + selected.join(", "));
+    [0, 25, 50, 75, 100].forEach((v) => {
+      add("line", { x1: left, x2: right, y1: y(v), y2: y(v), class: "grid" });
+      add("text", { x: left - 8, y: y(v) + 4, "text-anchor": "end" }, v + "%");
+    });
+    rounds.forEach((name, i) =>
+      add("text", { x: x(i), y: bottom + 18, "text-anchor": "middle" }, name.replace("-finals", "-final"))
+    );
+    // Names at the line ends, pushed apart where the lines end close together.
+    const ends = places
+      .map((name, s) => name && { name, s, values: rows.get(name).dataset.chances.split(",").map(Number) })
+      .filter(Boolean)
+      .sort((a, b) => b.values.at(-1) - a.values.at(-1));
+    let lastY = -Infinity;
+    ends.forEach((series) => {
+      series.labelY = Math.max(y(series.values.at(-1)) + 4, lastY + 14);
+      lastY = series.labelY;
+    });
+    ends.forEach(({ name, s, values, labelY }) => {
+      const points = values.map((v, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(v).toFixed(1)}`);
+      add("path", { d: points.join(" "), class: "s" + s });
+      values.forEach((v, i) => {
+        const dot = add("circle", { cx: x(i), cy: y(v), r: 4, class: "s" + s });
+        const tip = document.createElementNS(NS, "title");
+        tip.textContent = `${name}, ${rounds[i]}: ${v}%`;
+        dot.appendChild(tip);
+      });
+      add("text", { x: right + 12, y: labelY, class: "name" }, `${name}  ${values.at(-1)}%`);
+    });
+    rows.forEach((row, name) => row.classList.toggle("compared", selected.includes(name)));
+  }
+
+  table.querySelector("tbody").addEventListener("click", (event) => {
+    const row = event.target.closest("tr");
+    if (!row) return;
+    const name = row.dataset.label;
+    const at = places.indexOf(name);
+    const free = places.indexOf(null);
+    if (at >= 0) places[at] = null;
+    else if (free >= 0) places[free] = name;
+    else { places[oldest] = name; oldest = (oldest + 1) % places.length; }
+    draw();
+  });
+  draw();
+}
+
+// Bracket: pointing at a player marks that player in every round and dims the others, so a
+// path through the tournament is easy to follow. A click or tap keeps the path marked
+// until the next click.
+function setUpBracket() {
+  const slots = document.querySelectorAll(".sc-slot[data-player]");
+  if (!slots.length) return;
+  let pinned = null;
+  function mark(player) {
+    slots.forEach((slot) => slot.classList.toggle("trace", slot.dataset.player === player));
+    document.querySelectorAll(".sc-bracket").forEach((b) => b.classList.toggle("sc-tracing", !!player));
+  }
+  slots.forEach((slot) => {
+    slot.addEventListener("mouseenter", () => mark(slot.dataset.player));
+    slot.addEventListener("mouseleave", () => mark(pinned));
+    slot.addEventListener("click", (event) => {
+      if (slot.closest("a")) return; // a section box is a link: let it open the section
+      event.stopPropagation();
+      pinned = pinned === slot.dataset.player ? null : slot.dataset.player;
+      mark(pinned);
+    });
+  });
+}
+
+// Bracket: show one section of the draw at a time. A link to #section-3 (the section boxes
+// in the overview) opens that section.
+function setUpSections() {
+  const tabs = document.querySelector(".sc-tabs");
+  if (!tabs) return;
+  const buttons = tabs.querySelectorAll("button");
+  const sections = document.querySelectorAll('section[id^="section-"]');
+  function show(which) {
+    sections.forEach((s) => (s.hidden = which !== "all" && s.id !== "section-" + which));
+    buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.section === which)));
+  }
+  buttons.forEach((b) => b.addEventListener("click", () => show(b.dataset.section)));
+  function fromHash() {
+    const found = location.hash.match(/^#section-(\d+)$/);
+    if (!found) return false;
+    show(found[1]);
+    document.getElementById("section-" + found[1]).scrollIntoView();
+    return true;
+  }
+  window.addEventListener("hashchange", fromHash);
+  if (!fromHash()) show("1");
+  window.addEventListener("beforeprint", () => show("all"));
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  setUpFilters();
+  setUpCompare();
+  setUpBracket();
+  setUpSections();
+});
+</script>

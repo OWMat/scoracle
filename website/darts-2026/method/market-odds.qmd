@@ -1,0 +1,152 @@
+---
+title: Market odds
+subtitle: >-
+  Step 4: how bookmaker prices enter the forecast, for the matches that have them and for
+  the later rounds that do not have them yet.
+toc: true
+bibliography: ../../references.bib
+---
+
+## Why use odds
+
+My model only knows results. A betting market knows more: injuries and illness,
+withdrawals, how a qualifier has played in events outside my data, and the views of
+everyone who bets on darts. Sports betting markets are hard to beat, and the matches where
+the model is weakest, tour players against qualifiers it has seen little of, are where the
+market's extra information should help most.
+
+I still keep the model in the forecast. A market can also be wrong, and odds only exist for
+matches whose players are known, while the model covers every possible match in every
+round. The model itself never sees odds: they are a separate input with a time stamp, so
+that after the tournament I can compare model, market and the combination.
+
+## Where the odds come from
+
+The odds come from OddsPapi, on its free plan (250 requests a month). One request returns
+one bookmaker's match-winner prices for all listed matches of the tournament. I use three
+bookmakers by default: Pinnacle, Unibet.nl and Toto.nl. The last two publish their prices
+several days earlier than Pinnacle, which matters because the team is fixed before round 1.
+Every download is added to a file with the time
+it was taken; nothing is overwritten.
+
+I only use prices on single matches. Prices on the tournament winner mix strength with the
+draw, and the simulation already handles the draw.
+
+## From prices to a probability
+
+Decimal odds of 8.00 pay 8.00 for every unit staked if the player wins, which corresponds
+to an implied probability of 1 / 8.00 = 12.5%. Take a match priced 1.08 for the favourite
+against 8.00 for the outsider. The two implied probabilities are 92.6% and 12.5%, together
+105.1%. The 5.1% above 100% is the bookmaker's margin, and it has to come out before the
+prices can be read as probabilities. The question is from which player it is taken.
+
+| Method | Where the margin is taken from | Favourite | Outsider |
+|---|---|---|---|
+| Implied by the prices | (margin still included) | 92.6% | 12.5% |
+| Normalisation | Both players in proportion: 4.5 points from the favourite, 0.6 from the outsider | 88.1% | 11.9% |
+| Shin's method | Half from each player: 2.55 points each | 90.0% | 10.0% |
+
+{{< include ../_generated/figure-margin-removal.md >}}
+
+Normalisation, dividing both implied probabilities by their sum, is the common choice. It
+assumes that the bookmaker spreads the margin over the two players in proportion to their
+implied probabilities. Bookmakers do not: bets on outsiders lose more per unit staked than
+bets on favourites, so the outsider's price contains a larger share of the margin. This
+favourite–longshot bias has been measured in tennis, the closest analogue of a darts
+match [@forrest2007; @lahvicka2014]. A normalised probability is therefore too high for the
+outsider.
+
+I use Shin's method [@shin1993], which forecast better than normalisation in a comparison
+across sports and bookmakers [@strumbelj2014]. For a market with two outcomes it reduces
+to taking half the margin off each player [@clarke2017]:
+
+$$
+p_a = \pi_a - \frac{m}{2}, \qquad \pi_a = \frac{1}{o_a}, \quad m = \pi_a + \pi_b - 1 ,
+$$ {#eq-shin}
+
+where $o_a$ and $o_b$ are the decimal odds of the two players, $\pi_a$ and $\pi_b$ their
+implied probabilities, $m$ the margin and $p_a$ the probability that player $a$ wins.
+
+The size of the difference depends on how uneven the match is. For a nearly even match,
+1.80 against 2.05, the outsider gets 46.6% instead of 46.8%. In the example above it is
+10.0% instead of 11.9%, a sixth lower. That matters for the Scorito entry in one place in
+particular. Outsiders are in the low categories, which earn the most points per win. The
+team is chosen within each category, so a shift that lowers all outsiders together changes
+little there. The captain is chosen across categories, by probability × points, and there an
+outsider whose probability is a sixth too high can wrongly rank above a favourite.
+
+::: {.callout-note .judgement title="Judgement call" appearance="simple"}
+I have no darts odds with results to test the two methods on, so this choice rests on
+published comparisons from other sports ([experiment 015](experiments/015-margin-removal.qmd),
+with the full list of references). After the tournament both conversions can be scored on
+the stored prices.
+:::
+
+Per match and bookmaker only the latest price counts. The market probability is the median
+over bookmakers, so that one odd price cannot pull it far: with three bookmakers it is the
+middle one, with two their average.
+
+## Combining model and market
+
+For a match with odds I take a weighted average of model and market on the log-odds scale:
+
+$$
+\operatorname{logit}(p_\text{combined}) = 0.7 \operatorname{logit}(p_\text{market}) + 0.3 \operatorname{logit}(p_\text{model}) ,
+\qquad \operatorname{logit}(p) = \ln\frac{p}{1-p} .
+$$ {#eq-blend}
+
+On the log-odds scale, a step from 50% to 60% is about as large as a step from 90% to 93%,
+which fits how evidence adds up. Close to 50% this hardly differs from a plain average: a
+model at 70% and a market at 60% give 63.1%, against 63.0%. Further from 50% it does: a
+model at 85% and a market at 70% give 75.3%, against 74.5%.
+
+::: {.callout-note .judgement title="Judgement call" appearance="simple"}
+The market weight of 0.7 is not fitted: historical darts odds are not freely available, so
+there is nothing to fit it on. The market is usually better informed than a model built on
+results, so it gets the larger share. After the tournament I score every weight between 0
+and 1 on the logged forecasts ([evaluation](../evaluation.qmd#judgement)).
+:::
+
+## Carrying the market's view into later rounds
+
+Before the tournament only the 64 first-round matches can be priced; nobody knows yet who
+meets whom in round 2. But if the market rates a player higher than my model does in round
+1, that probably holds in round 2 as well. So the odds also adjust the players' strength.
+For each match with odds:
+
+1. the combined probability is used for that match as it is;
+2. I work out which rating difference would give exactly that probability in this match's
+   format, by running the [leg-to-match calculation](match-probability.qmd#from-legs-to-sets-to-the-match)
+   backwards;
+3. the difference with the model's own rating difference is split evenly: one player goes
+   up by half, the other down by half. These shifts stay with the players for the rest of
+   the tournament.
+
+An example with two tour players in round 1: the model gives player A 25%, the market 35%,
+and the combination is 31.8%. To get 31.8% instead of 25% in a match of first to 3 sets, the
+difference between them has to shrink by about 60 rating points, so A goes up 30 and B goes
+down 30. If A then meets a player in round 2 whom the model rated exactly level with A, A's
+probability there is 54% instead of 50%.
+
+::: {.callout-note .judgement title="Judgement call" appearance="simple"}
+A single price says that the market sees the match differently from my model, but not
+which of the two players it disagrees about. Splitting the difference evenly is the neutral
+choice. For a tour player against an outsider the 0.90 correction is taken into account
+when working out the shift.
+:::
+
+During the tournament the rounds are handled in playing order, so round 2 odds are compared
+with strengths that already include what the round 1 odds said.
+
+## When odds come in
+
+| When | What is priced | What it changes |
+|---|---|---|
+| Before the draw | Nothing | The forecast is the model alone |
+| After the draw (published 4 December 2026) | The 64 first-round matches, once listed | Round 1 directly; rounds 2 to 7 through the shifts |
+| Daily until the deadline | The same matches, at fresh prices | The team is rechecked every day |
+| 11 December, 2–3 hours before Scorito locks | Final round 1 prices | The team I enter |
+| Before every later round | That round's matches | That round's probabilities, the captain and the rest of the bracket |
+
+Every data page states how many matches had odds when its forecast was made. A match
+without odds uses the model alone.

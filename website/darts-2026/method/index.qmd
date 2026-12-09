@@ -1,0 +1,99 @@
+---
+title: How it works
+subtitle: How I go from two years of match results to a team of 20 and a captain per round.
+---
+
+## What the game rewards
+
+Before the tournament I select 20 of the 128 players, with a fixed number from each
+category A to F. Every match a selected player wins earns points, and the points depend on
+the round and on the player's category: a win by an outsider in category F is worth several
+times a win by a favourite in category A.^[In the 2026/27 table a win in round 1 is worth
+10 points for an A player and 75 for an F player; the points rise per round and are capped
+at 180, so from the quarter-finals categories D to F are worth the same.] In every round one of my
+players is captain, and the captain's points count three times in rounds 1 to 4 and four
+times from the quarter-finals.
+
+The value of a pick is therefore its expected number of points:
+
+$$
+\begin{aligned}
+\text{expected points of a player} = \sum_{\text{rounds } r} & \Pr(\text{wins their match in round } r) \\
+& \times \text{points for a win in round } r .
+\end{aligned}
+$$ {#eq-expected-points}
+
+Who wins the title matters less than it seems: it is only the last term of this sum. What
+the forecast has to deliver is, for every player, the probability of winning a match in
+each of the seven rounds. Those probabilities depend on the whole bracket: on whom a player
+can meet in each round, and on how likely each of those opponents is to get there.
+
+## Six steps
+
+{{< include ../_generated/figure-pipeline.md >}}
+
+::: {.sc-steps}
+1. **Match data.** About 31,500 PDC matches between 4,800 players since November 2024,
+   downloaded from DartsAPI and cleaned.
+2. **[Elo ratings](ratings.qmd).** A rating for every player, updated after each match. This
+   is the only part fitted to past data, and it is frozen as version 1.3.1.
+3. **[Match probability](match-probability.qmd).** The rating difference gives the chance of
+   winning a leg; the format of the round turns that into the chance of winning the match.
+4. **[Market odds](market-odds.qmd).** Where bookmakers price a match, their view is
+   combined with the model's, and carried into the later rounds.
+5. **[Simulation](simulation.qmd).** The tournament is played 100,000 times on the real
+   draw, giving every player's chance of winning a match in each round.
+6. **[Team and captain](simulation.qmd#choosing-the-team).** With Scorito's points table,
+   those chances become expected points; the team is the best 20 within the category rules,
+   with a captain per round.
+:::
+
+## After each round
+
+The team is entered once, before the first match. From then on the only decision left is
+the captain for the next round.^[Scorito's rules for the 2026/27 game provide for no
+transfers during the tournament.] After every round the same steps run again on what
+is left of the bracket:
+
+1. **Results.** The played matches are entered. They fix that part of the bracket, and they
+   move the ratings of the players involved in the same way as any other major.
+2. **Odds for the next round.** The pairings of the next round are now known, so bookmakers
+   price them. Each price is combined with the model as in step 4, with the same weights,
+   and compared with strengths that already include the shifts from earlier rounds.
+3. **The captain.** For each of my players still in the tournament:
+   $$
+   \text{captain value} = \Pr(\text{wins the next match}) \times \text{points for that win} \times \text{captain multiplier} .
+   $$
+   The player with the highest value is captain. This needs only the next round's match
+   probabilities from step 2, not the simulation.
+4. **Simulation.** The remaining bracket is played 100,000 times again. This does not
+   change the captain choice; it gives the expected points my team can still score and the
+   chances shown on the forecast and bracket pages.
+
+A match without a price uses the model alone, so the captain choice never waits for odds.
+
+## The model and what is built on top
+
+The rating model (step 2) learns only from results. It never sees odds, and it does not
+change during the tournament: I froze it as version 1.3.1 in November 2026, before the
+draw. Everything after it, the correction for outsiders, the odds and the simulation,
+changes the forecast but not the ratings. This keeps the model testable on its own, and
+after the tournament it lets me measure what each layer added.
+
+Before using the model I tested it on 8,029 past matches, each forecast with only the
+results available before that match. On the 887 matches at majors and the World
+Championship its log loss was 0.615, against 0.638 for a standard Elo rating: a gain of
+0.022, with a 95% bootstrap interval of 0.007 to 0.037 ([validation](validation.qmd)). The
+ideas that were tried and rejected are listed under [experiments](experiments.qmd).
+
+## Known weaknesses
+
+- **Tour players against outsiders.** When a tour player meets someone with few matches in
+  the data, the model is too sure of the tour player: 69.9% predicted, 65.7% won, over
+  1,442 matches. Step 3 corrects for this and the odds in step 4 help further. These
+  outsiders are often in the low categories that pay the most, so the error matters more
+  for the team than for the overall score.
+- **Information the model does not have:** injuries, form on the day, three-dart averages,
+  who throws first. Bookmaker odds carry some of this.
+- **Few World Championships.** Only one edition falls inside the test period, so this
+  tournament is the first real test on the event the model is built for.

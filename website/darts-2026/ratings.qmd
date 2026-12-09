@@ -1,0 +1,30 @@
+---
+title: Elo ratings
+subtitle: The ratings behind the forecast, next to the official world ranking.
+toc: false
+page-layout: full
+---
+
+{{< include _generated/ranking.md >}}
+
+The world ranking (the PDC Order of Merit) sums prize money over two years; the Elo rating
+uses only who beat whom, weighted by the opponent's rating, the event and the score
+([how the ratings are built](method/ratings.qmd)). The column *Elo vs world* gives the
+difference in rank: ▲ 5 means the Elo ranks a player five places higher than the official
+list, ▼ 5 five places lower. An orange dot marks a player in my team.
+
+## Elo rank against the Order of Merit
+
+{{< include _generated/figure-rank-scatter.md >}}
+
+The two rankings measure different things, so a distance from the dashed line is not an
+error in either. Prize money over two years rewards deep runs at the richest events and
+changes slowly; the Elo rating counts every match, weighs the opponent, and moves within
+weeks. A player who has risen recently, or who wins often at smaller events, stands higher
+in the Elo ranking; a player whose prize money comes from one or two large results of more
+than a year ago stands lower. The forecast uses the Elo rating; the Order of Merit enters
+only through the seeding of the draw.
+
+A player enters the ranking after 30 matches in the data. Tournament players with fewer
+matches are marked *few matches*: the model rates them at the outsider level of 1457, and
+for their matches the forecast relies mostly on bookmaker odds.

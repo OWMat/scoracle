@@ -1,0 +1,94 @@
+---
+title: Match probability
+subtitle: >-
+  Step 3: from a rating difference to the probability of winning a World Championship
+  match, and the one correction I make on top of the model.
+toc: true
+---
+
+## Why start from a single leg
+
+Elo's own formula gives one number for a "typical" match, but darts matches differ a lot in
+length. A Players Championship match is first to 6 legs; a World Championship final is first
+to 7 sets of 3 legs each. The longer the match, the more often the better player wins. So I
+model a single leg and let the format of the match do the rest.
+
+## The probability of winning a leg
+
+For two players whose ratings differ by $\Delta$ points, the stronger player wins a leg with
+probability
+
+$$
+p = \frac{1}{1 + 10^{-\Delta/\sigma}} .
+$$ {#eq-leg}
+
+This is the Elo formula with 400 replaced by a scale $\sigma$ that is fitted on recent
+results: the value under which the winners of the leg-format matches of the last four
+months are most likely (maximum likelihood). At the freeze it was $\sigma = 1508$.
+
+I first fitted $\sigma$ on the exact leg scores, which seems to use more information. It
+predicted worse. Legs within one match are not independent: form on the day, nerves and who
+throws first carry over from leg to leg, so long matches are somewhat less predictable than
+independent legs would suggest. Fitting on the match winners takes that into account
+(experiment 002).
+
+## From legs to sets to the match
+
+If a player wins each leg with probability $p$, the probability of winning $n$ legs before
+the opponent does is
+
+$$
+P(n, p) = \sum_{k=0}^{n-1} \binom{n-1+k}{k} \, p^{n} (1-p)^{k} ,
+$$ {#eq-race}
+
+summing over the number of legs $k$ the opponent wins first. A set is a race to 3 legs, so
+the probability of winning a set is $P(3, p)$. A match is a race to $s$ sets, and the same
+formula applied to the set probability gives the match probability. At the World
+Championship $s$ is 3 in rounds 1 and 2, 4 in rounds 3 and 4, 5 in the quarter-finals, 6 in
+the semi-finals and 7 in the final.
+
+{{< include ../_generated/figure-match-probability.md >}}
+
+| Rating difference | One leg | First to 3 sets (round 1) | First to 4 sets (round 3) | First to 7 sets (final) |
+|---|---|---|---|---|
+| 50 | 51.9% | 56.7% | 57.8% | 60.4% |
+| 100 | 53.8% | 63.2% | 65.3% | 70.0% |
+| 200 | 57.6% | 74.9% | 78.3% | 85.3% |
+
+Two simplifications remain: every leg has the same probability, while in reality the
+player who throws first has an advantage; and a deciding set is treated like any other,
+without the rule that it must be won by two clear legs.
+
+## Correction for tour players against outsiders
+
+Overall the model is well calibrated: in every band of predicted probabilities, favourites
+won within one percentage point of the prediction ([validation](validation.qmd#calibration)).
+One group is the exception. When a tour player meets an *outsider*, a player with fewer than
+30 tour-level matches in the data (usually a qualifier), the tour player was given 69.9% on
+average and won 65.7%, over 1,442 matches. In round 1 of the 2025/26 World Championship the
+gap was larger, 85.1% against 70.3%, but over only 37 matches.
+
+For the team this matters more than for the overall score. Qualifiers end up in the low
+categories, which pay the most points; if the model understates their chance of an upset,
+it steers the team away from exactly the picks that are worth most.
+
+So for a tour player against an outsider I multiply the rating difference by 0.90 before
+turning it into a leg probability. A difference of 200 becomes 180, and a round 1
+probability of 74.9% becomes 72.7%. How I chose 0.90:
+
+- learned on each test quarter from the earlier quarters only, the factor came out between
+  0.80 and 0.90 every time;
+- applied to the next quarter, it improved the forecasts of these matches in 4 of 5
+  quarters, and made no difference on the majors as a whole;
+- learned on all test matches except the World Championship it is also 0.90, so it is not
+  driven by the many upsets of the 2025/26 edition;
+- 0.90 is the cautious end of that range, and in round 1 the bookmaker odds carry most of
+  the weight anyway.
+
+The correction lives outside the Elo model: the ratings themselves are not changed by it.
+
+## Players without data
+
+A player with no matches in the data is rated at the newcomer level of 1457. Every player
+with fewer than 30 matches is marked *few matches* on the data pages: for them the model
+knows least, and the [bookmaker odds](market-odds.qmd) matter most.
