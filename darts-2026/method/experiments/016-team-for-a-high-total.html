@@ -1,0 +1,1891 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>016: Should the team aim for a high total instead of the highest average? – Scoracle</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../../">
+<link href="../../../assets/favicon.svg" rel="icon" type="image/svg+xml">
+<script src="../../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-ba76710c152a9e70589c0ebadcc5f94a.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-dark-b35f8ba842624bde7e41f8262b826533.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-ba76710c152a9e70589c0ebadcc5f94a.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../../site_libs/bootstrap/bootstrap-4f365bcb666be9cb76be2a925997693f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/bootstrap/bootstrap-dark-50a702007c8178ae1cb9de4ffce4db23.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../../site_libs/bootstrap/bootstrap-4f365bcb666be9cb76be2a925997693f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<meta property="og:title" content="016: Should the team aim for a high total instead of the highest average? – Scoracle">
+<meta property="og:description" content="Probabilistic forecasts for the Scorito prediction games, one event at a time.">
+<meta property="og:image" content="https://owmat.github.io/scoracle/assets/social-card.png">
+<meta property="og:site_name" content="Scoracle">
+<meta property="og:image:height" content="630">
+<meta property="og:image:width" content="1200">
+<meta name="twitter:title" content="016: Should the team aim for a high total instead of the highest average? – Scoracle">
+<meta name="twitter:description" content="Probabilistic forecasts for the Scorito prediction games, one event at a time.">
+<meta name="twitter:image" content="https://owmat.github.io/scoracle/assets/social-card.png">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+
+<body class="nav-sidebar floating nav-fixed fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const queryPrefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+    const darkModeDefault = queryPrefersDark.matches;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    queryPrefersDark.addEventListener("change", e => {
+      if(window.localStorage.getItem("quarto-color-scheme") !== null)
+        return;
+      const alternate = e.matches
+      toggleColorMode(alternate);
+      refreshSafariScrollbar();
+      localAlternateSentinel = e.matches ? 'alternate' : 'default'; // this is used alongside local storage!
+      toggleGiscusIfUsed(alternate, darkModeDefault);
+    });
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../../../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../../../assets/favicon.svg" alt="" class="navbar-logo light-content">
+    <img src="../../../assets/favicon.svg" alt="" class="navbar-logo dark-content">
+    </a>
+    <a class="navbar-brand" href="../../../index.html">
+    <span class="navbar-title">Scoracle</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-events-202627" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Events 2026/27</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-events-202627">    
+        <li>
+    <a class="dropdown-item" href="../../../darts-2026/index.html">
+ <span class="dropdown-text">Darts: PDC World Championship 2026/27</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <a class="flex-grow-1 no-decor" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+          <h1 class="quarto-secondary-nav-title">016: Should the team aim for a high total instead of the highest average?</h1>
+        </a>     
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Section">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">← All events</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Tournament</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../darts-2026/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Forecast</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../darts-2026/bracket.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Bracket</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../darts-2026/ratings.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Elo ratings</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Results</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../darts-2026/how-it-went.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">How it went</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../darts-2026/evaluation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Evaluation</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Method</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../darts-2026/method/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">How it works</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../darts-2026/method/ratings.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ratings</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../darts-2026/method/match-probability.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Match probability</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../darts-2026/method/market-odds.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Market odds</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../darts-2026/method/simulation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Simulation and team</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../darts-2026/method/validation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Validation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../darts-2026/method/experiments.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Experiments</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../darts-2026/method/model-card.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Model card</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<!-- Shown at the top of every page of this event (see _metadata.yml), so a page reached by a direct link says which event it belongs to. No link: the same file serves pages at different depths. -->
+<p class="sc-event-label">Darts · PDC World Championship 2026/27</p>
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title d-none d-lg-block">016: Should the team aim for a high total instead of the highest average?</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><a href="../../../darts-2026/method/experiments.html" class="sc-back">← All experiments</a></p>
+<div class="sc-meta">
+<p><span class="k">Status</span> one swap (Kevin Doets for Ross Smith) promoted for the team entered on 10 December 2026 and reversed on 11 December 2026, before the first match, after failing its re-test on the deadline-day odds; two rejected after a test of each swap on its own</p>
+<p><span class="k">Sport / game</span> darts, Scorito team choice</p>
+<p><span class="k">Code</span> <a href="../../../darts-2026/method/experiments.html"><code>016-team-for-a-high-total/run.py</code></a></p>
+</div>
+<section id="hypothesis" class="level2">
+<h2 class="anchored" data-anchor-id="hypothesis">Hypothesis</h2>
+<p>The pipeline picks the team with the highest expected points. Scorito ranks a team against tens of thousands of others, and a place near the top of that ranking needs a total far above the average, not a high average. A team chosen for its upper tail (a high quantile of the simulated team total) may differ from the expected-points team, cost a little on the average and gain in the tail. The question for this tournament is how much the picks change, and what that costs and gains; it informs the team rule of later events and does not change the team for this one.</p>
+<p>Teammates who can meet each other lower the spread of the total (one of the two is sure to go through), so a tail-seeking team may avoid such pairs; outsiders with a small chance of a deep run (category F pays 75 to 180 points per win) may enter.</p>
+</section>
+<section id="how-i-measure-it-fixed-before-the-run" class="level2">
+<h2 class="anchored" data-anchor-id="how-i-measure-it-fixed-before-the-run">How I measure it (fixed before the run)</h2>
+<ol type="1">
+<li><strong>Inputs:</strong> those of the forecast of 9 December 2026: the real draw, Scorito’s points table and categories, the odds of 9 December, ratings that move during each simulated tournament. The starting team is that forecast’s team (by expected points).</li>
+<li><strong>Candidates:</strong> per category, the players picked plus the next 8 by expected points.</li>
+<li><strong>Search:</strong> a hill climb as in <a href="../../../darts-2026/method/experiments/013-captain-aware-team.html">013</a>: keep making the single best swap within a category while the objective goes up, on 20,000 simulated tournaments (seed 1), the captain chosen per round by the pipeline’s rule. Three objectives: the mean team total, its 90th percentile (<span class="math inline">q_{0.90}</span>) and its 99th percentile (<span class="math inline">q_{0.99}</span>).</li>
+<li><strong>Check:</strong> every resulting team and the starting team on 50,000 fresh simulated tournaments (seed 99) that the search never saw: mean, <span class="math inline">q_{0.90}</span>, <span class="math inline">q_{0.99}</span>, and <span class="math inline">\Pr(\text{total} \geq t)</span> with <span class="math inline">t</span> the starting team’s <span class="math inline">q_{0.99}</span> on the same tournaments. Uncertainty of the differences from 200 paired bootstrap resamples (95% interval).</li>
+<li><strong>Reading:</strong> a tail team counts as better in the tail only if its gain in <span class="math inline">q_{0.99}</span> (or <span class="math inline">q_{0.90}</span>) on the fresh tournaments has a bootstrap interval above zero.</li>
+</ol>
+<p>The proxy has limits fixed in advance too: a quantile of my own total says nothing about what other teams pick. A high place needs a high total <em>and</em> points others do not have, so without Scorito’s pick percentages this measures only the first half.</p>
+</section>
+<section id="results" class="level2">
+<h2 class="anchored" data-anchor-id="results">Results</h2>
+<p>Differences with the starting team are on the 50,000 fresh tournaments, with 95% paired bootstrap intervals in brackets. Team totals are multiples of 5, so the quantiles move in steps of 5.</p>
+<section id="the-searches" class="level3">
+<h3 class="anchored" data-anchor-id="the-searches">The searches</h3>
+<p>Starting team on the inputs of 9 December: mean 3274, <span class="math inline">q_{0.90}</span> 4200, <span class="math inline">q_{0.99}</span> 4885. On the inputs of 10 December (November results complete, 27 more matches; odds of that day): mean 3266, <span class="math inline">q_{0.90}</span> 4205, <span class="math inline">q_{0.99}</span> 4875. Same code and seeds on both days.</p>
+<p>The swaps the searches return: <strong>a</strong> Doets for Ross Smith (B), <strong>b</strong> Searle for Noppert (C), <strong>c</strong> Searle for Dobey (C), <strong>d</strong> De Decker for Wenig (E).</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 19%">
+<col style="width: 19%">
+<col style="width: 19%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Inputs</th>
+<th>Search on</th>
+<th>Swaps</th>
+<th style="text-align: right;">Mean</th>
+<th style="text-align: right;">90th pct.</th>
+<th style="text-align: right;">99th pct.</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>9 Dec</td>
+<td>mean</td>
+<td>a, c</td>
+<td style="text-align: right;">+6 (+2 to +10)</td>
+<td style="text-align: right;">+35 (+25 to +45)</td>
+<td style="text-align: right;">+45 (+25 to +65)</td>
+</tr>
+<tr class="even">
+<td>9 Dec</td>
+<td>90th pct.</td>
+<td>a, b, d</td>
+<td style="text-align: right;">+1 (−5 to +4)</td>
+<td style="text-align: right;">+45 (+35 to +55)</td>
+<td style="text-align: right;">+55 (+35 to +75)</td>
+</tr>
+<tr class="odd">
+<td>9 Dec</td>
+<td>99th pct.</td>
+<td>a, c, d</td>
+<td style="text-align: right;">+5 (+1 to +9)</td>
+<td style="text-align: right;">+45 (+35 to +55)</td>
+<td style="text-align: right;">+55 (+30 to +75)</td>
+</tr>
+<tr class="even">
+<td>10 Dec</td>
+<td>mean</td>
+<td>a, c</td>
+<td style="text-align: right;">+8 (+4 to +13)</td>
+<td style="text-align: right;">+35 (+25 to +45)</td>
+<td style="text-align: right;">+40 (+20 to +55)</td>
+</tr>
+<tr class="odd">
+<td>10 Dec</td>
+<td>90th pct.</td>
+<td>a, b, d</td>
+<td style="text-align: right;">0 (−5 to +4)</td>
+<td style="text-align: right;">+45 (+35 to +55)</td>
+<td style="text-align: right;">+55 (+35 to +75)</td>
+</tr>
+<tr class="even">
+<td>10 Dec</td>
+<td>99th pct.</td>
+<td>a, d</td>
+<td style="text-align: right;">0 (−3 to +4)</td>
+<td style="text-align: right;">+25 (+20 to +35)</td>
+<td style="text-align: right;">+50 (+35 to +65)</td>
+</tr>
+</tbody>
+</table>
+<p>A total at or above the starting team’s <span class="math inline">q_{0.99}</span> occurs in 1.0% of the tournaments for the starting team and in 1.2% to 1.3% for the searched teams (intervals +0.1 to +0.4 percentage points). The search on <span class="math inline">q_{0.90}</span> returns the same three swaps on both days; swap a appears in every search, swap d in every search on the tail. The search on <span class="math inline">q_{0.99}</span> is the least stable (its objective rests on the top 200 of 20,000 tournaments).</p>
+</section>
+<section id="the-players-swapped" class="level3">
+<h3 class="anchored" data-anchor-id="the-players-swapped">The players swapped</h3>
+<p>Inputs of 10 December: the probability of winning a match in each round and the player’s expected points.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>Player</th>
+<th>Cat.</th>
+<th>Round 1</th>
+<th style="text-align: right;">R1</th>
+<th style="text-align: right;">R2</th>
+<th style="text-align: right;">R3</th>
+<th style="text-align: right;">R4</th>
+<th style="text-align: right;">Points</th>
+<th style="text-align: right;">Teammates</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>out</td>
+<td>Ross Smith</td>
+<td>B</td>
+<td>Rodriguez</td>
+<td style="text-align: right;">90%</td>
+<td style="text-align: right;">82%</td>
+<td style="text-align: right;">51%</td>
+<td style="text-align: right;">32%</td>
+<td style="text-align: right;">99.0</td>
+<td style="text-align: right;">3, from R3</td>
+</tr>
+<tr class="even">
+<td>in</td>
+<td>Kevin Doets</td>
+<td>B</td>
+<td>Herberg</td>
+<td style="text-align: right;">96%</td>
+<td style="text-align: right;">83%</td>
+<td style="text-align: right;">58%</td>
+<td style="text-align: right;">21%</td>
+<td style="text-align: right;">92.7</td>
+<td style="text-align: right;">2, from R3</td>
+</tr>
+<tr class="odd">
+<td>out</td>
+<td>Danny Noppert</td>
+<td>C</td>
+<td>Hall</td>
+<td style="text-align: right;">91%</td>
+<td style="text-align: right;">61%</td>
+<td style="text-align: right;">28%</td>
+<td style="text-align: right;">14%</td>
+<td style="text-align: right;">88.5</td>
+<td style="text-align: right;">1, from R3</td>
+</tr>
+<tr class="even">
+<td>in</td>
+<td>Ryan Searle</td>
+<td>C</td>
+<td>Sykes</td>
+<td style="text-align: right;">56%</td>
+<td style="text-align: right;">38%</td>
+<td style="text-align: right;">29%</td>
+<td style="text-align: right;">15%</td>
+<td style="text-align: right;">80.2</td>
+<td style="text-align: right;">2, from R2</td>
+</tr>
+<tr class="odd">
+<td>out</td>
+<td>Lukas Wenig</td>
+<td>E</td>
+<td>Pruim</td>
+<td style="text-align: right;">90%</td>
+<td style="text-align: right;">36%</td>
+<td style="text-align: right;">13%</td>
+<td style="text-align: right;">4%</td>
+<td style="text-align: right;">93.0</td>
+<td style="text-align: right;">3, from R3</td>
+</tr>
+<tr class="even">
+<td>in</td>
+<td>Mike De Decker</td>
+<td>E</td>
+<td>Kumar</td>
+<td style="text-align: right;">82%</td>
+<td style="text-align: right;">38%</td>
+<td style="text-align: right;">11%</td>
+<td style="text-align: right;">5%</td>
+<td style="text-align: right;">90.8</td>
+<td style="text-align: right;">2, from R4</td>
+</tr>
+</tbody>
+</table>
+<p><em>Teammates</em> counts the team players each can meet by round 4, and the earliest round. Ross Smith can meet Zonneveld (round 3), Van Duijvenbode and Wenig (round 4); Doets Dobey (3) and Littler (4); Noppert Gary Anderson (3); Searle Crabtree (2) and Price (4); Wenig Van Duijvenbode (3), Zonneveld and Ross Smith (4); De Decker Heta and Ritchie (4).</p>
+<p>Each player swapped in has fewer expected points of his own than the one he replaces. The starting team had four players in one section of 16 (Zonneveld, Van Duijvenbode, Ross Smith, Wenig), at most one of whom can reach the quarter-final; the three swaps leave two there. The team after the swaps still has pairs: Searle can meet Crabtree in round 2, Doets can meet Dobey in round 3.</p>
+</section>
+<section id="the-package-of-three-swaps" class="level3">
+<h3 class="anchored" data-anchor-id="the-package-of-three-swaps">The package of three swaps</h3>
+<p>The whole distribution of the team total (inputs of 10 December), captain included:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 7%">
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 10%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Team</th>
+<th style="text-align: right;">Mean</th>
+<th style="text-align: right;">SD</th>
+<th style="text-align: right;">1st pct.</th>
+<th style="text-align: right;">10th</th>
+<th style="text-align: right;">25th</th>
+<th style="text-align: right;">Median</th>
+<th style="text-align: right;">75th</th>
+<th style="text-align: right;">90th</th>
+<th style="text-align: right;">99th</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Starting team</td>
+<td style="text-align: right;">3266</td>
+<td style="text-align: right;">728</td>
+<td style="text-align: right;">1530</td>
+<td style="text-align: right;">2330</td>
+<td style="text-align: right;">2780</td>
+<td style="text-align: right;">3270</td>
+<td style="text-align: right;">3770</td>
+<td style="text-align: right;">4205</td>
+<td style="text-align: right;">4875</td>
+</tr>
+<tr class="even">
+<td>Three swaps</td>
+<td style="text-align: right;">3266</td>
+<td style="text-align: right;">753</td>
+<td style="text-align: right;">1505</td>
+<td style="text-align: right;">2310</td>
+<td style="text-align: right;">2745</td>
+<td style="text-align: right;">3260</td>
+<td style="text-align: right;">3795</td>
+<td style="text-align: right;">4250</td>
+<td style="text-align: right;">4930</td>
+</tr>
+</tbody>
+</table>
+<p>Tournament by tournament the package scores more than the starting team in 43.6%, the same in 1.9% and less in 54.5%; the median difference is −35 points, and 90% of the differences lie between −755 and +1,000. At the same mean, it trades a slightly lower total in ordinary tournaments for a higher one in good tournaments. Without Wenig, the round 1 captain would be Sedláček (captain value 133.4 against Wenig’s 134.7).</p>
+<p>Its risks, as read before the test below: more spread rather than more points; Searle’s round 1 (no points in 44% of tournaments, against 9% for Noppert); gains of about 1.5% measured inside the frozen model’s own simulation, which has known errors (title chances against the outright market; the regional qualifiers, among them De Decker’s opponent Nitin Kumar, whose data is incomplete); and no information on what other teams pick.</p>
+</section>
+<section id="each-swap-on-its-own" class="level3">
+<h3 class="anchored" data-anchor-id="each-swap-on-its-own">Each swap on its own</h3>
+<p>Added after the package results above, because Searle for Noppert replaces a player with a 91% chance in round 1 by one with 56%. The table is therefore a diagnosis of the package, not a fresh search; <code>run.py</code> now reports it with every run. Inputs of 10 December; the last column is the share of tournaments in which the team scores more, and less, than the starting team.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 13%">
+<col style="width: 18%">
+<col style="width: 18%">
+<col style="width: 18%">
+<col style="width: 18%">
+<col style="width: 13%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Team</th>
+<th style="text-align: right;">Mean</th>
+<th style="text-align: right;">10th pct.</th>
+<th style="text-align: right;">90th pct.</th>
+<th style="text-align: right;">99th pct.</th>
+<th>Better / worse</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Starting team</td>
+<td style="text-align: right;">3266</td>
+<td style="text-align: right;">2330</td>
+<td style="text-align: right;">4205</td>
+<td style="text-align: right;">4875</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Doets for Ross Smith</td>
+<td style="text-align: right;">+3 (0 to +6)</td>
+<td style="text-align: right;">−5 (−10 to +5)</td>
+<td style="text-align: right;">+15 (+10 to +25)</td>
+<td style="text-align: right;">+35 (+25 to +45)</td>
+<td>44% / 39%</td>
+</tr>
+<tr class="odd">
+<td>Searle for Noppert</td>
+<td style="text-align: right;">0 (−3 to +3)</td>
+<td style="text-align: right;">−20 (−30 to −10)</td>
+<td style="text-align: right;">+15 (+5 to +25)</td>
+<td style="text-align: right;">+10 (−5 to +25)</td>
+<td>27% / 58%</td>
+</tr>
+<tr class="even">
+<td>De Decker for Wenig</td>
+<td style="text-align: right;">−3 (−4 to −1)</td>
+<td style="text-align: right;">−15 (−20 to −5)</td>
+<td style="text-align: right;">+5 (+5 to +15)</td>
+<td style="text-align: right;">+30 (+15 to +40)</td>
+<td>34% / 41%</td>
+</tr>
+<tr class="odd">
+<td>Doets and De Decker</td>
+<td style="text-align: right;">0 (−3 to +4)</td>
+<td style="text-align: right;">−10 (−20 to +5)</td>
+<td style="text-align: right;">+25 (+20 to +35)</td>
+<td style="text-align: right;">+50 (+35 to +65)</td>
+<td>45% / 49%</td>
+</tr>
+<tr class="even">
+<td>Doets and Searle</td>
+<td style="text-align: right;">+2 (−2 to +6)</td>
+<td style="text-align: right;">−15 (−25 to 0)</td>
+<td style="text-align: right;">+30 (+25 to +40)</td>
+<td style="text-align: right;">+40 (+25 to +60)</td>
+<td>41% / 54%</td>
+</tr>
+<tr class="odd">
+<td>All three</td>
+<td style="text-align: right;">0 (−5 to +4)</td>
+<td style="text-align: right;">−20 (−30 to −10)</td>
+<td style="text-align: right;">+45 (+35 to +55)</td>
+<td style="text-align: right;">+55 (+35 to +75)</td>
+<td>44% / 55%</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Doets for Ross Smith</strong> costs nothing measurable (mean and <span class="math inline">q_{0.10}</span> unchanged within their intervals), gains in the tail, and scores more than the starting team in more tournaments than it scores less. It also makes sense without the simulation: Doets has the higher chance in round 1 (96% against 90%), and Ross Smith was one of the four team players in one section of 16.</li>
+<li><strong>Searle for Noppert</strong> lowers the bad tournaments (<span class="math inline">q_{0.10}</span> −20, interval below zero) without a measurable gain at <span class="math inline">q_{0.99}</span>, and scores less than the starting team in 58% of the tournaments. Most of the package’s gain comes from the other two swaps.</li>
+<li><strong>De Decker for Wenig</strong> exchanges a little of the mean and of <span class="math inline">q_{0.10}</span> for a higher <span class="math inline">q_{0.99}</span>.</li>
+</ul>
+</section>
+<section id="confirmation-of-the-one-swap-kept" class="level3">
+<h3 class="anchored" data-anchor-id="confirmation-of-the-one-swap-kept">Confirmation of the one swap kept</h3>
+<p>The swap was chosen after looking at the same 50,000 tournaments that measured it, so it was tested once more on tournaments never used for a choice: 100,000 with a new seed (2027), inputs of 10 December, <code>run.py --confirm "Kevin Doets" "Ross Smith"</code>. The rule was fixed before the run: keep Doets only if the 95% intervals of the difference in the mean and at <span class="math inline">q_{0.90}</span> both lie above zero; otherwise Ross Smith, the expected-points pick, stays.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th></th>
+<th style="text-align: right;">With Ross Smith</th>
+<th style="text-align: right;">With Doets</th>
+<th style="text-align: right;">Difference</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Mean</td>
+<td style="text-align: right;">3262.6</td>
+<td style="text-align: right;">3266.4</td>
+<td style="text-align: right;">+3.8 (+1.5 to +5.8)</td>
+</tr>
+<tr class="even">
+<td>10th pct.</td>
+<td style="text-align: right;">2325</td>
+<td style="text-align: right;">2335</td>
+<td style="text-align: right;">+10 (+5 to +20)</td>
+</tr>
+<tr class="odd">
+<td>Median</td>
+<td style="text-align: right;">3270</td>
+<td style="text-align: right;">3265</td>
+<td style="text-align: right;">−5 (−10 to 0)</td>
+</tr>
+<tr class="even">
+<td>90th pct.</td>
+<td style="text-align: right;">4200</td>
+<td style="text-align: right;">4220</td>
+<td style="text-align: right;">+20 (+15 to +25)</td>
+</tr>
+<tr class="odd">
+<td>99th pct.</td>
+<td style="text-align: right;">4900</td>
+<td style="text-align: right;">4925</td>
+<td style="text-align: right;">+25 (+10 to +35)</td>
+</tr>
+</tbody>
+</table>
+<p>With Doets the team scores more in 43.8% of the tournaments, the same in 17.5% and less in 38.8%. Both conditions hold, so the swap stays. The gain is about 0.1% of the mean, and it is a gain inside the model: whether the model rates Doets and Ross Smith correctly is not something its own simulation can test.</p>
+</section>
+<section id="re-test-on-the-deadline-day-odds" class="level3">
+<h3 class="anchored" data-anchor-id="re-test-on-the-deadline-day-odds">Re-test on the deadline-day odds</h3>
+<p>The same test, with the same seed and the same rule, on the odds of 11 December 2026 (14:28 CET), the deadline-day fetch. The two later fetches before the first match (15:59 and 17:24) moved no team player’s price by 2 points or more, and the test was not repeated on them:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th></th>
+<th style="text-align: right;">With Ross Smith</th>
+<th style="text-align: right;">With Doets</th>
+<th style="text-align: right;">Difference</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Mean</td>
+<td style="text-align: right;">3266.9</td>
+<td style="text-align: right;">3268.4</td>
+<td style="text-align: right;">+1.4 (−0.8 to +3.4)</td>
+</tr>
+<tr class="even">
+<td>10th pct.</td>
+<td style="text-align: right;">2330</td>
+<td style="text-align: right;">2340</td>
+<td style="text-align: right;">+10 (0 to +15)</td>
+</tr>
+<tr class="odd">
+<td>Median</td>
+<td style="text-align: right;">3275</td>
+<td style="text-align: right;">3265</td>
+<td style="text-align: right;">−10 (−15 to −5)</td>
+</tr>
+<tr class="even">
+<td>90th pct.</td>
+<td style="text-align: right;">4205</td>
+<td style="text-align: right;">4225</td>
+<td style="text-align: right;">+20 (+15 to +25)</td>
+</tr>
+<tr class="odd">
+<td>99th pct.</td>
+<td style="text-align: right;">4895</td>
+<td style="text-align: right;">4920</td>
+<td style="text-align: right;">+25 (+15 to +35)</td>
+</tr>
+</tbody>
+</table>
+<p>With Doets the team scores more in 43.7% of the tournaments, the same in 17.6% and less in 38.7%. The interval of the mean difference contains zero, so the swap fails the rule and Ross Smith returns to the team.</p>
+<p>The prices of 11 December differ little from those of 10 December (1 of the 128 match prices moved by 2 percentage points or more), yet the estimated mean difference fell from +3.8 to +1.4. A small change in the match probabilities changes the outcome of every simulated match drawn close to its threshold, and through the bracket the outcomes of later rounds, so the two runs behave as partly independent samples. A difference of about two points in a total near 3,270 is at the resolution of a test on 100,000 tournaments.</p>
+</section>
+</section>
+<section id="decision-and-lessons" class="level2">
+<h2 class="anchored" data-anchor-id="decision-and-lessons">Decision and lessons</h2>
+<ul>
+<li><strong>Reversed on 11 December 2026, before the first match: the team is the expected-points team.</strong> Doets for Ross Smith failed the re-test on the deadline-day odds (mean +1.4, −0.8 to +3.4); by the rule fixed in advance, the expected-points pick stays. The round 1 captain is Wenig in both teams.</li>
+<li><strong>Promoted for the team entered on 10 December 2026 (judgement call): only Ross Smith → Kevin Doets.</strong> It is the one swap without a measurable cost, it beats the start head-to-head, it can be explained without the model, and it passed a confirmation test fixed in advance on 100,000 new tournaments (mean +3.8, +1.5 to +5.8). Wenig stays in the team and is the round 1 captain. Searle and De Decker are rejected: the first costs in bad tournaments, the second only exchanges average for tail.</li>
+<li><strong>The tail gain of the package is real but small:</strong> about +45 points at <span class="math inline">q_{0.90}</span> and +55 at <span class="math inline">q_{0.99}</span> (1% of the total). The search on the mean gains 6 points (+1.9 to +9.9), where <a href="../../../darts-2026/method/experiments/013-captain-aware-team.html">013</a> measured −0.3 ± 5.8 on the real draw with fixed ratings and 4,000 search tournaments. The two agree within 013’s interval; with moving ratings and five times as many tournaments the captain effect of 013 becomes measurable.</li>
+<li><strong>Expected points per player are not the whole story:</strong> they ignore the captain, and the captain values a team spread over the bracket. The cost of teammates in the same section is small (a few points on 3,266), but it is not zero.</li>
+<li><strong>For the next event:</strong> search on simulated totals (captain included), then test every swap the search proposes on its own, and keep only swaps that cost nothing measurable in the ordinary tournaments; report the tail next to the mean.</li>
+<li><strong>Lesson:</strong> a package of swaps can hide a swap that hurts. The search returned three swaps together, and the package looked better in the tail at no cost on the average; one of the three, which also made no sense on its own (a 56% player for a 91% one), made the bad tournaments worse. Testing each change of a package separately, and distrusting a change that cannot be explained without the model, caught it. <a href="../../../darts-2026/method/experiments.html" class="sc-back">← All experiments</a></li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+<script>
+
+// Small page behaviour for the generated Scoracle pages. No libraries. Every page works
+
+// without it: the tables, the bracket and all sections are in the HTML.
+
+
+
+// Tables with a search box (ranking, heatmap). The heatmap also has buttons that choose a
+
+// group of players; searching always looks through all players.
+
+function setUpFilters() {
+
+  const rows = document.querySelectorAll("table.sc-filterable tbody tr");
+
+  if (!rows.length) return;
+
+  const buttons = document.querySelectorAll(".sc-filters:not(.sc-tabs) button");
+
+  const search = document.querySelector(".sc-filters input");
+
+  let group = buttons.length ? "top" : "all";
+
+
+
+  function apply() {
+
+    const query = search ? search.value.trim().toLowerCase() : "";
+
+    rows.forEach((row) => {
+
+      const inGroup = group === "all" || row.classList.contains(group);
+
+      row.hidden = query ? !row.dataset.name.includes(query) : !inGroup;
+
+    });
+
+  }
+
+
+
+  buttons.forEach((button) => {
+
+    button.addEventListener("click", () => {
+
+      group = button.dataset.show;
+
+      buttons.forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
+
+      if (search) search.value = "";
+
+      apply();
+
+    });
+
+  });
+
+  if (search) search.addEventListener("input", apply);
+
+}
+
+
+
+// Heatmap: a line chart of the selected players' chance per round. The numbers are read
+
+// from the table rows (data-chances), so the chart always shows what the table shows.
+
+// Clicking a row adds or removes a player; four at most, told apart by colour, by a solid
+
+// or dashed line and by the name at the end of the line.
+
+function setUpCompare() {
+
+  const holder = document.querySelector(".sc-compare");
+
+  const table = document.querySelector("table.sc-comparable");
+
+  if (!holder || !table) return;
+
+  const NS = "http://www.w3.org/2000/svg";
+
+  const rounds = holder.dataset.rounds.split("|");
+
+  const rows = new Map();
+
+  table.querySelectorAll("tbody tr").forEach((row) => rows.set(row.dataset.label, row));
+
+  // Four fixed places: a player keeps its line style while others come and go.
+
+  const places = [null, null, null, null];
+
+  holder.dataset.selected.split("|").filter((name) => rows.has(name))
+
+    .slice(0, 4).forEach((name, i) => (places[i] = name));
+
+  let oldest = 0; // the place that is given away when a fifth player is clicked
+
+  const note = holder.querySelector("p");
+
+  const svg = document.createElementNS(NS, "svg");
+
+  holder.insertBefore(svg, note);
+
+
+
+  const W = 760, H = 280, left = 44, right = 600, top = 14, bottom = 232;
+
+  const x = (i) => left + (i * (right - left)) / (rounds.length - 1);
+
+  const y = (v) => bottom - (v / 100) * (bottom - top);
+
+  function add(tag, attrs, text) {
+
+    const node = document.createElementNS(NS, tag);
+
+    for (const key in attrs) node.setAttribute(key, attrs[key]);
+
+    if (text !== undefined) node.textContent = text;
+
+    svg.appendChild(node);
+
+    return node;
+
+  }
+
+
+
+  function draw() {
+
+    svg.replaceChildren();
+
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+
+    svg.setAttribute("role", "img");
+
+    const selected = places.filter(Boolean);
+
+    svg.setAttribute("aria-label", "Probability of winning each round: " + selected.join(", "));
+
+    [0, 25, 50, 75, 100].forEach((v) => {
+
+      add("line", { x1: left, x2: right, y1: y(v), y2: y(v), class: "grid" });
+
+      add("text", { x: left - 8, y: y(v) + 4, "text-anchor": "end" }, v + "%");
+
+    });
+
+    rounds.forEach((name, i) =>
+
+      add("text", { x: x(i), y: bottom + 18, "text-anchor": "middle" }, name.replace("-finals", "-final"))
+
+    );
+
+    // Names at the line ends, pushed apart where the lines end close together.
+
+    const ends = places
+
+      .map((name, s) => name && { name, s, values: rows.get(name).dataset.chances.split(",").map(Number) })
+
+      .filter(Boolean)
+
+      .sort((a, b) => b.values.at(-1) - a.values.at(-1));
+
+    let lastY = -Infinity;
+
+    ends.forEach((series) => {
+
+      series.labelY = Math.max(y(series.values.at(-1)) + 4, lastY + 14);
+
+      lastY = series.labelY;
+
+    });
+
+    ends.forEach(({ name, s, values, labelY }) => {
+
+      const points = values.map((v, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(v).toFixed(1)}`);
+
+      add("path", { d: points.join(" "), class: "s" + s });
+
+      values.forEach((v, i) => {
+
+        const dot = add("circle", { cx: x(i), cy: y(v), r: 4, class: "s" + s });
+
+        const tip = document.createElementNS(NS, "title");
+
+        tip.textContent = `${name}, ${rounds[i]}: ${v}%`;
+
+        dot.appendChild(tip);
+
+      });
+
+      add("text", { x: right + 12, y: labelY, class: "name" }, `${name}  ${values.at(-1)}%`);
+
+    });
+
+    rows.forEach((row, name) => row.classList.toggle("compared", selected.includes(name)));
+
+  }
+
+
+
+  table.querySelector("tbody").addEventListener("click", (event) => {
+
+    const row = event.target.closest("tr");
+
+    if (!row) return;
+
+    const name = row.dataset.label;
+
+    const at = places.indexOf(name);
+
+    const free = places.indexOf(null);
+
+    if (at >= 0) places[at] = null;
+
+    else if (free >= 0) places[free] = name;
+
+    else { places[oldest] = name; oldest = (oldest + 1) % places.length; }
+
+    draw();
+
+  });
+
+  draw();
+
+}
+
+
+
+// Bracket: pointing at a player marks that player in every round and dims the others, so a
+
+// path through the tournament is easy to follow. A click or tap keeps the path marked
+
+// until the next click.
+
+function setUpBracket() {
+
+  const slots = document.querySelectorAll(".sc-slot[data-player]");
+
+  if (!slots.length) return;
+
+  let pinned = null;
+
+  function mark(player) {
+
+    slots.forEach((slot) => slot.classList.toggle("trace", slot.dataset.player === player));
+
+    document.querySelectorAll(".sc-bracket").forEach((b) => b.classList.toggle("sc-tracing", !!player));
+
+  }
+
+  slots.forEach((slot) => {
+
+    slot.addEventListener("mouseenter", () => mark(slot.dataset.player));
+
+    slot.addEventListener("mouseleave", () => mark(pinned));
+
+    slot.addEventListener("click", (event) => {
+
+      if (slot.closest("a")) return; // a section box is a link: let it open the section
+
+      event.stopPropagation();
+
+      pinned = pinned === slot.dataset.player ? null : slot.dataset.player;
+
+      mark(pinned);
+
+    });
+
+  });
+
+}
+
+
+
+// Bracket: show one section of the draw at a time. A link to #section-3 (the section boxes
+
+// in the overview) opens that section.
+
+function setUpSections() {
+
+  const tabs = document.querySelector(".sc-tabs");
+
+  if (!tabs) return;
+
+  const buttons = tabs.querySelectorAll("button");
+
+  const sections = document.querySelectorAll('section[id^="section-"]');
+
+  function show(which) {
+
+    sections.forEach((s) => (s.hidden = which !== "all" && s.id !== "section-" + which));
+
+    buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.section === which)));
+
+  }
+
+  buttons.forEach((b) => b.addEventListener("click", () => show(b.dataset.section)));
+
+  function fromHash() {
+
+    const found = location.hash.match(/^#section-(\d+)$/);
+
+    if (!found) return false;
+
+    show(found[1]);
+
+    document.getElementById("section-" + found[1]).scrollIntoView();
+
+    return true;
+
+  }
+
+  window.addEventListener("hashchange", fromHash);
+
+  if (!fromHash()) show("1");
+
+  window.addEventListener("beforeprint", () => show("all"));
+
+}
+
+
+
+document.addEventListener("DOMContentLoaded", () => {
+
+  setUpFilters();
+
+  setUpCompare();
+
+  setUpBracket();
+
+  setUpSections();
+
+});
+
+</script>
+
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/owmat\.github\.io\/scoracle");
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Scoracle · forecasts only; picks are entered in Scorito by hand</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p><a href="https://github.com/OWMat/scoracle">Source code</a> · built with <a href="https://quarto.org">Quarto</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

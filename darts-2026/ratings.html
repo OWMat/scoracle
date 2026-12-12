@@ -1,0 +1,3044 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Elo ratings – Scoracle</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../darts-2026/how-it-went.html" rel="next">
+<link href="../darts-2026/bracket.html" rel="prev">
+<link href="../assets/favicon.svg" rel="icon" type="image/svg+xml">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-ba76710c152a9e70589c0ebadcc5f94a.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-b35f8ba842624bde7e41f8262b826533.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-ba76710c152a9e70589c0ebadcc5f94a.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-4f365bcb666be9cb76be2a925997693f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-50a702007c8178ae1cb9de4ffce4db23.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-4f365bcb666be9cb76be2a925997693f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../assets/fonts.css">
+<meta property="og:title" content="Elo ratings – Scoracle">
+<meta property="og:description" content="The ratings behind the forecast, next to the official world ranking.">
+<meta property="og:image" content="https://owmat.github.io/scoracle/assets/social-card.png">
+<meta property="og:site_name" content="Scoracle">
+<meta property="og:image:height" content="630">
+<meta property="og:image:width" content="1200">
+<meta name="twitter:title" content="Elo ratings – Scoracle">
+<meta name="twitter:description" content="The ratings behind the forecast, next to the official world ranking.">
+<meta name="twitter:image" content="https://owmat.github.io/scoracle/assets/social-card.png">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+
+<body class="nav-sidebar floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const queryPrefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+    const darkModeDefault = queryPrefersDark.matches;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    queryPrefersDark.addEventListener("change", e => {
+      if(window.localStorage.getItem("quarto-color-scheme") !== null)
+        return;
+      const alternate = e.matches
+      toggleColorMode(alternate);
+      refreshSafariScrollbar();
+      localAlternateSentinel = e.matches ? 'alternate' : 'default'; // this is used alongside local storage!
+      toggleGiscusIfUsed(alternate, darkModeDefault);
+    });
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../assets/favicon.svg" alt="" class="navbar-logo light-content">
+    <img src="../assets/favicon.svg" alt="" class="navbar-logo dark-content">
+    </a>
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Scoracle</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-events-202627" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Events 2026/27</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-events-202627">    
+        <li>
+    <a class="dropdown-item" href="../darts-2026/index.html">
+ <span class="dropdown-text">Darts: PDC World Championship 2026/27</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <a class="flex-grow-1 no-decor" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+          <h1 class="quarto-secondary-nav-title">Elo ratings</h1>
+        </a>     
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Section">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">← All events</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Tournament</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../darts-2026/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Forecast</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../darts-2026/bracket.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Bracket</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../darts-2026/ratings.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Elo ratings</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Results</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../darts-2026/how-it-went.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">How it went</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../darts-2026/evaluation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Evaluation</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Method</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../darts-2026/method/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">How it works</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../darts-2026/method/ratings.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ratings</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../darts-2026/method/match-probability.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Match probability</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../darts-2026/method/market-odds.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Market odds</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../darts-2026/method/simulation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Simulation and team</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../darts-2026/method/validation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Validation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../darts-2026/method/experiments.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Experiments</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../darts-2026/method/model-card.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Model card</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content column-page-right" id="quarto-document-content" tabindex="-1">
+
+<!-- Shown at the top of every page of this event (see _metadata.yml), so a page reached by a direct link says which event it belongs to. No link: the same file serves pages at different depths. -->
+<p class="sc-event-label">Darts · PDC World Championship 2026/27</p>
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title d-none d-lg-block">Elo ratings</h1>
+<p class="subtitle lead">The ratings behind the forecast, next to the official world ranking.</p>
+</div>
+
+
+
+<div class="quarto-title-meta column-page-right">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="sc-filters" role="group" aria-label="Which players to show"><button data-show="top" aria-pressed="true">Top 100</button><button data-show="field" aria-pressed="false">In the tournament (128)</button><input type="search" placeholder="Find a player" aria-label="Find a player"></div>
+<div class="sc-scroll">
+<table class="sc-table sc-filterable caption-top table">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">#</th>
+<th class="name" data-quarto-table-cell-role="th">Player</th>
+<th data-quarto-table-cell-role="th">Cat.</th>
+<th data-quarto-table-cell-role="th">Elo</th>
+<th class="name" data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">World ranking</th>
+<th data-quarto-table-cell-role="th" title="Places higher (▲) or lower (▼) in the Elo ranking than in the world ranking">Elo vs world</th>
+<th data-quarto-table-cell-role="th">Won–lost</th>
+<th data-quarto-table-cell-role="th">Last match</th>
+</tr>
+</thead>
+<tbody>
+<tr class="top field odd" data-name="luke humphries">
+<td class="rank">1</td>
+<td class="name"><span class="sc-dot" title="my pick"></span>Luke Humphries</td>
+<td class="sc-cat">A</td>
+<td class="strong">2236</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:100%"></span></td>
+<td>4</td>
+<td><span class="move"><span class="up">▲</span> 3</span></td>
+<td>218–88</td>
+<td>2026-11-28</td>
+</tr>
+<tr class="top field even" data-name="luke littler">
+<td class="rank">2</td>
+<td class="name"><span class="sc-dot" title="my pick"></span>Luke Littler</td>
+<td class="sc-cat">A</td>
+<td class="strong">2213</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:97%"></span></td>
+<td>1</td>
+<td><span class="move"><span class="down">▼</span> 1</span></td>
+<td>253–57</td>
+<td>2026-11-18</td>
+</tr>
+<tr class="top field odd" data-name="gerwyn price">
+<td class="rank">3</td>
+<td class="name"><span class="sc-dot" title="my pick"></span>Gerwyn Price</td>
+<td class="sc-cat">A</td>
+<td class="strong">2179</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:93%"></span></td>
+<td>3</td>
+<td><span class="move none">0</span></td>
+<td>226–102</td>
+<td>2026-11-27</td>
+</tr>
+<tr class="top field even" data-name="kevin doets">
+<td class="rank">4</td>
+<td class="name">Kevin Doets</td>
+<td class="sc-cat">B</td>
+<td class="strong">2079</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:81%"></span></td>
+<td>17</td>
+<td><span class="move"><span class="up">▲</span> 13</span></td>
+<td>233–113</td>
+<td>2026-11-29</td>
+</tr>
+<tr class="top field odd" data-name="ross smith">
+<td class="rank">5</td>
+<td class="name"><span class="sc-dot" title="my pick"></span>Ross Smith</td>
+<td class="sc-cat">B</td>
+<td class="strong">2062</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:79%"></span></td>
+<td>7</td>
+<td><span class="move"><span class="up">▲</span> 2</span></td>
+<td>218–106</td>
+<td>2026-11-27</td>
+</tr>
+<tr class="top field even" data-name="nathan aspinall">
+<td class="rank">6</td>
+<td class="name"><span class="sc-dot" title="my pick"></span>Nathan Aspinall</td>
+<td class="sc-cat">B</td>
+<td class="strong">2058</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:79%"></span></td>
+<td>9</td>
+<td><span class="move"><span class="up">▲</span> 3</span></td>
+<td>158–91</td>
+<td>2026-11-21</td>
+</tr>
+<tr class="top field odd" data-name="gian van veen">
+<td class="rank">7</td>
+<td class="name">Gian van Veen</td>
+<td class="sc-cat">A</td>
+<td class="strong">2053</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:78%"></span></td>
+<td>2</td>
+<td><span class="move"><span class="down">▼</span> 5</span></td>
+<td>235–118</td>
+<td>2026-11-27</td>
+</tr>
+<tr class="top field even" data-name="michael van gerwen">
+<td class="rank">8</td>
+<td class="name">Michael van Gerwen</td>
+<td class="sc-cat">A</td>
+<td class="strong">2053</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:78%"></span></td>
+<td>6</td>
+<td><span class="move"><span class="down">▼</span> 2</span></td>
+<td>158–105</td>
+<td>2026-11-29</td>
+</tr>
+<tr class="top field odd" data-name="martin schindler">
+<td class="rank">9</td>
+<td class="name"><span class="sc-dot" title="my pick"></span>Martin Schindler</td>
+<td class="sc-cat">C</td>
+<td class="strong">2032</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:75%"></span></td>
+<td>12</td>
+<td><span class="move"><span class="up">▲</span> 3</span></td>
+<td>155–111</td>
+<td>2026-11-29</td>
+</tr>
+<tr class="top field even" data-name="james wade">
+<td class="rank">10</td>
+<td class="name">James Wade</td>
+<td class="sc-cat">B</td>
+<td class="strong">2022</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:74%"></span></td>
+<td>8</td>
+<td><span class="move"><span class="down">▼</span> 2</span></td>
+<td>168–93</td>
+<td>2026-11-27</td>
+</tr>
+<tr class="top field odd" data-name="jonny clayton">
+<td class="rank">11</td>
+<td class="name">Jonny Clayton</td>
+<td class="sc-cat">B</td>
+<td class="strong">2018</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:74%"></span></td>
+<td>5</td>
+<td><span class="move"><span class="down">▼</span> 6</span></td>
+<td>205–104</td>
+<td>2026-11-29</td>
+</tr>
+<tr class="top field even" data-name="tommy morris">
+<td class="rank">12</td>
+<td class="name">Tommy Morris</td>
+<td class="sc-cat">E</td>
+<td class="strong">1999</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:71%"></span></td>
+<td>69</td>
+<td><span class="move"><span class="up">▲</span> 57</span></td>
+<td>90–51</td>
+<td>2026-11-29</td>
+</tr>
+<tr class="top field odd" data-name="gary anderson">
+<td class="rank">13</td>
+<td class="name"><span class="sc-dot" title="my pick"></span>Gary Anderson</td>
+<td class="sc-cat">B</td>
+<td class="strong">1993</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:71%"></span></td>
+<td>18</td>
+<td><span class="move"><span class="up">▲</span> 5</span></td>
+<td>120–63</td>
+<td>2026-11-27</td>
+</tr>
+<tr class="top field even" data-name="ryan searle">
+<td class="rank">14</td>
+<td class="name">Ryan Searle</td>
+<td class="sc-cat">C</td>
+<td class="strong">1980</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:69%"></span></td>
+<td>14</td>
+<td><span class="move none">0</span></td>
+<td>137–89</td>
+<td>2026-11-28</td>
+</tr>
+<tr class="top field odd" data-name="niels zonneveld">
+<td class="rank">15</td>
+<td class="name"><span class="sc-dot" title="my pick"></span>Niels Zonneveld</td>
+<td class="sc-cat">D</td>
+<td class="strong">1976</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:69%"></span></td>
+<td>26</td>
+<td><span class="move"><span class="up">▲</span> 11</span></td>
+<td>168–112</td>
+<td>2026-11-29</td>
+</tr>
+<tr class="top field even" data-name="stephen bunting">
+<td class="rank">16</td>
+<td class="name">Stephen Bunting</td>
+<td class="sc-cat">B</td>
+<td class="strong">1958</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:66%"></span></td>
+<td>10</td>
+<td><span class="move"><span class="down">▼</span> 6</span></td>
+<td>212–123</td>
+<td>2026-11-29</td>
+</tr>
+<tr class="top field odd" data-name="wessel nijman">
+<td class="rank">17</td>
+<td class="name">Wessel Nijman</td>
+<td class="sc-cat">B</td>
+<td class="strong">1956</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:66%"></span></td>
+<td>11</td>
+<td><span class="move"><span class="down">▼</span> 6</span></td>
+<td>272–110</td>
+<td>2026-11-27</td>
+</tr>
+<tr class="top field even" data-name="chris dobey">
+<td class="rank">18</td>
+<td class="name"><span class="sc-dot" title="my pick"></span>Chris Dobey</td>
+<td class="sc-cat">C</td>
+<td class="strong">1954</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:66%"></span></td>
+<td>16</td>
+<td><span class="move"><span class="down">▼</span> 2</span></td>
+<td>224–121</td>
+<td>2026-11-28</td>
+</tr>
+<tr class="top field odd" data-name="cameron menzies">
+<td class="rank">19</td>
+<td class="name">Cameron Menzies</td>
+<td class="sc-cat">D</td>
+<td class="strong">1943</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:65%"></span></td>
+<td>25</td>
+<td><span class="move"><span class="up">▲</span> 6</span></td>
+<td>165–105</td>
+<td>2026-11-28</td>
+</tr>
+<tr class="top field even" data-name="tom sykes">
+<td class="rank">20</td>
+<td class="name">Tom Sykes</td>
+<td class="sc-cat">D</td>
+<td class="strong">1940</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:64%"></span></td>
+<td>74</td>
+<td><span class="move"><span class="up">▲</span> 54</span></td>
+<td>116–73</td>
+<td>2026-11-27</td>
+</tr>
+<tr class="top field odd" data-name="danny noppert">
+<td class="rank">21</td>
+<td class="name"><span class="sc-dot" title="my pick"></span>Danny Noppert</td>
+<td class="sc-cat">C</td>
+<td class="strong">1939</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:64%"></span></td>
+<td>15</td>
+<td><span class="move"><span class="down">▼</span> 6</span></td>
+<td>207–116</td>
+<td>2026-11-28</td>
+</tr>
+<tr class="top field even" data-name="beau greaves">
+<td class="rank">22</td>
+<td class="name">Beau Greaves</td>
+<td class="sc-cat">E</td>
+<td class="strong">1923</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:62%"></span></td>
+<td>73</td>
+<td><span class="move"><span class="up">▲</span> 51</span></td>
+<td>112–66</td>
+<td>2026-11-28</td>
+</tr>
+<tr class="top field odd" data-name="luke woodhouse">
+<td class="rank">23</td>
+<td class="name">Luke Woodhouse</td>
+<td class="sc-cat">C</td>
+<td class="strong">1921</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:62%"></span></td>
+<td>19</td>
+<td><span class="move"><span class="down">▼</span> 4</span></td>
+<td>189–113</td>
+<td>2026-11-28</td>
+</tr>
+<tr class="top field even" data-name="sebastian bialecki">
+<td class="rank">24</td>
+<td class="name">Sebastian Bialecki</td>
+<td class="sc-cat">E</td>
+<td class="strong">1914</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:61%"></span></td>
+<td>41</td>
+<td><span class="move"><span class="up">▲</span> 17</span></td>
+<td>162–114</td>
+<td>2026-11-28</td>
+</tr>
+<tr class="top field odd" data-name="rob cross">
+<td class="rank">25</td>
+<td class="name">Rob Cross</td>
+<td class="sc-cat">D</td>
+<td class="strong">1913</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:61%"></span></td>
+<td>24</td>
+<td><span class="move"><span class="down">▼</span> 1</span></td>
+<td>156–113</td>
+<td>2026-11-27</td>
+</tr>
+<tr class="top field even" data-name="jermaine wattimena">
+<td class="rank">26</td>
+<td class="name">Jermaine Wattimena</td>
+<td class="sc-cat">C</td>
+<td class="strong">1909</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:61%"></span></td>
+<td>20</td>
+<td><span class="move"><span class="down">▼</span> 6</span></td>
+<td>210–117</td>
+<td>2026-11-28</td>
+</tr>
+<tr class="top field odd" data-name="kim huybrechts">
+<td class="rank">27</td>
+<td class="name"><span class="sc-dot" title="my pick"></span>Kim Huybrechts</td>
+<td class="sc-cat">E</td>
+<td class="strong">1909</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:61%"></span></td>
+<td>44</td>
+<td><span class="move"><span class="up">▲</span> 17</span></td>
+<td>160–116</td>
+<td>2026-11-28</td>
+</tr>
+<tr class="top field even" data-name="mickey mansell">
+<td class="rank">28</td>
+<td class="name">Mickey Mansell</td>
+<td class="sc-cat">E</td>
+<td class="strong">1903</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:60%"></span></td>
+<td>48</td>
+<td><span class="move"><span class="up">▲</span> 20</span></td>
+<td>143–111</td>
+<td>2026-11-29</td>
+</tr>
+<tr class="top field odd" data-name="damon heta">
+<td class="rank">29</td>
+<td class="name"><span class="sc-dot" title="my pick"></span>Damon Heta</td>
+<td class="sc-cat">D</td>
+<td class="strong">1899</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:59%"></span></td>
+<td>22</td>
+<td><span class="move"><span class="down">▼</span> 7</span></td>
+<td>179–119</td>
+<td>2026-11-28</td>
+</tr>
+<tr class="top field even" data-name="krzysztof ratajski">
+<td class="rank">30</td>
+<td class="name">Krzysztof Ratajski</td>
+<td class="sc-cat">C</td>
+<td class="strong">1896</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:59%"></span></td>
+<td>21</td>
+<td><span class="move"><span class="down">▼</span> 9</span></td>
+<td>182–117</td>
+<td>2026-11-27</td>
+</tr>
+<tr class="top field odd" data-name="dirk van duijvenbode">
+<td class="rank">31</td>
+<td class="name"><span class="sc-dot" title="my pick"></span>Dirk van Duijvenbode</td>
+<td class="sc-cat">D</td>
+<td class="strong">1895</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:59%"></span></td>
+<td>23</td>
+<td><span class="move"><span class="down">▼</span> 8</span></td>
+<td>183–120</td>
+<td>2026-11-28</td>
+</tr>
+<tr class="top field even" data-name="justin hood">
+<td class="rank">32</td>
+<td class="name">Justin Hood</td>
+<td class="sc-cat">E</td>
+<td class="strong">1886</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:58%"></span></td>
+<td>38</td>
+<td><span class="move"><span class="up">▲</span> 6</span></td>
+<td>121–108</td>
+<td>2026-11-28</td>
+</tr>
+<tr class="top field odd" data-name="jeffrey de graaf">
+<td class="rank">33</td>
+<td class="name"><span class="sc-dot" title="my pick"></span>Jeffrey de Graaf</td>
+<td class="sc-cat">E</td>
+<td class="strong">1880</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:57%"></span></td>
+<td>40</td>
+<td><span class="move"><span class="up">▲</span> 7</span></td>
+<td>135–104</td>
+<td>2026-11-28</td>
+</tr>
+<tr class="top field even" data-name="niko springer">
+<td class="rank">34</td>
+<td class="name">Niko Springer</td>
+<td class="sc-cat">D</td>
+<td class="strong">1879</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:57%"></span></td>
+<td>30</td>
+<td><span class="move"><span class="down">▼</span> 4</span></td>
+<td>154–108</td>
+<td>2026-11-27</td>
+</tr>
+<tr class="top field odd" data-name="bradley brooks">
+<td class="rank">35</td>
+<td class="name">Bradley Brooks</td>
+<td class="sc-cat">E</td>
+<td class="strong">1876</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:57%"></span></td>
+<td>52</td>
+<td><span class="move"><span class="up">▲</span> 17</span></td>
+<td>154–109</td>
+<td>2026-11-28</td>
+</tr>
+<tr class="top field even" data-name="ryan joyce">
+<td class="rank">36</td>
+<td class="name">Ryan Joyce</td>
+<td class="sc-cat">D</td>
+<td class="strong">1874</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:56%"></span></td>
+<td>27</td>
+<td><span class="move"><span class="down">▼</span> 9</span></td>
+<td>137–102</td>
+<td>2026-11-06</td>
+</tr>
+<tr class="top field odd" data-name="william o'connor">
+<td class="rank">37</td>
+<td class="name">William O'Connor</td>
+<td class="sc-cat">D</td>
+<td class="strong">1871</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:56%"></span></td>
+<td>29</td>
+<td><span class="move"><span class="down">▼</span> 8</span></td>
+<td>187–119</td>
+<td>2026-11-27</td>
+</tr>
+<tr class="top field even" data-name="cristo reyes">
+<td class="rank">38</td>
+<td class="name">Cristo Reyes</td>
+<td class="sc-cat">E</td>
+<td class="strong">1868</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:56%"></span></td>
+<td>62</td>
+<td><span class="move"><span class="up">▲</span> 24</span></td>
+<td>121–59</td>
+<td>2026-11-27</td>
+</tr>
+<tr class="top field odd" data-name="tom bissell">
+<td class="rank">39</td>
+<td class="name">Tom Bissell</td>
+<td class="sc-cat">E</td>
+<td class="strong">1864</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:55%"></span></td>
+<td>76</td>
+<td><span class="move"><span class="up">▲</span> 37</span></td>
+<td>121–112</td>
+<td>2026-11-27</td>
+</tr>
+<tr class="top field even" data-name="gabriel clemens">
+<td class="rank">40</td>
+<td class="name">Gabriel Clemens</td>
+<td class="sc-cat">E</td>
+<td class="strong">1864</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:55%"></span></td>
+<td>43</td>
+<td><span class="move"><span class="up">▲</span> 3</span></td>
+<td>112–113</td>
+<td>2026-11-28</td>
+</tr>
+<tr class="top field odd" data-name="james hurrell">
+<td class="rank">41</td>
+<td class="name">James Hurrell</td>
+<td class="sc-cat">E</td>
+<td class="strong">1860</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:55%"></span></td>
+<td>45</td>
+<td><span class="move"><span class="up">▲</span> 4</span></td>
+<td>117–106</td>
+<td>2026-11-28</td>
+</tr>
+<tr class="top field even" data-name="maik kuivenhoven">
+<td class="rank">42</td>
+<td class="name">Maik Kuivenhoven</td>
+<td class="sc-cat">E</td>
+<td class="strong">1859</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:55%"></span></td>
+<td>61</td>
+<td><span class="move"><span class="up">▲</span> 19</span></td>
+<td>146–118</td>
+<td>2026-11-28</td>
+</tr>
+<tr class="top field odd" data-name="karel sedláček">
+<td class="rank">43</td>
+<td class="name"><span class="sc-dot" title="my pick"></span>Karel Sedláček</td>
+<td class="sc-cat">E</td>
+<td class="strong">1859</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:55%"></span></td>
+<td>38</td>
+<td><span class="move"><span class="down">▼</span> 5</span></td>
+<td>189–125</td>
+<td>2026-11-28</td>
+</tr>
+<tr class="top field even" data-name="josh rock">
+<td class="rank">44</td>
+<td class="name">Josh Rock</td>
+<td class="sc-cat">C</td>
+<td class="strong">1858</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:54%"></span></td>
+<td>13</td>
+<td><span class="move"><span class="down">▼</span> 31</span></td>
+<td>159–109</td>
+<td>2026-11-15</td>
+</tr>
+<tr class="top field odd" data-name="charlie manby">
+<td class="rank">45</td>
+<td class="name">Charlie Manby</td>
+<td class="sc-cat">E</td>
+<td class="strong">1842</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:52%"></span></td>
+<td>78</td>
+<td><span class="move"><span class="up">▲</span> 33</span></td>
+<td>108–71</td>
+<td>2026-11-27</td>
+</tr>
+<tr class="top field even" data-name="scott williams">
+<td class="rank">46</td>
+<td class="name">Scott Williams</td>
+<td class="sc-cat">E</td>
+<td class="strong">1834</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:52%"></span></td>
+<td>51</td>
+<td><span class="move"><span class="up">▲</span> 5</span></td>
+<td>105–102</td>
+<td>2026-11-27</td>
+</tr>
+<tr class="top field odd" data-name="keane barry">
+<td class="rank">47</td>
+<td class="name">Keane Barry</td>
+<td class="sc-cat">E</td>
+<td class="strong">1830</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:51%"></span></td>
+<td>54</td>
+<td><span class="move"><span class="up">▲</span> 7</span></td>
+<td>130–113</td>
+<td>2026-11-27</td>
+</tr>
+<tr class="top field even" data-name="henry coates">
+<td class="rank">48</td>
+<td class="name">Henry Coates</td>
+<td class="sc-cat">E</td>
+<td class="strong">1830</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:51%"></span></td>
+<td>85</td>
+<td><span class="move"><span class="up">▲</span> 37</span></td>
+<td>63–42</td>
+<td>2026-11-28</td>
+</tr>
+<tr class="top field odd" data-name="darius labanauskas">
+<td class="rank">49</td>
+<td class="name">Darius Labanauskas</td>
+<td class="sc-cat">E</td>
+<td class="strong">1824</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:50%"></span></td>
+<td>87</td>
+<td><span class="move"><span class="up">▲</span> 38</span></td>
+<td>129–113</td>
+<td>2026-11-28</td>
+</tr>
+<tr class="top field even" data-name="brendan dolan">
+<td class="rank">50</td>
+<td class="name">Brendan Dolan</td>
+<td class="sc-cat">E</td>
+<td class="strong">1821</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:50%"></span></td>
+<td>47</td>
+<td><span class="move"><span class="down">▼</span> 3</span></td>
+<td>122–109</td>
+<td>2026-11-27</td>
+</tr>
+<tr class="top field odd" data-name="ricardo pietreczko">
+<td class="rank">51</td>
+<td class="name">Ricardo Pietreczko</td>
+<td class="sc-cat">E</td>
+<td class="strong">1819</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:50%"></span></td>
+<td>34</td>
+<td><span class="move"><span class="down">▼</span> 17</span></td>
+<td>103–111</td>
+<td>2026-11-06</td>
+</tr>
+<tr class="top field even" data-name="mensur suljović">
+<td class="rank">52</td>
+<td class="name">Mensur Suljović</td>
+<td class="sc-cat">E</td>
+<td class="strong">1814</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:49%"></span></td>
+<td>53</td>
+<td><span class="move"><span class="up">▲</span> 1</span></td>
+<td>119–105</td>
+<td>2026-11-27</td>
+</tr>
+<tr class="top field odd" data-name="joe hunt">
+<td class="rank">53</td>
+<td class="name">Joe Hunt</td>
+<td class="sc-cat">E</td>
+<td class="strong">1798</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:47%"></span></td>
+<td>84</td>
+<td><span class="move"><span class="up">▲</span> 31</span></td>
+<td>66–55</td>
+<td>2026-11-27</td>
+</tr>
+<tr class="top field even" data-name="michael smith">
+<td class="rank">54</td>
+<td class="name">Michael Smith</td>
+<td class="sc-cat">E</td>
+<td class="strong">1797</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:47%"></span></td>
+<td>37</td>
+<td><span class="move"><span class="down">▼</span> 17</span></td>
+<td>116–101</td>
+<td>2026-11-28</td>
+</tr>
+<tr class="top field odd" data-name="callan rydz">
+<td class="rank">55</td>
+<td class="name">Callan Rydz</td>
+<td class="sc-cat">E</td>
+<td class="strong">1795</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:47%"></span></td>
+<td>42</td>
+<td><span class="move"><span class="down">▼</span> 13</span></td>
+<td>123–107</td>
+<td>2026-11-27</td>
+</tr>
+<tr class="top even" data-name="robert owen">
+<td class="rank">56</td>
+<td class="name">Robert Owen</td>
+<td class="sc-cat"></td>
+<td class="strong">1795</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:47%"></span></td>
+<td>–</td>
+<td><span class="move none">–</span></td>
+<td>107–107</td>
+<td>2026-11-28</td>
+</tr>
+<tr class="top field odd" data-name="andrew gilding">
+<td class="rank">57</td>
+<td class="name">Andrew Gilding</td>
+<td class="sc-cat">D</td>
+<td class="strong">1794</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:47%"></span></td>
+<td>28</td>
+<td><span class="move"><span class="down">▼</span> 29</span></td>
+<td>151–111</td>
+<td>2026-11-27</td>
+</tr>
+<tr class="top field even" data-name="raymond van barneveld">
+<td class="rank">58</td>
+<td class="name">Raymond van Barneveld</td>
+<td class="sc-cat">E</td>
+<td class="strong">1793</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:47%"></span></td>
+<td>50</td>
+<td><span class="move"><span class="down">▼</span> 8</span></td>
+<td>103–109</td>
+<td>2026-11-06</td>
+</tr>
+<tr class="top odd" data-name="wesley plaisier">
+<td class="rank">59</td>
+<td class="name">Wesley Plaisier</td>
+<td class="sc-cat"></td>
+<td class="strong">1789</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:46%"></span></td>
+<td>72</td>
+<td><span class="move"><span class="up">▲</span> 13</span></td>
+<td>101–111</td>
+<td>2026-11-14</td>
+</tr>
+<tr class="top field even" data-name="max hopp">
+<td class="rank">60</td>
+<td class="name">Max Hopp</td>
+<td class="sc-cat">E</td>
+<td class="strong">1789</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:46%"></span></td>
+<td>63</td>
+<td><span class="move"><span class="up">▲</span> 3</span></td>
+<td>133–110</td>
+<td>2026-11-27</td>
+</tr>
+<tr class="top field odd" data-name="daryl gurney">
+<td class="rank">61</td>
+<td class="name">Daryl Gurney</td>
+<td class="sc-cat">D</td>
+<td class="strong">1789</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:46%"></span></td>
+<td>31</td>
+<td><span class="move"><span class="down">▼</span> 30</span></td>
+<td>128–109</td>
+<td>2026-11-27</td>
+</tr>
+<tr class="top field even" data-name="richard veenstra">
+<td class="rank">62</td>
+<td class="name">Richard Veenstra</td>
+<td class="sc-cat">E</td>
+<td class="strong">1786</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:46%"></span></td>
+<td>57</td>
+<td><span class="move"><span class="down">▼</span> 5</span></td>
+<td>133–116</td>
+<td>2026-11-27</td>
+</tr>
+<tr class="top odd" data-name="steve lennon">
+<td class="rank">63</td>
+<td class="name">Steve Lennon</td>
+<td class="sc-cat"></td>
+<td class="strong">1780</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:45%"></span></td>
+<td>122</td>
+<td><span class="move"><span class="up">▲</span> 59</span></td>
+<td>76–87</td>
+<td>2026-11-05</td>
+</tr>
+<tr class="top field even" data-name="jimmy van schie">
+<td class="rank">64</td>
+<td class="name">Jimmy van Schie</td>
+<td class="sc-cat">E</td>
+<td class="strong">1774</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:44%"></span></td>
+<td>89</td>
+<td><span class="move"><span class="up">▲</span> 25</span></td>
+<td>106–75</td>
+<td>2026-11-06</td>
+</tr>
+<tr class="top field odd" data-name="mike de decker">
+<td class="rank">65</td>
+<td class="name">Mike De Decker</td>
+<td class="sc-cat">E</td>
+<td class="strong">1774</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:44%"></span></td>
+<td>35</td>
+<td><span class="move"><span class="down">▼</span> 30</span></td>
+<td>119–111</td>
+<td>2026-11-27</td>
+</tr>
+<tr class="top field even" data-name="connor scutt">
+<td class="rank">66</td>
+<td class="name">Connor Scutt</td>
+<td class="sc-cat">E</td>
+<td class="strong">1773</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:44%"></span></td>
+<td>55</td>
+<td><span class="move"><span class="down">▼</span> 11</span></td>
+<td>115–110</td>
+<td>2026-11-27</td>
+</tr>
+<tr class="top field odd" data-name="mario vandenbogaerde">
+<td class="rank">67</td>
+<td class="name">Mario Vandenbogaerde</td>
+<td class="sc-cat">E</td>
+<td class="strong">1767</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:43%"></span></td>
+<td>71</td>
+<td><span class="move"><span class="up">▲</span> 4</span></td>
+<td>115–110</td>
+<td>2026-11-06</td>
+</tr>
+<tr class="top even" data-name="martijn dragt">
+<td class="rank">68</td>
+<td class="name">Martijn Dragt</td>
+<td class="sc-cat"></td>
+<td class="strong">1765</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:43%"></span></td>
+<td>109</td>
+<td><span class="move"><span class="up">▲</span> 41</span></td>
+<td>78–92</td>
+<td>2026-11-14</td>
+</tr>
+<tr class="top field odd" data-name="owen bates">
+<td class="rank">69</td>
+<td class="name">Owen Bates</td>
+<td class="sc-cat">E</td>
+<td class="strong">1765</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:43%"></span></td>
+<td>96</td>
+<td><span class="move"><span class="up">▲</span> 27</span></td>
+<td>109–111</td>
+<td>2026-11-06</td>
+</tr>
+<tr class="top field even" data-name="alexander merkx">
+<td class="rank">70</td>
+<td class="name">Alexander Merkx</td>
+<td class="sc-cat">E</td>
+<td class="strong">1764</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:43%"></span></td>
+<td>91</td>
+<td><span class="move"><span class="up">▲</span> 21</span></td>
+<td>77–76</td>
+<td>2026-11-27</td>
+</tr>
+<tr class="top odd" data-name="tommy lishman">
+<td class="rank">71</td>
+<td class="name">Tommy Lishman</td>
+<td class="sc-cat"></td>
+<td class="strong">1759</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:42%"></span></td>
+<td>114</td>
+<td><span class="move"><span class="up">▲</span> 43</span></td>
+<td>69–53</td>
+<td>2026-11-05</td>
+</tr>
+<tr class="top field even" data-name="cam crabtree">
+<td class="rank">72</td>
+<td class="name"><span class="sc-dot" title="my pick"></span>Cam Crabtree</td>
+<td class="sc-cat">F</td>
+<td class="strong">1758</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:42%"></span></td>
+<td>67</td>
+<td><span class="move"><span class="down">▼</span> 5</span></td>
+<td>142–119</td>
+<td>2026-11-15</td>
+</tr>
+<tr class="top field odd" data-name="joe cullen">
+<td class="rank">73</td>
+<td class="name">Joe Cullen</td>
+<td class="sc-cat">D</td>
+<td class="strong">1753</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:42%"></span></td>
+<td>32</td>
+<td><span class="move"><span class="down">▼</span> 41</span></td>
+<td>121–104</td>
+<td>2026-11-28</td>
+</tr>
+<tr class="top field even" data-name="jeffrey de zwaan">
+<td class="rank">74</td>
+<td class="name">Jeffrey de Zwaan</td>
+<td class="sc-cat">F</td>
+<td class="strong">1749</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:41%"></span></td>
+<td>101</td>
+<td><span class="move"><span class="up">▲</span> 27</span></td>
+<td>87–67</td>
+<td>2026-11-14</td>
+</tr>
+<tr class="top field odd" data-name="darryl pilgrim">
+<td class="rank">75</td>
+<td class="name">Darryl Pilgrim</td>
+<td class="sc-cat">E</td>
+<td class="strong">1749</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:41%"></span></td>
+<td>79</td>
+<td><span class="move"><span class="up">▲</span> 4</span></td>
+<td>115–114</td>
+<td>2026-11-27</td>
+</tr>
+<tr class="top field even" data-name="jim long">
+<td class="rank">76</td>
+<td class="name">Jim Long</td>
+<td class="sc-cat">E</td>
+<td class="strong">1749</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:41%"></span></td>
+<td>86</td>
+<td><span class="move"><span class="up">▲</span> 10</span></td>
+<td>95–110</td>
+<td>2026-11-06</td>
+</tr>
+<tr class="top odd" data-name="chris landman">
+<td class="rank">77</td>
+<td class="name">Chris Landman</td>
+<td class="sc-cat"></td>
+<td class="strong">1746</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:41%"></span></td>
+<td>106</td>
+<td><span class="move"><span class="up">▲</span> 29</span></td>
+<td>90–111</td>
+<td>2026-11-14</td>
+</tr>
+<tr class="top field even" data-name="ricky evans">
+<td class="rank">78</td>
+<td class="name">Ricky Evans</td>
+<td class="sc-cat">E</td>
+<td class="strong">1745</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:41%"></span></td>
+<td>46</td>
+<td><span class="move"><span class="down">▼</span> 32</span></td>
+<td>100–112</td>
+<td>2026-11-17</td>
+</tr>
+<tr class="top field odd" data-name="dave chisnall">
+<td class="rank">79</td>
+<td class="name">Dave Chisnall</td>
+<td class="sc-cat">D</td>
+<td class="strong">1742</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:40%"></span></td>
+<td>33</td>
+<td><span class="move"><span class="down">▼</span> 46</span></td>
+<td>127–119</td>
+<td>2026-11-27</td>
+</tr>
+<tr class="top even" data-name="oskar lukasiak">
+<td class="rank">80</td>
+<td class="name">Oskar Lukasiak</td>
+<td class="sc-cat"></td>
+<td class="strong">1740</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:40%"></span></td>
+<td>88</td>
+<td><span class="move"><span class="up">▲</span> 8</span></td>
+<td>67–92</td>
+<td>2026-11-06</td>
+</tr>
+<tr class="top odd" data-name="benjamin pratnemer">
+<td class="rank">81</td>
+<td class="name">Benjamin Pratnemer</td>
+<td class="sc-cat"></td>
+<td class="strong">1736</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:40%"></span></td>
+<td>108</td>
+<td><span class="move"><span class="up">▲</span> 27</span></td>
+<td>105–81</td>
+<td>2026-11-06</td>
+</tr>
+<tr class="top field even" data-name="derek coulson">
+<td class="rank">82</td>
+<td class="name"><span class="sc-dot" title="my pick"></span>Derek Coulson</td>
+<td class="sc-cat">F</td>
+<td class="strong">1734</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:39%"></span></td>
+<td>116</td>
+<td><span class="move"><span class="up">▲</span> 34</span></td>
+<td>43–30</td>
+<td>2026-11-05</td>
+</tr>
+<tr class="top odd" data-name="shane mcguirk">
+<td class="rank">83</td>
+<td class="name">Shane McGuirk</td>
+<td class="sc-cat"></td>
+<td class="strong">1733</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:39%"></span></td>
+<td>94</td>
+<td><span class="move"><span class="up">▲</span> 11</span></td>
+<td>86–60</td>
+<td>2026-11-06</td>
+</tr>
+<tr class="top even" data-name="andy boulton">
+<td class="rank">84</td>
+<td class="name">Andy Boulton</td>
+<td class="sc-cat"></td>
+<td class="strong">1733</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:39%"></span></td>
+<td>83</td>
+<td><span class="move"><span class="down">▼</span> 1</span></td>
+<td>96–112</td>
+<td>2026-11-06</td>
+</tr>
+<tr class="top odd" data-name="mervyn king">
+<td class="rank">85</td>
+<td class="name">Mervyn King</td>
+<td class="sc-cat"></td>
+<td class="strong">1731</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:39%"></span></td>
+<td>107</td>
+<td><span class="move"><span class="up">▲</span> 22</span></td>
+<td>78–89</td>
+<td>2026-11-06</td>
+</tr>
+<tr class="top field even" data-name="alan soutar">
+<td class="rank">86</td>
+<td class="name">Alan Soutar</td>
+<td class="sc-cat">E</td>
+<td class="strong">1729</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:39%"></span></td>
+<td>56</td>
+<td><span class="move"><span class="down">▼</span> 30</span></td>
+<td>114–109</td>
+<td>2026-11-27</td>
+</tr>
+<tr class="top field odd" data-name="ritchie edhouse">
+<td class="rank">87</td>
+<td class="name">Ritchie Edhouse</td>
+<td class="sc-cat">E</td>
+<td class="strong">1729</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:39%"></span></td>
+<td>58</td>
+<td><span class="move"><span class="down">▼</span> 29</span></td>
+<td>108–109</td>
+<td>2026-11-27</td>
+</tr>
+<tr class="top field even" data-name="cor dekker">
+<td class="rank">88</td>
+<td class="name">Cor Dekker</td>
+<td class="sc-cat">F</td>
+<td class="strong">1728</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:39%"></span></td>
+<td>80</td>
+<td><span class="move"><span class="down">▼</span> 8</span></td>
+<td>104–113</td>
+<td>2026-11-06</td>
+</tr>
+<tr class="top odd" data-name="jack tweddell">
+<td class="rank">89</td>
+<td class="name">Jack Tweddell</td>
+<td class="sc-cat"></td>
+<td class="strong">1725</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:38%"></span></td>
+<td>123</td>
+<td><span class="move"><span class="up">▲</span> 34</span></td>
+<td>41–52</td>
+<td>2026-09-28</td>
+</tr>
+<tr class="top even" data-name="david sharp">
+<td class="rank">90</td>
+<td class="name">David Sharp</td>
+<td class="sc-cat"></td>
+<td class="strong">1722</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:38%"></span></td>
+<td>104</td>
+<td><span class="move"><span class="up">▲</span> 14</span></td>
+<td>61–61</td>
+<td>2026-11-06</td>
+</tr>
+<tr class="top field odd" data-name="madars razma">
+<td class="rank">91</td>
+<td class="name">Madars Razma</td>
+<td class="sc-cat">E</td>
+<td class="strong">1720</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:38%"></span></td>
+<td>49</td>
+<td><span class="move"><span class="down">▼</span> 42</span></td>
+<td>114–117</td>
+<td>2026-11-06</td>
+</tr>
+<tr class="top field even" data-name="christian kist">
+<td class="rank">92</td>
+<td class="name">Christian Kist</td>
+<td class="sc-cat">E</td>
+<td class="strong">1720</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:38%"></span></td>
+<td>81</td>
+<td><span class="move"><span class="down">▼</span> 11</span></td>
+<td>77–106</td>
+<td>2026-11-27</td>
+</tr>
+<tr class="top odd" data-name="kai gotthardt">
+<td class="rank">93</td>
+<td class="name">Kai Gotthardt</td>
+<td class="sc-cat"></td>
+<td class="strong">1719</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:38%"></span></td>
+<td>102</td>
+<td><span class="move"><span class="up">▲</span> 9</span></td>
+<td>62–94</td>
+<td>2026-09-24</td>
+</tr>
+<tr class="top even" data-name="viktor tingstrom">
+<td class="rank">94</td>
+<td class="name">Viktor Tingstrom</td>
+<td class="sc-cat"></td>
+<td class="strong">1717</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:37%"></span></td>
+<td>93</td>
+<td><span class="move"><span class="down">▼</span> 1</span></td>
+<td>75–107</td>
+<td>2026-11-06</td>
+</tr>
+<tr class="top odd" data-name="scott waites">
+<td class="rank">95</td>
+<td class="name">Scott Waites</td>
+<td class="sc-cat"></td>
+<td class="strong">1716</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:37%"></span></td>
+<td>118</td>
+<td><span class="move"><span class="up">▲</span> 23</span></td>
+<td>44–35</td>
+<td>2026-10-29</td>
+</tr>
+<tr class="top even" data-name="tyler thorpe">
+<td class="rank">96</td>
+<td class="name">Tyler Thorpe</td>
+<td class="sc-cat"></td>
+<td class="strong">1712</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:37%"></span></td>
+<td>112</td>
+<td><span class="move"><span class="up">▲</span> 16</span></td>
+<td>53–60</td>
+<td>2026-11-06</td>
+</tr>
+<tr class="top field odd" data-name="jurjen van der velde">
+<td class="rank">97</td>
+<td class="name">Jurjen van der Velde</td>
+<td class="sc-cat">E</td>
+<td class="strong">1711</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:37%"></span></td>
+<td>99</td>
+<td><span class="move"><span class="up">▲</span> 2</span></td>
+<td>80–74</td>
+<td>2026-11-06</td>
+</tr>
+<tr class="top even" data-name="nick kenny">
+<td class="rank">98</td>
+<td class="name">Nick Kenny</td>
+<td class="sc-cat"></td>
+<td class="strong">1708</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:36%"></span></td>
+<td>66</td>
+<td><span class="move"><span class="down">▼</span> 32</span></td>
+<td>90–111</td>
+<td>2026-11-06</td>
+</tr>
+<tr class="top odd" data-name="andy baetens">
+<td class="rank">99</td>
+<td class="name">Andy Baetens</td>
+<td class="sc-cat"></td>
+<td class="strong">1706</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:36%"></span></td>
+<td>143</td>
+<td><span class="move"><span class="up">▲</span> 44</span></td>
+<td>80–65</td>
+<td>2026-11-14</td>
+</tr>
+<tr class="top field even" data-name="peter wright">
+<td class="rank">100</td>
+<td class="name">Peter Wright</td>
+<td class="sc-cat">E</td>
+<td class="strong">1699</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:35%"></span></td>
+<td>36</td>
+<td><span class="move"><span class="down">▼</span> 64</span></td>
+<td>80–107</td>
+<td>2026-11-06</td>
+</tr>
+<tr class="field odd" data-name="lukas wenig" hidden="">
+<td class="rank">101</td>
+<td class="name"><span class="sc-dot" title="my pick"></span>Lukas Wenig</td>
+<td class="sc-cat">E</td>
+<td class="strong">1698</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:35%"></span></td>
+<td>65</td>
+<td><span class="move"><span class="down">▼</span> 36</span></td>
+<td>116–111</td>
+<td>2026-11-06</td>
+</tr>
+<tr class="field even" data-name="adam gawlas" hidden="">
+<td class="rank">102</td>
+<td class="name">Adam Gawlas</td>
+<td class="sc-cat">E</td>
+<td class="strong">1696</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:35%"></span></td>
+<td>98</td>
+<td><span class="move"><span class="down">▼</span> 4</span></td>
+<td>96–83</td>
+<td>2026-11-06</td>
+</tr>
+<tr class="field odd" data-name="daniel klose" hidden="">
+<td class="rank">103</td>
+<td class="name"><span class="sc-dot" title="my pick"></span>Daniel Klose <span class="sc-tag" title="Fewer than 30 matches in the data: rated at the outsider level, so the forecast leans on bookmaker odds here">few matches</span></td>
+<td class="sc-cat">F</td>
+<td class="strong">1696</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:35%"></span></td>
+<td>135</td>
+<td><span class="move"><span class="up">▲</span> 32</span></td>
+<td>67–35</td>
+<td>2026-10-29</td>
+</tr>
+<tr class="field even" data-name="ian white" hidden="">
+<td class="rank">108</td>
+<td class="name">Ian White</td>
+<td class="sc-cat">E</td>
+<td class="strong">1666</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:31%"></span></td>
+<td>59</td>
+<td><span class="move"><span class="down">▼</span> 49</span></td>
+<td>95–107</td>
+<td>2026-11-06</td>
+</tr>
+<tr class="field odd" data-name="greg ritchie" hidden="">
+<td class="rank">114</td>
+<td class="name"><span class="sc-dot" title="my pick"></span>Greg Ritchie</td>
+<td class="sc-cat">F</td>
+<td class="strong">1649</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:29%"></span></td>
+<td>100</td>
+<td><span class="move"><span class="down">▼</span> 14</span></td>
+<td>80–111</td>
+<td>2026-11-06</td>
+</tr>
+<tr class="field even" data-name="paul krohne" hidden="">
+<td class="rank">123</td>
+<td class="name">Paul Krohne <span class="sc-tag" title="Fewer than 30 matches in the data: rated at the outsider level, so the forecast leans on bookmaker odds here">few matches</span></td>
+<td class="sc-cat">F</td>
+<td class="strong">1630</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:27%"></span></td>
+<td>145</td>
+<td><span class="move"><span class="up">▲</span> 22</span></td>
+<td>60–16</td>
+<td>2026-05-29</td>
+</tr>
+<tr class="field odd" data-name="anton ostlund" hidden="">
+<td class="rank">130</td>
+<td class="name">Anton Ostlund <span class="sc-tag" title="Fewer than 30 matches in the data: rated at the outsider level, so the forecast leans on bookmaker odds here">few matches</span></td>
+<td class="sc-cat">F</td>
+<td class="strong">1625</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:26%"></span></td>
+<td>131</td>
+<td><span class="move"><span class="up">▲</span> 1</span></td>
+<td>70–42</td>
+<td>2026-11-16</td>
+</tr>
+<tr class="field even" data-name="leon weber" hidden="">
+<td class="rank">136</td>
+<td class="name">Leon Weber</td>
+<td class="sc-cat">F</td>
+<td class="strong">1612</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:25%"></span></td>
+<td>92</td>
+<td><span class="move"><span class="down">▼</span> 44</span></td>
+<td>75–116</td>
+<td>2026-11-06</td>
+</tr>
+<tr class="field odd" data-name="andras borbely" hidden="">
+<td class="rank">153</td>
+<td class="name">Andras Borbely <span class="sc-tag" title="Fewer than 30 matches in the data: rated at the outsider level, so the forecast leans on bookmaker odds here">few matches</span></td>
+<td class="sc-cat">F</td>
+<td class="strong">1583</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:21%"></span></td>
+<td>176</td>
+<td><span class="move"><span class="up">▲</span> 23</span></td>
+<td>60–30</td>
+<td>2026-08-28</td>
+</tr>
+<tr class="field even" data-name="jamai van den herik" hidden="">
+<td class="rank">158</td>
+<td class="name">Jamai van den Herik</td>
+<td class="sc-cat">F</td>
+<td class="strong">1578</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:21%"></span></td>
+<td>219</td>
+<td><span class="move"><span class="up">▲</span> 61</span></td>
+<td>52–37</td>
+<td>2026-10-05</td>
+</tr>
+<tr class="field odd" data-name="rob owen" hidden="">
+<td class="rank">–</td>
+<td class="name">Rob Owen <span class="sc-tag" title="Fewer than 30 matches in the data: rated at the outsider level, so the forecast leans on bookmaker odds here">few matches</span></td>
+<td class="sc-cat">E</td>
+<td class="strong">1565</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:19%"></span></td>
+<td>60</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr class="field even" data-name="rusty-jake rodriguez" hidden="">
+<td class="rank">178</td>
+<td class="name">Rusty-Jake Rodriguez</td>
+<td class="sc-cat">F</td>
+<td class="strong">1550</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:17%"></span></td>
+<td>118</td>
+<td><span class="move"><span class="down">▼</span> 60</span></td>
+<td>45–93</td>
+<td>2026-11-17</td>
+</tr>
+<tr class="field odd" data-name="archie self" hidden="">
+<td class="rank">–</td>
+<td class="name">Archie Self <span class="sc-tag" title="Fewer than 30 matches in the data: rated at the outsider level, so the forecast leans on bookmaker odds here">few matches</span></td>
+<td class="sc-cat">E</td>
+<td class="strong">1549</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:17%"></span></td>
+<td>151</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr class="field even" data-name="carl wilson" hidden="">
+<td class="rank">189</td>
+<td class="name">Carl Wilson <span class="sc-tag" title="Fewer than 30 matches in the data: rated at the outsider level, so the forecast leans on bookmaker odds here">few matches</span></td>
+<td class="sc-cat">F</td>
+<td class="strong">1544</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:17%"></span></td>
+<td>–</td>
+<td><span class="move none">–</span></td>
+<td>27–11</td>
+<td>2026-09-28</td>
+</tr>
+<tr class="field odd" data-name="paolo nebrida" hidden="">
+<td class="rank">–</td>
+<td class="name">Paolo Nebrida <span class="sc-tag" title="Fewer than 30 matches in the data: rated at the outsider level, so the forecast leans on bookmaker odds here">few matches</span></td>
+<td class="sc-cat">F</td>
+<td class="strong">1544</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:17%"></span></td>
+<td>138</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr class="field even" data-name="nitin kumar" hidden="">
+<td class="rank">193</td>
+<td class="name">Nitin Kumar <span class="sc-tag" title="Fewer than 30 matches in the data: rated at the outsider level, so the forecast leans on bookmaker odds here">few matches</span></td>
+<td class="sc-cat">F</td>
+<td class="strong">1541</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:16%"></span></td>
+<td>–</td>
+<td><span class="move none">–</span></td>
+<td>42–6</td>
+<td>2026-04-19</td>
+</tr>
+<tr class="field odd" data-name="fallon sherrock" hidden="">
+<td class="rank">199</td>
+<td class="name">Fallon Sherrock <span class="sc-tag" title="Fewer than 30 matches in the data: rated at the outsider level, so the forecast leans on bookmaker odds here">few matches</span></td>
+<td class="sc-cat">F</td>
+<td class="strong">1535</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:15%"></span></td>
+<td>–</td>
+<td><span class="move none">–</span></td>
+<td>18–22</td>
+<td>2026-07-26</td>
+</tr>
+<tr class="field even" data-name="adam sevada" hidden="">
+<td class="rank">219</td>
+<td class="name">Adam Sevada <span class="sc-tag" title="Fewer than 30 matches in the data: rated at the outsider level, so the forecast leans on bookmaker odds here">few matches</span></td>
+<td class="sc-cat">F</td>
+<td class="strong">1527</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:14%"></span></td>
+<td>158</td>
+<td><span class="move"><span class="down">▼</span> 61</span></td>
+<td>18–13</td>
+<td>2026-11-15</td>
+</tr>
+<tr class="field odd" data-name="ben robb" hidden="">
+<td class="rank">237</td>
+<td class="name">Ben Robb <span class="sc-tag" title="Fewer than 30 matches in the data: rated at the outsider level, so the forecast leans on bookmaker odds here">few matches</span></td>
+<td class="sc-cat">F</td>
+<td class="strong">1515</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:13%"></span></td>
+<td>–</td>
+<td><span class="move none">–</span></td>
+<td>19–16</td>
+<td>2026-09-17</td>
+</tr>
+<tr class="field even" data-name="david cameron" hidden="">
+<td class="rank">–</td>
+<td class="name">David Cameron <span class="sc-tag" title="Fewer than 30 matches in the data: rated at the outsider level, so the forecast leans on bookmaker odds here">few matches</span></td>
+<td class="sc-cat">F</td>
+<td class="strong">1513</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:13%"></span></td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr class="field odd" data-name="motomu sakai" hidden="">
+<td class="rank">–</td>
+<td class="name">Motomu Sakai <span class="sc-tag" title="Fewer than 30 matches in the data: rated at the outsider level, so the forecast leans on bookmaker odds here">few matches</span></td>
+<td class="sc-cat">F</td>
+<td class="strong">1505</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:12%"></span></td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr class="field even" data-name="david munyua" hidden="">
+<td class="rank">–</td>
+<td class="name">David Munyua <span class="sc-tag" title="Fewer than 30 matches in the data: rated at the outsider level, so the forecast leans on bookmaker odds here">few matches</span></td>
+<td class="sc-cat">F</td>
+<td class="strong">1504</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:12%"></span></td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr class="field odd" data-name="brody klinge" hidden="">
+<td class="rank">–</td>
+<td class="name">Brody Klinge <span class="sc-tag" title="Fewer than 30 matches in the data: rated at the outsider level, so the forecast leans on bookmaker odds here">few matches</span></td>
+<td class="sc-cat">F</td>
+<td class="strong">1496</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:11%"></span></td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr class="field even" data-name="raymond smith" hidden="">
+<td class="rank">–</td>
+<td class="name">Raymond Smith <span class="sc-tag" title="Fewer than 30 matches in the data: rated at the outsider level, so the forecast leans on bookmaker odds here">few matches</span></td>
+<td class="sc-cat">F</td>
+<td class="strong">1496</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:11%"></span></td>
+<td>158</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr class="field odd" data-name="rudie van staden" hidden="">
+<td class="rank">–</td>
+<td class="name">Rudie Van Staden <span class="sc-tag" title="Fewer than 30 matches in the data: rated at the outsider level, so the forecast leans on bookmaker odds here">few matches</span></td>
+<td class="sc-cat">F</td>
+<td class="strong">1489</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:10%"></span></td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr class="field even" data-name="dawid herberg" hidden="">
+<td class="rank">–</td>
+<td class="name">Dawid Herberg <span class="sc-tag" title="Fewer than 30 matches in the data: rated at the outsider level, so the forecast leans on bookmaker odds here">few matches</span></td>
+<td class="sc-cat">F</td>
+<td class="strong">1488</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:10%"></span></td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr class="field odd" data-name="gary mawson" hidden="">
+<td class="rank">–</td>
+<td class="name">Gary Mawson <span class="sc-tag" title="Fewer than 30 matches in the data: rated at the outsider level, so the forecast leans on bookmaker odds here">few matches</span></td>
+<td class="sc-cat">F</td>
+<td class="strong">1488</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:10%"></span></td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr class="field even" data-name="stef kosters" hidden="">
+<td class="rank">321</td>
+<td class="name">Stef Kosters <span class="sc-tag" title="Fewer than 30 matches in the data: rated at the outsider level, so the forecast leans on bookmaker odds here">few matches</span></td>
+<td class="sc-cat">F</td>
+<td class="strong">1483</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:9%"></span></td>
+<td>–</td>
+<td><span class="move none">–</span></td>
+<td>14–16</td>
+<td>2026-11-14</td>
+</tr>
+<tr class="field odd" data-name="kaya baysal" hidden="">
+<td class="rank">–</td>
+<td class="name">Kaya Baysal <span class="sc-tag" title="Fewer than 30 matches in the data: rated at the outsider level, so the forecast leans on bookmaker odds here">few matches</span></td>
+<td class="sc-cat">F</td>
+<td class="strong">1479</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:9%"></span></td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr class="field even" data-name="christian perez" hidden="">
+<td class="rank">–</td>
+<td class="name">Christian Perez <span class="sc-tag" title="Fewer than 30 matches in the data: rated at the outsider level, so the forecast leans on bookmaker odds here">few matches</span></td>
+<td class="sc-cat">F</td>
+<td class="strong">1478</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:9%"></span></td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr class="field odd" data-name="fred krueger" hidden="">
+<td class="rank">–</td>
+<td class="name">Fred Krueger <span class="sc-tag" title="Fewer than 30 matches in the data: rated at the outsider level, so the forecast leans on bookmaker odds here">few matches</span></td>
+<td class="sc-cat">F</td>
+<td class="strong">1478</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:9%"></span></td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr class="field even" data-name="jesus salate" hidden="">
+<td class="rank">–</td>
+<td class="name">Jesus Salate <span class="sc-tag" title="Fewer than 30 matches in the data: rated at the outsider level, so the forecast leans on bookmaker odds here">few matches</span></td>
+<td class="sc-cat">F</td>
+<td class="strong">1474</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:8%"></span></td>
+<td>228</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr class="field odd" data-name="haruki muramatsu" hidden="">
+<td class="rank">–</td>
+<td class="name">Haruki Muramatsu <span class="sc-tag" title="Fewer than 30 matches in the data: rated at the outsider level, so the forecast leans on bookmaker odds here">few matches</span></td>
+<td class="sc-cat">F</td>
+<td class="strong">1474</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:8%"></span></td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr class="field even" data-name="david fidler" hidden="">
+<td class="rank">–</td>
+<td class="name">David Fidler <span class="sc-tag" title="Fewer than 30 matches in the data: rated at the outsider level, so the forecast leans on bookmaker odds here">few matches</span></td>
+<td class="sc-cat">F</td>
+<td class="strong">1471</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:8%"></span></td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr class="field odd" data-name="gemma hayter" hidden="">
+<td class="rank">–</td>
+<td class="name">Gemma Hayter <span class="sc-tag" title="Fewer than 30 matches in the data: rated at the outsider level, so the forecast leans on bookmaker odds here">few matches</span></td>
+<td class="sc-cat">F</td>
+<td class="strong">1467</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:7%"></span></td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr class="field even" data-name="jose marques" hidden="">
+<td class="rank">–</td>
+<td class="name">Jose Marques <span class="sc-tag" title="Fewer than 30 matches in the data: rated at the outsider level, so the forecast leans on bookmaker odds here">few matches</span></td>
+<td class="sc-cat">F</td>
+<td class="strong">1466</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:7%"></span></td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr class="field odd" data-name="lok yin lee" hidden="">
+<td class="rank">–</td>
+<td class="name">Lok Yin Lee <span class="sc-tag" title="Fewer than 30 matches in the data: rated at the outsider level, so the forecast leans on bookmaker odds here">few matches</span></td>
+<td class="sc-cat">F</td>
+<td class="strong">1464</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:7%"></span></td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr class="field even" data-name="jack drayton" hidden="">
+<td class="rank">–</td>
+<td class="name">Jack Drayton <span class="sc-tag" title="Fewer than 30 matches in the data: rated at the outsider level, so the forecast leans on bookmaker odds here">few matches</span></td>
+<td class="sc-cat">F</td>
+<td class="strong">1463</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:7%"></span></td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr class="field odd" data-name="daniel larsson" hidden="">
+<td class="rank">–</td>
+<td class="name">Daniel Larsson <span class="sc-tag" title="Fewer than 30 matches in the data: rated at the outsider level, so the forecast leans on bookmaker odds here">few matches</span></td>
+<td class="sc-cat">F</td>
+<td class="strong">1458</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:6%"></span></td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr class="field even" data-name="kam weng cheng" hidden="">
+<td class="rank">–</td>
+<td class="name">Kam Weng Cheng <span class="sc-tag" title="Fewer than 30 matches in the data: rated at the outsider level, so the forecast leans on bookmaker odds here">few matches</span></td>
+<td class="sc-cat">F</td>
+<td class="strong">1457</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:6%"></span></td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr class="field odd" data-name="lihao wen" hidden="">
+<td class="rank">–</td>
+<td class="name">Lihao Wen <span class="sc-tag" title="Fewer than 30 matches in the data: rated at the outsider level, so the forecast leans on bookmaker odds here">few matches</span></td>
+<td class="sc-cat">F</td>
+<td class="strong">1457</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:6%"></span></td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr class="field even" data-name="ryuta arihara" hidden="">
+<td class="rank">–</td>
+<td class="name">Ryuta Arihara <span class="sc-tag" title="Fewer than 30 matches in the data: rated at the outsider level, so the forecast leans on bookmaker odds here">few matches</span></td>
+<td class="sc-cat">F</td>
+<td class="strong">1457</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:6%"></span></td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr class="field odd" data-name="man lok leung" hidden="">
+<td class="rank">–</td>
+<td class="name">Man Lok Leung <span class="sc-tag" title="Fewer than 30 matches in the data: rated at the outsider level, so the forecast leans on bookmaker odds here">few matches</span></td>
+<td class="sc-cat">F</td>
+<td class="strong">1457</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:6%"></span></td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr class="field even" data-name="mal cuming" hidden="">
+<td class="rank">–</td>
+<td class="name">Mal Cuming <span class="sc-tag" title="Fewer than 30 matches in the data: rated at the outsider level, so the forecast leans on bookmaker odds here">few matches</span></td>
+<td class="sc-cat">F</td>
+<td class="strong">1456</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:6%"></span></td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr class="field odd" data-name="brayden hall" hidden="">
+<td class="rank">–</td>
+<td class="name">Brayden Hall <span class="sc-tag" title="Fewer than 30 matches in the data: rated at the outsider level, so the forecast leans on bookmaker odds here">few matches</span></td>
+<td class="sc-cat">F</td>
+<td class="strong">1456</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:6%"></span></td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr class="field even" data-name="vicky pruim" hidden="">
+<td class="rank">–</td>
+<td class="name">Vicky Pruim <span class="sc-tag" title="Fewer than 30 matches in the data: rated at the outsider level, so the forecast leans on bookmaker odds here">few matches</span></td>
+<td class="sc-cat">F</td>
+<td class="strong">1447</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:5%"></span></td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr class="field odd" data-name="lisa ashton" hidden="">
+<td class="rank">–</td>
+<td class="name">Lisa Ashton <span class="sc-tag" title="Fewer than 30 matches in the data: rated at the outsider level, so the forecast leans on bookmaker odds here">few matches</span></td>
+<td class="sc-cat">F</td>
+<td class="strong">1447</td>
+<td class="name sc-barcell"><span class="sc-bar" style="width:5%"></span></td>
+<td>158</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The world ranking (the PDC Order of Merit) sums prize money over two years; the Elo rating uses only who beat whom, weighted by the opponent’s rating, the event and the score (<a href="../darts-2026/method/ratings.html">how the ratings are built</a>). The column <em>Elo vs world</em> gives the difference in rank: ▲ 5 means the Elo ranks a player five places higher than the official list, ▼ 5 five places lower. An orange dot marks a player in my team.</p>
+<section id="elo-rank-against-the-order-of-merit" class="level2">
+<h2 class="anchored" data-anchor-id="elo-rank-against-the-order-of-merit">Elo rank against the Order of Merit</h2>
+<figure class="sc-figure figure"><svg class="sc-fig" viewbox="0 0 640 502" role="img" aria-label="Elo rank against Order of Merit position" font-family="var(--sc-font-ui)" font-size="12"><line x1="56.0" y1="16.0" x2="56.0" y2="460.0" class="grid"></line><text x="56.0" y="476.0" text-anchor="middle" class="tick">1</text><line x1="124.0" y1="16.0" x2="124.0" y2="460.0" class="grid"></line><text x="124.0" y="476.0" text-anchor="middle" class="tick">2</text><line x1="192.0" y1="16.0" x2="192.0" y2="460.0" class="grid"></line><text x="192.0" y="476.0" text-anchor="middle" class="tick">4</text><line x1="260.0" y1="16.0" x2="260.0" y2="460.0" class="grid"></line><text x="260.0" y="476.0" text-anchor="middle" class="tick">8</text><line x1="328.0" y1="16.0" x2="328.0" y2="460.0" class="grid"></line><text x="328.0" y="476.0" text-anchor="middle" class="tick">16</text><line x1="396.0" y1="16.0" x2="396.0" y2="460.0" class="grid"></line><text x="396.0" y="476.0" text-anchor="middle" class="tick">32</text><line x1="464.0" y1="16.0" x2="464.0" y2="460.0" class="grid"></line><text x="464.0" y="476.0" text-anchor="middle" class="tick">64</text><line x1="532.0" y1="16.0" x2="532.0" y2="460.0" class="grid"></line><text x="532.0" y="476.0" text-anchor="middle" class="tick">128</text><line x1="600.0" y1="16.0" x2="600.0" y2="460.0" class="grid"></line><text x="600.0" y="476.0" text-anchor="middle" class="tick">256</text><line x1="56.0" y1="16.0" x2="600.0" y2="16.0" class="grid"></line><text x="48.0" y="20.0" text-anchor="end" class="tick">1</text><line x1="56.0" y1="71.5" x2="600.0" y2="71.5" class="grid"></line><text x="48.0" y="75.5" text-anchor="end" class="tick">2</text><line x1="56.0" y1="127.0" x2="600.0" y2="127.0" class="grid"></line><text x="48.0" y="131.0" text-anchor="end" class="tick">4</text><line x1="56.0" y1="182.5" x2="600.0" y2="182.5" class="grid"></line><text x="48.0" y="186.5" text-anchor="end" class="tick">8</text><line x1="56.0" y1="238.0" x2="600.0" y2="238.0" class="grid"></line><text x="48.0" y="242.0" text-anchor="end" class="tick">16</text><line x1="56.0" y1="293.5" x2="600.0" y2="293.5" class="grid"></line><text x="48.0" y="297.5" text-anchor="end" class="tick">32</text><line x1="56.0" y1="349.0" x2="600.0" y2="349.0" class="grid"></line><text x="48.0" y="353.0" text-anchor="end" class="tick">64</text><line x1="56.0" y1="404.5" x2="600.0" y2="404.5" class="grid"></line><text x="48.0" y="408.5" text-anchor="end" class="tick">128</text><line x1="56.0" y1="460.0" x2="600.0" y2="460.0" class="grid"></line><text x="48.0" y="464.0" text-anchor="end" class="tick">256</text><line x1="56.0" y1="16.0" x2="600.0" y2="460.0" class="diagonal"></line><text x="594.0" y="30.0" text-anchor="end" class="note">higher in the Elo ranking</text><text x="64.0" y="452.0" text-anchor="start" class="note">lower in the Elo ranking</text><circle cx="487.1" cy="378.1" r="4" class="dot ring"><title>Christian Kist: Order of Merit 81, Elo rank 92 (rating 1720)</title></circle><circle cx="459.3" cy="315.3" r="4" class="dot ring"><title>Maik Kuivenhoven: Order of Merit 61, Elo rank 42 (rating 1859)</title></circle><circle cx="552.7" cy="447.5" r="4" class="dot ring"><title>Adam Sevada: Order of Merit 158, Elo rank 219 (rating 1527)</title></circle><circle cx="396.0" cy="359.5" r="4" class="dot ring"><title>Joe Cullen: Order of Merit 32, Elo rank 73 (rating 1753)</title></circle><circle cx="471.4" cy="215.0" r="4" class="dot ring"><title>Tommy Morris: Order of Merit 69, Elo rank 12 (rating 1999)</title></circle><circle cx="441.7" cy="322.6" r="4" class="dot ring"><title>Scott Williams: Order of Merit 51, Elo rank 46 (rating 1834)</title></circle><circle cx="508.8" cy="360.6" r="4" class="dot ring"><title>Jeffrey de Zwaan: Order of Merit 101, Elo rank 74 (rating 1749)</title></circle><circle cx="485.9" cy="374.5" r="4" class="dot ring"><title>Cor Dekker: Order of Merit 80, Elo rank 88 (rating 1728)</title></circle><circle cx="456.0" cy="390.9" r="4" class="dot ring"><title>Ian White: Order of Merit 59, Elo rank 108 (rating 1666)</title></circle><circle cx="333.9" cy="127.0" r="4" class="dot ring"><title>Kevin Doets: Order of Merit 17, Elo rank 4 (rating 2079)</title></circle><circle cx="449.1" cy="351.5" r="4" class="dot ring"><title>Connor Scutt: Order of Merit 55, Elo rank 66 (rating 1773)</title></circle><circle cx="260.0" cy="200.4" r="4" class="dot ring"><title>James Wade: Order of Merit 8, Elo rank 10 (rating 2022)</title></circle><circle cx="476.9" cy="263.5" r="4" class="dot ring"><title>Beau Greaves: Order of Merit 73, Elo rank 22 (rating 1923)</title></circle><circle cx="425.0" cy="311.4" r="4" class="dot ring"><title>Gabriel Clemens: Order of Merit 43, Elo rank 40 (rating 1864)</title></circle><circle cx="371.8" cy="251.8" r="4" class="dot ring"><title>Cameron Menzies: Order of Merit 25, Elo rank 19 (rating 1943)</title></circle><circle cx="496.3" cy="349.0" r="4" class="dot ring"><title>Jimmy van Schie: Order of Merit 89, Elo rank 64 (rating 1774)</title></circle><circle cx="422.7" cy="336.9" r="4" class="dot ring"><title>Callan Rydz: Order of Merit 42, Elo rank 55 (rating 1795)</title></circle><circle cx="367.8" cy="273.7" r="4" class="dot ring"><title>Rob Cross: Order of Merit 24, Elo rank 25 (rating 1913)</title></circle><circle cx="401.9" cy="330.8" r="4" class="dot ring"><title>Ricardo Pietreczko: Order of Merit 34, Elo rank 51 (rating 1819)</title></circle><circle cx="503.8" cy="355.0" r="4" class="dot ring"><title>Owen Bates: Order of Merit 96, Elo rank 69 (rating 1765)</title></circle><circle cx="443.6" cy="300.7" r="4" class="dot ring"><title>Bradley Brooks: Order of Merit 52, Elo rank 35 (rating 1876)</title></circle><circle cx="544.2" cy="401.3" r="4" class="dot ring"><title>Paul Krohne: Order of Merit 145, Elo rank 123 (rating 1629)</title></circle><circle cx="386.3" cy="305.1" r="4" class="dot ring"><title>William O'Connor: Order of Merit 29, Elo rank 37 (rating 1871)</title></circle><circle cx="454.3" cy="373.6" r="4" class="dot ring"><title>Ritchie Edhouse: Order of Merit 58, Elo rank 87 (rating 1729)</title></circle><circle cx="494.1" cy="327.6" r="4" class="dot ring"><title>Darius Labanauskas: Order of Merit 87, Elo rank 49 (rating 1824)</title></circle><circle cx="307.6" cy="319.0" r="4" class="dot ring"><title>Josh Rock: Order of Merit 13, Elo rank 44 (rating 1858)</title></circle><circle cx="505.8" cy="386.3" r="4" class="dot ring"><title>Adam Gawlas: Order of Merit 98, Elo rank 102 (rating 1696)</title></circle><circle cx="429.4" cy="313.3" r="4" class="dot ring"><title>James Hurrell: Order of Merit 45, Elo rank 41 (rating 1860)</title></circle><circle cx="483.4" cy="320.8" r="4" class="dot ring"><title>Charlie Manby: Order of Merit 78, Elo rank 45 (rating 1842)</title></circle><circle cx="349.9" cy="276.9" r="4" class="dot ring"><title>Jermaine Wattimena: Order of Merit 20, Elo rank 26 (rating 1909)</title></circle><circle cx="431.6" cy="364.8" r="4" class="dot ring"><title>Ricky Evans: Order of Merit 46, Elo rank 78 (rating 1745)</title></circle><circle cx="484.7" cy="361.7" r="4" class="dot ring"><title>Darryl Pilgrim: Order of Merit 79, Elo rank 75 (rating 1749)</title></circle><circle cx="213.9" cy="208.0" r="4" class="dot ring"><title>Jonny Clayton: Order of Merit 5, Elo rank 11 (rating 2018)</title></circle><circle cx="490.7" cy="333.9" r="4" class="dot ring"><title>Joe Hunt: Order of Merit 84, Elo rank 53 (rating 1798)</title></circle><circle cx="460.9" cy="307.3" r="4" class="dot ring"><title>Cristo Reyes: Order of Merit 62, Elo rank 38 (rating 1868)</title></circle><circle cx="382.9" cy="339.7" r="4" class="dot ring"><title>Andrew Gilding: Order of Merit 28, Elo rank 57 (rating 1794)</title></circle><circle cx="474.2" cy="352.7" r="4" class="dot ring"><title>Mario Vandenbogaerde: Order of Merit 71, Elo rank 67 (rating 1767)</title></circle><circle cx="354.7" cy="288.3" r="4" class="dot ring"><title>Krzysztof Ratajski: Order of Merit 21, Elo rank 30 (rating 1896)</title></circle><circle cx="493.0" cy="362.8" r="4" class="dot ring"><title>Jim Long: Order of Merit 86, Elo rank 76 (rating 1749)</title></circle><circle cx="420.3" cy="270.5" r="4" class="dot ring"><title>Sebastian Bialecki: Order of Merit 41, Elo rank 24 (rating 1914)</title></circle><circle cx="124.0" cy="171.8" r="4" class="dot ring"><title>Gian van Veen: Order of Merit 2, Elo rank 7 (rating 2053)</title></circle><circle cx="407.6" cy="384.7" r="4" class="dot ring"><title>Peter Wright: Order of Merit 36, Elo rank 100 (rating 1699)</title></circle><circle cx="491.8" cy="326.0" r="4" class="dot ring"><title>Henry Coates: Order of Merit 85, Elo rank 48 (rating 1830)</title></circle><circle cx="392.9" cy="345.2" r="4" class="dot ring"><title>Daryl Gurney: Order of Merit 31, Elo rank 61 (rating 1789)</title></circle><circle cx="563.2" cy="418.8" r="4" class="dot ring"><title>Andras Borbely: Order of Merit 176, Elo rank 153 (rating 1583)</title></circle><circle cx="445.5" cy="332.4" r="4" class="dot ring"><title>Mensur Suljović: Order of Merit 53, Elo rank 52 (rating 1814)</title></circle><circle cx="412.9" cy="293.5" r="4" class="dot ring"><title>Justin Hood: Order of Merit 38, Elo rank 32 (rating 1886)</title></circle><circle cx="506.8" cy="382.3" r="4" class="dot ring"><title>Jurjen van der Velde: Order of Merit 99, Elo rank 97 (rating 1711)</title></circle><circle cx="410.2" cy="335.4" r="4" class="dot ring"><title>Michael Smith: Order of Merit 37, Elo rank 54 (rating 1797)</title></circle><circle cx="524.0" cy="430.9" r="4" class="dot ring"><title>Rusty-Jake Rodriguez: Order of Merit 118, Elo rank 178 (rating 1550)</title></circle><circle cx="437.8" cy="377.2" r="4" class="dot ring"><title>Madars Razma: Order of Merit 49, Elo rank 91 (rating 1720)</title></circle><circle cx="281.9" cy="238.0" r="4" class="dot ring"><title>Stephen Bunting: Order of Merit 10, Elo rank 16 (rating 1958)</title></circle><circle cx="439.8" cy="341.1" r="4" class="dot ring"><title>Raymond van Barneveld: Order of Merit 50, Elo rank 58 (rating 1793)</title></circle><circle cx="450.9" cy="372.7" r="4" class="dot ring"><title>Alan Soutar: Order of Merit 56, Elo rank 86 (rating 1729)</title></circle><circle cx="498.5" cy="356.2" r="4" class="dot ring"><title>Alexander Merkx: Order of Merit 91, Elo rank 70 (rating 1764)</title></circle><circle cx="389.7" cy="298.4" r="4" class="dot ring"><title>Niko Springer: Order of Merit 30, Elo rank 34 (rating 1879)</title></circle><circle cx="480.9" cy="309.3" r="4" class="dot ring"><title>Tom Bissell: Order of Merit 76, Elo rank 39 (rating 1864)</title></circle><circle cx="433.7" cy="329.2" r="4" class="dot ring"><title>Brendan Dolan: Order of Merit 47, Elo rank 50 (rating 1821)</title></circle><circle cx="314.9" cy="227.3" r="4" class="dot ring"><title>Ryan Searle: Order of Merit 14, Elo rank 14 (rating 1980)</title></circle><circle cx="478.2" cy="255.9" r="4" class="dot ring"><title>Tom Sykes: Order of Merit 74, Elo rank 20 (rating 1940)</title></circle><circle cx="435.8" cy="282.8" r="4" class="dot ring"><title>Mickey Mansell: Order of Merit 48, Elo rank 28 (rating 1903)</title></circle><circle cx="344.9" cy="267.1" r="4" class="dot ring"><title>Luke Woodhouse: Order of Merit 19, Elo rank 23 (rating 1921)</title></circle><circle cx="452.6" cy="346.5" r="4" class="dot ring"><title>Richard Veenstra: Order of Merit 57, Elo rank 62 (rating 1786)</title></circle><circle cx="231.8" cy="182.5" r="4" class="dot ring"><title>Michael van Gerwen: Order of Merit 6, Elo rank 8 (rating 2053)</title></circle><circle cx="447.3" cy="324.3" r="4" class="dot ring"><title>Keane Barry: Order of Merit 54, Elo rank 47 (rating 1830)</title></circle><circle cx="379.3" cy="302.9" r="4" class="dot ring"><title>Ryan Joyce: Order of Merit 27, Elo rank 36 (rating 1874)</title></circle><circle cx="499.6" cy="409.4" r="4" class="dot ring"><title>Leon Weber: Order of Merit 92, Elo rank 136 (rating 1612)</title></circle><circle cx="404.8" cy="350.2" r="4" class="dot ring"><title>Mike De Decker: Order of Merit 35, Elo rank 65 (rating 1774)</title></circle><circle cx="291.2" cy="242.9" r="4" class="dot ring"><title>Wessel Nijman: Order of Merit 11, Elo rank 17 (rating 1956)</title></circle><circle cx="584.7" cy="421.4" r="4" class="dot ring"><title>Jamai van den Herik: Order of Merit 219, Elo rank 158 (rating 1578)</title></circle><circle cx="462.5" cy="343.8" r="4" class="dot ring"><title>Max Hopp: Order of Merit 63, Elo rank 60 (rating 1789)</title></circle><circle cx="534.3" cy="405.7" r="4" class="dot ring"><title>Anton Ostlund: Order of Merit 131, Elo rank 130 (rating 1625)</title></circle><circle cx="399.0" cy="365.9" r="4" class="dot ring"><title>Dave Chisnall: Order of Merit 33, Elo rank 79 (rating 1742)</title></circle><circle cx="56.0" cy="71.5" r="4" class="dot ring pick"><title>Luke Littler: Order of Merit 1, Elo rank 2 (rating 2213)</title></circle><circle cx="328.0" cy="247.4" r="4" class="dot ring pick"><title>Chris Dobey: Order of Merit 16, Elo rank 18 (rating 1954)</title></circle><circle cx="417.9" cy="296.0" r="4" class="dot ring pick"><title>Jeffrey de Graaf: Order of Merit 40, Elo rank 33 (rating 1880)</title></circle><circle cx="271.6" cy="159.5" r="4" class="dot ring pick"><title>Nathan Aspinall: Order of Merit 9, Elo rank 6 (rating 2058)</title></circle><circle cx="522.3" cy="368.8" r="4" class="dot ring pick"><title>Derek Coulson: Order of Merit 116, Elo rank 82 (rating 1734)</title></circle><circle cx="537.2" cy="387.1" r="4" class="dot ring pick"><title>Daniel Klose: Order of Merit 135, Elo rank 103 (rating 1696)</title></circle><circle cx="192.0" cy="16.0" r="4" class="dot ring pick"><title>Luke Humphries: Order of Merit 4, Elo rank 1 (rating 2236)</title></circle><circle cx="427.2" cy="279.9" r="4" class="dot ring pick"><title>Kim Huybrechts: Order of Merit 44, Elo rank 27 (rating 1909)</title></circle><circle cx="299.8" cy="191.9" r="4" class="dot ring pick"><title>Martin Schindler: Order of Merit 12, Elo rank 9 (rating 2032)</title></circle><circle cx="412.9" cy="317.2" r="4" class="dot ring pick"><title>Karel Sedláček: Order of Merit 38, Elo rank 43 (rating 1859)</title></circle><circle cx="321.7" cy="259.8" r="4" class="dot ring pick"><title>Danny Noppert: Order of Merit 15, Elo rank 21 (rating 1939)</title></circle><circle cx="339.6" cy="221.4" r="4" class="dot ring pick"><title>Gary Anderson: Order of Merit 18, Elo rank 13 (rating 1993)</title></circle><circle cx="246.9" cy="144.9" r="4" class="dot ring pick"><title>Ross Smith: Order of Merit 7, Elo rank 5 (rating 2062)</title></circle><circle cx="375.6" cy="232.8" r="4" class="dot ring pick"><title>Niels Zonneveld: Order of Merit 26, Elo rank 15 (rating 1976)</title></circle><circle cx="465.5" cy="385.5" r="4" class="dot ring pick"><title>Lukas Wenig: Order of Merit 65, Elo rank 101 (rating 1698)</title></circle><circle cx="363.6" cy="291.0" r="4" class="dot ring pick"><title>Dirk van Duijvenbode: Order of Merit 23, Elo rank 31 (rating 1895)</title></circle><circle cx="163.8" cy="104.0" r="4" class="dot ring pick"><title>Gerwyn Price: Order of Merit 3, Elo rank 3 (rating 2179)</title></circle><circle cx="468.5" cy="358.4" r="4" class="dot ring pick"><title>Cam Crabtree: Order of Merit 67, Elo rank 72 (rating 1758)</title></circle><circle cx="507.8" cy="395.2" r="4" class="dot ring pick"><title>Greg Ritchie: Order of Merit 100, Elo rank 114 (rating 1649)</title></circle><circle cx="359.2" cy="285.6" r="4" class="dot ring pick"><title>Damon Heta: Order of Merit 22, Elo rank 29 (rating 1899)</title></circle><text x="479.4" y="219.0" text-anchor="start" class="label halo">Morris</text><text x="341.9" y="131.0" text-anchor="start" class="label halo">Doets</text><text x="484.9" y="267.5" text-anchor="start" class="label halo">Greaves</text><text x="315.6" y="323.0" text-anchor="start" class="label halo">Rock</text><text x="132.0" y="175.8" text-anchor="start" class="label halo">van Veen</text><text x="415.6" y="388.7" text-anchor="start" class="label halo">Wright</text><text x="486.2" y="259.9" text-anchor="start" class="label halo">Sykes</text><text x="200.0" y="20.0" text-anchor="start" class="label halo">Humphries</text><text x="328.0" y="496.0" text-anchor="middle" class="axis">Order of Merit position</text><text transform="translate(14 238.0) rotate(-90)" text-anchor="middle" class="axis">Elo rank</text></svg><figcaption>The 93 tournament players with a place in both rankings, on logarithmic axes. On the dashed line a player has the same place in both. An orange point is a player in my team; the 8 largest differences are named, and pointing at a point gives the player.</figcaption></figure>
+<p>The two rankings measure different things, so a distance from the dashed line is not an error in either. Prize money over two years rewards deep runs at the richest events and changes slowly; the Elo rating counts every match, weighs the opponent, and moves within weeks. A player who has risen recently, or who wins often at smaller events, stands higher in the Elo ranking; a player whose prize money comes from one or two large results of more than a year ago stands lower. The forecast uses the Elo rating; the Order of Merit enters only through the seeding of the draw.</p>
+<p>A player enters the ranking after 30 matches in the data. Tournament players with fewer matches are marked <em>few matches</em>: their ratings start at the outsider level of 1457 and rest on few results, so for their matches the forecast relies mostly on bookmaker odds.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script>
+
+// Small page behaviour for the generated Scoracle pages. No libraries. Every page works
+
+// without it: the tables, the bracket and all sections are in the HTML.
+
+
+
+// Tables with a search box (ranking, heatmap). The heatmap also has buttons that choose a
+
+// group of players; searching always looks through all players.
+
+function setUpFilters() {
+
+  const rows = document.querySelectorAll("table.sc-filterable tbody tr");
+
+  if (!rows.length) return;
+
+  const buttons = document.querySelectorAll(".sc-filters:not(.sc-tabs) button");
+
+  const search = document.querySelector(".sc-filters input");
+
+  let group = buttons.length ? "top" : "all";
+
+
+
+  function apply() {
+
+    const query = search ? search.value.trim().toLowerCase() : "";
+
+    rows.forEach((row) => {
+
+      const inGroup = group === "all" || row.classList.contains(group);
+
+      row.hidden = query ? !row.dataset.name.includes(query) : !inGroup;
+
+    });
+
+  }
+
+
+
+  buttons.forEach((button) => {
+
+    button.addEventListener("click", () => {
+
+      group = button.dataset.show;
+
+      buttons.forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
+
+      if (search) search.value = "";
+
+      apply();
+
+    });
+
+  });
+
+  if (search) search.addEventListener("input", apply);
+
+}
+
+
+
+// Heatmap: a line chart of the selected players' chance per round. The numbers are read
+
+// from the table rows (data-chances), so the chart always shows what the table shows.
+
+// Clicking a row adds or removes a player; four at most, told apart by colour, by a solid
+
+// or dashed line and by the name at the end of the line.
+
+function setUpCompare() {
+
+  const holder = document.querySelector(".sc-compare");
+
+  const table = document.querySelector("table.sc-comparable");
+
+  if (!holder || !table) return;
+
+  const NS = "http://www.w3.org/2000/svg";
+
+  const rounds = holder.dataset.rounds.split("|");
+
+  const rows = new Map();
+
+  table.querySelectorAll("tbody tr").forEach((row) => rows.set(row.dataset.label, row));
+
+  // Four fixed places: a player keeps its line style while others come and go.
+
+  const places = [null, null, null, null];
+
+  holder.dataset.selected.split("|").filter((name) => rows.has(name))
+
+    .slice(0, 4).forEach((name, i) => (places[i] = name));
+
+  let oldest = 0; // the place that is given away when a fifth player is clicked
+
+  const note = holder.querySelector("p");
+
+  const svg = document.createElementNS(NS, "svg");
+
+  holder.insertBefore(svg, note);
+
+
+
+  const W = 760, H = 280, left = 44, right = 600, top = 14, bottom = 232;
+
+  const x = (i) => left + (i * (right - left)) / (rounds.length - 1);
+
+  const y = (v) => bottom - (v / 100) * (bottom - top);
+
+  function add(tag, attrs, text) {
+
+    const node = document.createElementNS(NS, tag);
+
+    for (const key in attrs) node.setAttribute(key, attrs[key]);
+
+    if (text !== undefined) node.textContent = text;
+
+    svg.appendChild(node);
+
+    return node;
+
+  }
+
+
+
+  function draw() {
+
+    svg.replaceChildren();
+
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+
+    svg.setAttribute("role", "img");
+
+    const selected = places.filter(Boolean);
+
+    svg.setAttribute("aria-label", "Probability of winning each round: " + selected.join(", "));
+
+    [0, 25, 50, 75, 100].forEach((v) => {
+
+      add("line", { x1: left, x2: right, y1: y(v), y2: y(v), class: "grid" });
+
+      add("text", { x: left - 8, y: y(v) + 4, "text-anchor": "end" }, v + "%");
+
+    });
+
+    rounds.forEach((name, i) =>
+
+      add("text", { x: x(i), y: bottom + 18, "text-anchor": "middle" }, name.replace("-finals", "-final"))
+
+    );
+
+    // Names at the line ends, pushed apart where the lines end close together.
+
+    const ends = places
+
+      .map((name, s) => name && { name, s, values: rows.get(name).dataset.chances.split(",").map(Number) })
+
+      .filter(Boolean)
+
+      .sort((a, b) => b.values.at(-1) - a.values.at(-1));
+
+    let lastY = -Infinity;
+
+    ends.forEach((series) => {
+
+      series.labelY = Math.max(y(series.values.at(-1)) + 4, lastY + 14);
+
+      lastY = series.labelY;
+
+    });
+
+    ends.forEach(({ name, s, values, labelY }) => {
+
+      const points = values.map((v, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(v).toFixed(1)}`);
+
+      add("path", { d: points.join(" "), class: "s" + s });
+
+      values.forEach((v, i) => {
+
+        const dot = add("circle", { cx: x(i), cy: y(v), r: 4, class: "s" + s });
+
+        const tip = document.createElementNS(NS, "title");
+
+        tip.textContent = `${name}, ${rounds[i]}: ${v}%`;
+
+        dot.appendChild(tip);
+
+      });
+
+      add("text", { x: right + 12, y: labelY, class: "name" }, `${name}  ${values.at(-1)}%`);
+
+    });
+
+    rows.forEach((row, name) => row.classList.toggle("compared", selected.includes(name)));
+
+  }
+
+
+
+  table.querySelector("tbody").addEventListener("click", (event) => {
+
+    const row = event.target.closest("tr");
+
+    if (!row) return;
+
+    const name = row.dataset.label;
+
+    const at = places.indexOf(name);
+
+    const free = places.indexOf(null);
+
+    if (at >= 0) places[at] = null;
+
+    else if (free >= 0) places[free] = name;
+
+    else { places[oldest] = name; oldest = (oldest + 1) % places.length; }
+
+    draw();
+
+  });
+
+  draw();
+
+}
+
+
+
+// Bracket: pointing at a player marks that player in every round and dims the others, so a
+
+// path through the tournament is easy to follow. A click or tap keeps the path marked
+
+// until the next click.
+
+function setUpBracket() {
+
+  const slots = document.querySelectorAll(".sc-slot[data-player]");
+
+  if (!slots.length) return;
+
+  let pinned = null;
+
+  function mark(player) {
+
+    slots.forEach((slot) => slot.classList.toggle("trace", slot.dataset.player === player));
+
+    document.querySelectorAll(".sc-bracket").forEach((b) => b.classList.toggle("sc-tracing", !!player));
+
+  }
+
+  slots.forEach((slot) => {
+
+    slot.addEventListener("mouseenter", () => mark(slot.dataset.player));
+
+    slot.addEventListener("mouseleave", () => mark(pinned));
+
+    slot.addEventListener("click", (event) => {
+
+      if (slot.closest("a")) return; // a section box is a link: let it open the section
+
+      event.stopPropagation();
+
+      pinned = pinned === slot.dataset.player ? null : slot.dataset.player;
+
+      mark(pinned);
+
+    });
+
+  });
+
+}
+
+
+
+// Bracket: show one section of the draw at a time. A link to #section-3 (the section boxes
+
+// in the overview) opens that section.
+
+function setUpSections() {
+
+  const tabs = document.querySelector(".sc-tabs");
+
+  if (!tabs) return;
+
+  const buttons = tabs.querySelectorAll("button");
+
+  const sections = document.querySelectorAll('section[id^="section-"]');
+
+  function show(which) {
+
+    sections.forEach((s) => (s.hidden = which !== "all" && s.id !== "section-" + which));
+
+    buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.section === which)));
+
+  }
+
+  buttons.forEach((b) => b.addEventListener("click", () => show(b.dataset.section)));
+
+  function fromHash() {
+
+    const found = location.hash.match(/^#section-(\d+)$/);
+
+    if (!found) return false;
+
+    show(found[1]);
+
+    document.getElementById("section-" + found[1]).scrollIntoView();
+
+    return true;
+
+  }
+
+  window.addEventListener("hashchange", fromHash);
+
+  if (!fromHash()) show("1");
+
+  window.addEventListener("beforeprint", () => show("all"));
+
+}
+
+
+
+document.addEventListener("DOMContentLoaded", () => {
+
+  setUpFilters();
+
+  setUpCompare();
+
+  setUpBracket();
+
+  setUpSections();
+
+});
+
+</script>
+
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/owmat\.github\.io\/scoracle");
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation column-page-right" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../darts-2026/bracket.html" class="pagination-link" aria-label="Bracket">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Bracket</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../darts-2026/how-it-went.html" class="pagination-link" aria-label="How it went">
+        <span class="nav-page-text">How it went</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Scoracle · forecasts only; picks are entered in Scorito by hand</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p><a href="https://github.com/OWMat/scoracle">Source code</a> · built with <a href="https://quarto.org">Quarto</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

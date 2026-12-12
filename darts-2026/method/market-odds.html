@@ -1,0 +1,1654 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Market odds – Scoracle</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../darts-2026/method/simulation.html" rel="next">
+<link href="../../darts-2026/method/match-probability.html" rel="prev">
+<link href="../../assets/favicon.svg" rel="icon" type="image/svg+xml">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-ba76710c152a9e70589c0ebadcc5f94a.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-b35f8ba842624bde7e41f8262b826533.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-ba76710c152a9e70589c0ebadcc5f94a.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-4f365bcb666be9cb76be2a925997693f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-50a702007c8178ae1cb9de4ffce4db23.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-4f365bcb666be9cb76be2a925997693f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../assets/fonts.css">
+<meta property="og:title" content="Market odds – Scoracle">
+<meta property="og:description" content="Step 4: how bookmaker prices enter the forecast, for the matches that have them and for the later rounds that do not have them yet.">
+<meta property="og:image" content="https://owmat.github.io/scoracle/assets/social-card.png">
+<meta property="og:site_name" content="Scoracle">
+<meta property="og:image:height" content="630">
+<meta property="og:image:width" content="1200">
+<meta name="twitter:title" content="Market odds – Scoracle">
+<meta name="twitter:description" content="Step 4: how bookmaker prices enter the forecast, for the matches that have them and for the later rounds that do not have them yet.">
+<meta name="twitter:image" content="https://owmat.github.io/scoracle/assets/social-card.png">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+
+<body class="nav-sidebar floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const queryPrefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+    const darkModeDefault = queryPrefersDark.matches;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    queryPrefersDark.addEventListener("change", e => {
+      if(window.localStorage.getItem("quarto-color-scheme") !== null)
+        return;
+      const alternate = e.matches
+      toggleColorMode(alternate);
+      refreshSafariScrollbar();
+      localAlternateSentinel = e.matches ? 'alternate' : 'default'; // this is used alongside local storage!
+      toggleGiscusIfUsed(alternate, darkModeDefault);
+    });
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../../assets/favicon.svg" alt="" class="navbar-logo light-content">
+    <img src="../../assets/favicon.svg" alt="" class="navbar-logo dark-content">
+    </a>
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Scoracle</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-events-202627" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Events 2026/27</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-events-202627">    
+        <li>
+    <a class="dropdown-item" href="../../darts-2026/index.html">
+ <span class="dropdown-text">Darts: PDC World Championship 2026/27</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <a class="flex-grow-1 no-decor" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+          <h1 class="quarto-secondary-nav-title">Market odds</h1>
+        </a>     
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Section">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">← All events</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Tournament</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../darts-2026/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Forecast</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../darts-2026/bracket.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Bracket</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../darts-2026/ratings.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Elo ratings</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Results</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../darts-2026/how-it-went.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">How it went</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../darts-2026/evaluation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Evaluation</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Method</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../darts-2026/method/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">How it works</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../darts-2026/method/ratings.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ratings</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../darts-2026/method/match-probability.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Match probability</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../darts-2026/method/market-odds.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Market odds</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../darts-2026/method/simulation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Simulation and team</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../darts-2026/method/validation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Validation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../darts-2026/method/experiments.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Experiments</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../darts-2026/method/model-card.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Model card</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<!-- Shown at the top of every page of this event (see _metadata.yml), so a page reached by a direct link says which event it belongs to. No link: the same file serves pages at different depths. -->
+<p class="sc-event-label">Darts · PDC World Championship 2026/27</p>
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title d-none d-lg-block">Market odds</h1>
+<p class="subtitle lead">Step 4: how bookmaker prices enter the forecast, for the matches that have them and for the later rounds that do not have them yet.</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+<nav id="TOC" role="doc-toc" aria-labelledby="toc-title">
+    <h2 id="toc-title">Contents</h2>
+   
+  <ul>
+  <li><a href="#why-use-odds" id="toc-why-use-odds">Why use odds</a></li>
+  <li><a href="#where-the-odds-come-from" id="toc-where-the-odds-come-from">Where the odds come from</a></li>
+  <li><a href="#from-prices-to-a-probability" id="toc-from-prices-to-a-probability">From prices to a probability</a></li>
+  <li><a href="#combining-model-and-market" id="toc-combining-model-and-market">Combining model and market</a></li>
+  <li><a href="#carrying-the-markets-view-into-later-rounds" id="toc-carrying-the-markets-view-into-later-rounds">Carrying the market’s view into later rounds</a></li>
+  <li><a href="#when-odds-come-in" id="toc-when-odds-come-in">When odds come in</a></li>
+  </ul>
+</nav>
+<section id="why-use-odds" class="level2">
+<h2 class="anchored" data-anchor-id="why-use-odds">Why use odds</h2>
+<p>My model only knows results. A betting market knows more: injuries and illness, withdrawals, how a qualifier has played in events outside my data, and the views of everyone who bets on darts. Sports betting markets are hard to beat, and the matches where the model is weakest, tour players against qualifiers it has seen little of, are where the market’s extra information should help most.</p>
+<p>I still keep the model in the forecast. A market can also be wrong, and odds only exist for matches whose players are known, while the model covers every possible match in every round. The model itself never sees odds: they are a separate input with a time stamp, so that after the tournament I can compare model, market and the combination.</p>
+</section>
+<section id="where-the-odds-come-from" class="level2">
+<h2 class="anchored" data-anchor-id="where-the-odds-come-from">Where the odds come from</h2>
+<p>The odds come from OddsPapi, on its free plan (250 requests a month). One request returns one bookmaker’s match-winner prices for all listed matches of the tournament. I use three bookmakers by default: Pinnacle, Unibet.nl and Toto.nl. The last two publish their prices several days earlier than Pinnacle, which matters because the team is fixed before round 1. Every download is added to a file with the time it was taken; nothing is overwritten.</p>
+<p>I only use prices on single matches. Prices on the tournament winner mix strength with the draw, and the simulation already handles the draw.</p>
+</section>
+<section id="from-prices-to-a-probability" class="level2">
+<h2 class="anchored" data-anchor-id="from-prices-to-a-probability">From prices to a probability</h2>
+<p>Decimal odds of 8.00 pay 8.00 for every unit staked if the player wins, which corresponds to an implied probability of 1 / 8.00 = 12.5%. Take a match priced 1.08 for the favourite against 8.00 for the outsider. The two implied probabilities are 92.6% and 12.5%, together 105.1%. The 5.1% above 100% is the bookmaker’s margin, and it has to come out before the prices can be read as probabilities. The question is from which player it is taken.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Method</th>
+<th>Where the margin is taken from</th>
+<th>Favourite</th>
+<th>Outsider</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Implied by the prices</td>
+<td>(margin still included)</td>
+<td>92.6%</td>
+<td>12.5%</td>
+</tr>
+<tr class="even">
+<td>Normalisation</td>
+<td>Both players in proportion: 4.5 points from the favourite, 0.6 from the outsider</td>
+<td>88.1%</td>
+<td>11.9%</td>
+</tr>
+<tr class="odd">
+<td>Shin’s method</td>
+<td>Half from each player: 2.55 points each</td>
+<td>90.0%</td>
+<td>10.0%</td>
+</tr>
+</tbody>
+</table>
+<figure class="sc-figure figure"><svg class="sc-fig" viewbox="0 0 640 190" role="img" aria-label="The example prices under three ways of removing the margin" font-family="var(--sc-font-ui)" font-size="12"><line x1="559.1" y1="16.0" x2="559.1" y2="160.0" class="zero"></line><text x="559.1" y="12.0" text-anchor="middle" class="tick">100%</text><text x="140.0" y="43.0" text-anchor="end" class="label">Implied by the prices</text><rect x="150" y="30" width="377.8" height="18" rx="3" class="bar"><title>Implied by the prices: favourite 92.6%</title></rect><rect x="529.8" y="30" width="50.1" height="18" rx="3" class="bar light"><title>Implied by the prices: outsider 12.5%</title></rect><text x="152.0" y="62.0" text-anchor="start" class="tick">favourite 92.6%</text><text x="579.9" y="62.0" text-anchor="end" class="tick">outsider 12.5%</text><text x="140.0" y="89.0" text-anchor="end" class="label">Normalisation</text><rect x="150" y="76" width="359.4" height="18" rx="3" class="bar"><title>Normalisation: favourite 88.1%</title></rect><rect x="511.4" y="76" width="47.7" height="18" rx="3" class="bar light"><title>Normalisation: outsider 11.9%</title></rect><text x="152.0" y="108.0" text-anchor="start" class="tick">favourite 88.1%</text><text x="559.1" y="108.0" text-anchor="end" class="tick">outsider 11.9%</text><text x="140.0" y="135.0" text-anchor="end" class="label">Shin's method</text><rect x="150" y="122" width="367.4" height="18" rx="3" class="bar"><title>Shin's method: favourite 90.0%</title></rect><rect x="519.4" y="122" width="39.7" height="18" rx="3" class="bar light"><title>Shin's method: outsider 10.0%</title></rect><text x="152.0" y="154.0" text-anchor="start" class="tick">favourite 90.0%</text><text x="559.1" y="154.0" text-anchor="end" class="tick">outsider 10.0%</text></svg><figcaption>Decimal odds of 1.08 and 8.00 read as probabilities. The implied probabilities sum to 105.1%; normalisation and Shin's method both bring the sum to 100%, and differ in how much of the margin they take from the outsider.</figcaption></figure>
+<p>Normalisation, dividing both implied probabilities by their sum, is the common choice. It assumes that the bookmaker spreads the margin over the two players in proportion to their implied probabilities. Bookmakers do not: bets on outsiders lose more per unit staked than bets on favourites, so the outsider’s price contains a larger share of the margin. This favourite–longshot bias has been measured in tennis, the closest analogue of a darts match <span class="citation" data-cites="forrest2007 lahvicka2014">(<a href="#ref-forrest2007" role="doc-biblioref">Forrest and McHale 2007</a>; <a href="#ref-lahvicka2014" role="doc-biblioref">Lahvička 2014</a>)</span>. A normalised probability is therefore too high for the outsider.</p>
+<p>I use Shin’s method <span class="citation" data-cites="shin1993">(<a href="#ref-shin1993" role="doc-biblioref">Shin 1993</a>)</span>, which forecast better than normalisation in a comparison across sports and bookmakers <span class="citation" data-cites="strumbelj2014">(<a href="#ref-strumbelj2014" role="doc-biblioref">Štrumbelj 2014</a>)</span>. For a market with two outcomes it reduces to taking half the margin off each player <span class="citation" data-cites="clarke2017">(<a href="#ref-clarke2017" role="doc-biblioref">Clarke et al. 2017</a>)</span>:</p>
+<p><span id="eq-shin"><span class="math display">
+p_a = \pi_a - \frac{m}{2}, \qquad \pi_a = \frac{1}{o_a}, \quad m = \pi_a + \pi_b - 1 ,
+\tag{1}</span></span></p>
+<p>where <span class="math inline">o_a</span> and <span class="math inline">o_b</span> are the decimal odds of the two players, <span class="math inline">\pi_a</span> and <span class="math inline">\pi_b</span> their implied probabilities, <span class="math inline">m</span> the margin and <span class="math inline">p_a</span> the probability that player <span class="math inline">a</span> wins.</p>
+<p>The size of the difference depends on how uneven the match is. For a nearly even match, 1.80 against 2.05, the outsider gets 46.6% instead of 46.8%. In the example above it is 10.0% instead of 11.9%, a sixth lower. That matters for the Scorito entry in one place in particular. Outsiders are in the low categories, which earn the most points per win. The team is chosen within each category, so a shift that lowers all outsiders together changes little there. The captain is chosen across categories, by probability × points, and there an outsider whose probability is a sixth too high can wrongly rank above a favourite.</p>
+<div class="judgement callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Judgement call
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>I have no darts odds with results to test the two methods on, so this choice rests on published comparisons from other sports (<a href="../../darts-2026/method/experiments/015-margin-removal.html">experiment 015</a>, with the full list of references). After the tournament both conversions can be scored on the stored prices.</p>
+</div>
+</div>
+<p>Per match and bookmaker only the latest price counts. The market probability is the median over bookmakers, so that one odd price cannot pull it far: with three bookmakers it is the middle one, with two their average.</p>
+</section>
+<section id="combining-model-and-market" class="level2">
+<h2 class="anchored" data-anchor-id="combining-model-and-market">Combining model and market</h2>
+<p>For a match with odds I take a weighted average of model and market on the log-odds scale:</p>
+<p><span id="eq-blend"><span class="math display">
+\operatorname{logit}(p_\text{combined}) = 0.7 \operatorname{logit}(p_\text{market}) + 0.3 \operatorname{logit}(p_\text{model}) ,
+\qquad \operatorname{logit}(p) = \ln\frac{p}{1-p} .
+\tag{2}</span></span></p>
+<p>On the log-odds scale, a step from 50% to 60% is about as large as a step from 90% to 93%, which fits how evidence adds up. Close to 50% this hardly differs from a plain average: a model at 70% and a market at 60% give 63.1%, against 63.0%. Further from 50% it does: a model at 85% and a market at 70% give 75.3%, against 74.5%.</p>
+<div class="judgement callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Judgement call
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The market weight of 0.7 is not fitted: historical darts odds are not freely available, so there is nothing to fit it on. The market is usually better informed than a model built on results, so it gets the larger share. After the tournament I score every weight between 0 and 1 on the logged forecasts (<a href="../../darts-2026/evaluation.html#judgement">evaluation</a>).</p>
+</div>
+</div>
+</section>
+<section id="carrying-the-markets-view-into-later-rounds" class="level2">
+<h2 class="anchored" data-anchor-id="carrying-the-markets-view-into-later-rounds">Carrying the market’s view into later rounds</h2>
+<p>Before the tournament only the 64 first-round matches can be priced; nobody knows yet who meets whom in round 2. But if the market rates a player higher than my model does in round 1, that probably holds in round 2 as well. So the odds also adjust the players’ strength. For each match with odds:</p>
+<ol type="1">
+<li>the combined probability is used for that match as it is;</li>
+<li>I work out which rating difference would give exactly that probability in this match’s format, by running the <a href="../../darts-2026/method/match-probability.html#from-legs-to-sets-to-the-match">leg-to-match calculation</a> backwards;</li>
+<li>the difference with the model’s own rating difference is split evenly: one player goes up by half, the other down by half. These shifts stay with the players for the rest of the tournament.</li>
+</ol>
+<p>An example with two tour players in round 1: the model gives player A 25%, the market 35%, and the combination is 31.8%. To get 31.8% instead of 25% in a match of first to 3 sets, the difference between them has to shrink by about 60 rating points, so A goes up 30 and B goes down 30. If A then meets a player in round 2 whom the model rated exactly level with A, A’s probability there is 54% instead of 50%.</p>
+<div class="judgement callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Judgement call
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A single price says that the market sees the match differently from my model, but not which of the two players it disagrees about. Splitting the difference evenly is the neutral choice. For a tour player against an outsider the 0.90 correction is taken into account when working out the shift.</p>
+</div>
+</div>
+<p>During the tournament the rounds are handled in playing order, so round 2 odds are compared with strengths that already include what the round 1 odds said.</p>
+</section>
+<section id="when-odds-come-in" class="level2">
+<h2 class="anchored" data-anchor-id="when-odds-come-in">When odds come in</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>When</th>
+<th>What is priced</th>
+<th>What it changes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Before the draw</td>
+<td>Nothing</td>
+<td>The forecast is the model alone</td>
+</tr>
+<tr class="even">
+<td>After the draw (published 4 December 2026)</td>
+<td>The 64 first-round matches, once listed</td>
+<td>Round 1 directly; rounds 2 to 7 through the shifts</td>
+</tr>
+<tr class="odd">
+<td>Daily until the deadline</td>
+<td>The same matches, at fresh prices</td>
+<td>The team is rechecked every day</td>
+</tr>
+<tr class="even">
+<td>11 December, 2–3 hours before Scorito locks</td>
+<td>Final round 1 prices</td>
+<td>The team I enter</td>
+</tr>
+<tr class="odd">
+<td>Before every later round</td>
+<td>That round’s matches</td>
+<td>That round’s probabilities, the captain and the rest of the bracket</td>
+</tr>
+</tbody>
+</table>
+<p>Every data page states how many matches had odds when its forecast was made. A match without odds uses the model alone.</p>
+
+
+
+</section>
+
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-clarke2017" class="csl-entry" role="listitem">
+Clarke, Stephen, Stephanie Kovalchik, and Martin Ingram. 2017. <span>“Adjusting Bookmaker’s Odds to Allow for Overround.”</span> <em>American Journal of Sports Science</em> 5 (6): 45–49. <a href="https://doi.org/10.11648/j.ajss.20170506.12">https://doi.org/10.11648/j.ajss.20170506.12</a>.
+</div>
+<div id="ref-forrest2007" class="csl-entry" role="listitem">
+Forrest, David, and Ian McHale. 2007. <span>“Anyone for Tennis (Betting)?”</span> <em>The European Journal of Finance</em> 13 (8): 751–68. <a href="https://doi.org/10.1080/13518470701705736">https://doi.org/10.1080/13518470701705736</a>.
+</div>
+<div id="ref-lahvicka2014" class="csl-entry" role="listitem">
+Lahvička, Jiří. 2014. <span>“What Causes the Favourite-Longshot Bias? Further Evidence from Tennis.”</span> <em>Applied Economics Letters</em> 21 (2): 90–92. <a href="https://doi.org/10.1080/13504851.2013.842628">https://doi.org/10.1080/13504851.2013.842628</a>.
+</div>
+<div id="ref-shin1993" class="csl-entry" role="listitem">
+Shin, Hyun Song. 1993. <span>“Measuring the Incidence of Insider Trading in a Market for State-Contingent Claims.”</span> <em>The Economic Journal</em> 103 (420): 1141–53.
+</div>
+<div id="ref-strumbelj2014" class="csl-entry" role="listitem">
+Štrumbelj, Erik. 2014. <span>“On Determining Probability Forecasts from Betting Odds.”</span> <em>International Journal of Forecasting</em> 30 (4): 934–43. <a href="https://doi.org/10.1016/j.ijforecast.2014.02.008">https://doi.org/10.1016/j.ijforecast.2014.02.008</a>.
+</div>
+</div></section></div></main> <!-- /main -->
+<script>
+
+// Small page behaviour for the generated Scoracle pages. No libraries. Every page works
+
+// without it: the tables, the bracket and all sections are in the HTML.
+
+
+
+// Tables with a search box (ranking, heatmap). The heatmap also has buttons that choose a
+
+// group of players; searching always looks through all players.
+
+function setUpFilters() {
+
+  const rows = document.querySelectorAll("table.sc-filterable tbody tr");
+
+  if (!rows.length) return;
+
+  const buttons = document.querySelectorAll(".sc-filters:not(.sc-tabs) button");
+
+  const search = document.querySelector(".sc-filters input");
+
+  let group = buttons.length ? "top" : "all";
+
+
+
+  function apply() {
+
+    const query = search ? search.value.trim().toLowerCase() : "";
+
+    rows.forEach((row) => {
+
+      const inGroup = group === "all" || row.classList.contains(group);
+
+      row.hidden = query ? !row.dataset.name.includes(query) : !inGroup;
+
+    });
+
+  }
+
+
+
+  buttons.forEach((button) => {
+
+    button.addEventListener("click", () => {
+
+      group = button.dataset.show;
+
+      buttons.forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
+
+      if (search) search.value = "";
+
+      apply();
+
+    });
+
+  });
+
+  if (search) search.addEventListener("input", apply);
+
+}
+
+
+
+// Heatmap: a line chart of the selected players' chance per round. The numbers are read
+
+// from the table rows (data-chances), so the chart always shows what the table shows.
+
+// Clicking a row adds or removes a player; four at most, told apart by colour, by a solid
+
+// or dashed line and by the name at the end of the line.
+
+function setUpCompare() {
+
+  const holder = document.querySelector(".sc-compare");
+
+  const table = document.querySelector("table.sc-comparable");
+
+  if (!holder || !table) return;
+
+  const NS = "http://www.w3.org/2000/svg";
+
+  const rounds = holder.dataset.rounds.split("|");
+
+  const rows = new Map();
+
+  table.querySelectorAll("tbody tr").forEach((row) => rows.set(row.dataset.label, row));
+
+  // Four fixed places: a player keeps its line style while others come and go.
+
+  const places = [null, null, null, null];
+
+  holder.dataset.selected.split("|").filter((name) => rows.has(name))
+
+    .slice(0, 4).forEach((name, i) => (places[i] = name));
+
+  let oldest = 0; // the place that is given away when a fifth player is clicked
+
+  const note = holder.querySelector("p");
+
+  const svg = document.createElementNS(NS, "svg");
+
+  holder.insertBefore(svg, note);
+
+
+
+  const W = 760, H = 280, left = 44, right = 600, top = 14, bottom = 232;
+
+  const x = (i) => left + (i * (right - left)) / (rounds.length - 1);
+
+  const y = (v) => bottom - (v / 100) * (bottom - top);
+
+  function add(tag, attrs, text) {
+
+    const node = document.createElementNS(NS, tag);
+
+    for (const key in attrs) node.setAttribute(key, attrs[key]);
+
+    if (text !== undefined) node.textContent = text;
+
+    svg.appendChild(node);
+
+    return node;
+
+  }
+
+
+
+  function draw() {
+
+    svg.replaceChildren();
+
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+
+    svg.setAttribute("role", "img");
+
+    const selected = places.filter(Boolean);
+
+    svg.setAttribute("aria-label", "Probability of winning each round: " + selected.join(", "));
+
+    [0, 25, 50, 75, 100].forEach((v) => {
+
+      add("line", { x1: left, x2: right, y1: y(v), y2: y(v), class: "grid" });
+
+      add("text", { x: left - 8, y: y(v) + 4, "text-anchor": "end" }, v + "%");
+
+    });
+
+    rounds.forEach((name, i) =>
+
+      add("text", { x: x(i), y: bottom + 18, "text-anchor": "middle" }, name.replace("-finals", "-final"))
+
+    );
+
+    // Names at the line ends, pushed apart where the lines end close together.
+
+    const ends = places
+
+      .map((name, s) => name && { name, s, values: rows.get(name).dataset.chances.split(",").map(Number) })
+
+      .filter(Boolean)
+
+      .sort((a, b) => b.values.at(-1) - a.values.at(-1));
+
+    let lastY = -Infinity;
+
+    ends.forEach((series) => {
+
+      series.labelY = Math.max(y(series.values.at(-1)) + 4, lastY + 14);
+
+      lastY = series.labelY;
+
+    });
+
+    ends.forEach(({ name, s, values, labelY }) => {
+
+      const points = values.map((v, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(v).toFixed(1)}`);
+
+      add("path", { d: points.join(" "), class: "s" + s });
+
+      values.forEach((v, i) => {
+
+        const dot = add("circle", { cx: x(i), cy: y(v), r: 4, class: "s" + s });
+
+        const tip = document.createElementNS(NS, "title");
+
+        tip.textContent = `${name}, ${rounds[i]}: ${v}%`;
+
+        dot.appendChild(tip);
+
+      });
+
+      add("text", { x: right + 12, y: labelY, class: "name" }, `${name}  ${values.at(-1)}%`);
+
+    });
+
+    rows.forEach((row, name) => row.classList.toggle("compared", selected.includes(name)));
+
+  }
+
+
+
+  table.querySelector("tbody").addEventListener("click", (event) => {
+
+    const row = event.target.closest("tr");
+
+    if (!row) return;
+
+    const name = row.dataset.label;
+
+    const at = places.indexOf(name);
+
+    const free = places.indexOf(null);
+
+    if (at >= 0) places[at] = null;
+
+    else if (free >= 0) places[free] = name;
+
+    else { places[oldest] = name; oldest = (oldest + 1) % places.length; }
+
+    draw();
+
+  });
+
+  draw();
+
+}
+
+
+
+// Bracket: pointing at a player marks that player in every round and dims the others, so a
+
+// path through the tournament is easy to follow. A click or tap keeps the path marked
+
+// until the next click.
+
+function setUpBracket() {
+
+  const slots = document.querySelectorAll(".sc-slot[data-player]");
+
+  if (!slots.length) return;
+
+  let pinned = null;
+
+  function mark(player) {
+
+    slots.forEach((slot) => slot.classList.toggle("trace", slot.dataset.player === player));
+
+    document.querySelectorAll(".sc-bracket").forEach((b) => b.classList.toggle("sc-tracing", !!player));
+
+  }
+
+  slots.forEach((slot) => {
+
+    slot.addEventListener("mouseenter", () => mark(slot.dataset.player));
+
+    slot.addEventListener("mouseleave", () => mark(pinned));
+
+    slot.addEventListener("click", (event) => {
+
+      if (slot.closest("a")) return; // a section box is a link: let it open the section
+
+      event.stopPropagation();
+
+      pinned = pinned === slot.dataset.player ? null : slot.dataset.player;
+
+      mark(pinned);
+
+    });
+
+  });
+
+}
+
+
+
+// Bracket: show one section of the draw at a time. A link to #section-3 (the section boxes
+
+// in the overview) opens that section.
+
+function setUpSections() {
+
+  const tabs = document.querySelector(".sc-tabs");
+
+  if (!tabs) return;
+
+  const buttons = tabs.querySelectorAll("button");
+
+  const sections = document.querySelectorAll('section[id^="section-"]');
+
+  function show(which) {
+
+    sections.forEach((s) => (s.hidden = which !== "all" && s.id !== "section-" + which));
+
+    buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.section === which)));
+
+  }
+
+  buttons.forEach((b) => b.addEventListener("click", () => show(b.dataset.section)));
+
+  function fromHash() {
+
+    const found = location.hash.match(/^#section-(\d+)$/);
+
+    if (!found) return false;
+
+    show(found[1]);
+
+    document.getElementById("section-" + found[1]).scrollIntoView();
+
+    return true;
+
+  }
+
+  window.addEventListener("hashchange", fromHash);
+
+  if (!fromHash()) show("1");
+
+  window.addEventListener("beforeprint", () => show("all"));
+
+}
+
+
+
+document.addEventListener("DOMContentLoaded", () => {
+
+  setUpFilters();
+
+  setUpCompare();
+
+  setUpBracket();
+
+  setUpSections();
+
+});
+
+</script>
+
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/owmat\.github\.io\/scoracle");
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../../darts-2026/method/match-probability.html" class="pagination-link" aria-label="Match probability">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Match probability</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../../darts-2026/method/simulation.html" class="pagination-link" aria-label="Simulation and team">
+        <span class="nav-page-text">Simulation and team</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Scoracle · forecasts only; picks are entered in Scorito by hand</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p><a href="https://github.com/OWMat/scoracle">Source code</a> · built with <a href="https://quarto.org">Quarto</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

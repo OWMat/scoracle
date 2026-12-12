@@ -1,0 +1,1652 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Validation – Scoracle</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../darts-2026/method/experiments.html" rel="next">
+<link href="../../darts-2026/method/simulation.html" rel="prev">
+<link href="../../assets/favicon.svg" rel="icon" type="image/svg+xml">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-ba76710c152a9e70589c0ebadcc5f94a.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-b35f8ba842624bde7e41f8262b826533.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-ba76710c152a9e70589c0ebadcc5f94a.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-4f365bcb666be9cb76be2a925997693f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-50a702007c8178ae1cb9de4ffce4db23.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-4f365bcb666be9cb76be2a925997693f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../assets/fonts.css">
+<meta property="og:title" content="Validation – Scoracle">
+<meta property="og:description" content="How I tested the rating model before using it, what the tests show, and what they cannot show.">
+<meta property="og:image" content="https://owmat.github.io/scoracle/assets/social-card.png">
+<meta property="og:site_name" content="Scoracle">
+<meta property="og:image:height" content="630">
+<meta property="og:image:width" content="1200">
+<meta name="twitter:title" content="Validation – Scoracle">
+<meta name="twitter:description" content="How I tested the rating model before using it, what the tests show, and what they cannot show.">
+<meta name="twitter:image" content="https://owmat.github.io/scoracle/assets/social-card.png">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+
+<body class="nav-sidebar floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const queryPrefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+    const darkModeDefault = queryPrefersDark.matches;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    queryPrefersDark.addEventListener("change", e => {
+      if(window.localStorage.getItem("quarto-color-scheme") !== null)
+        return;
+      const alternate = e.matches
+      toggleColorMode(alternate);
+      refreshSafariScrollbar();
+      localAlternateSentinel = e.matches ? 'alternate' : 'default'; // this is used alongside local storage!
+      toggleGiscusIfUsed(alternate, darkModeDefault);
+    });
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../../assets/favicon.svg" alt="" class="navbar-logo light-content">
+    <img src="../../assets/favicon.svg" alt="" class="navbar-logo dark-content">
+    </a>
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Scoracle</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-events-202627" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Events 2026/27</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-events-202627">    
+        <li>
+    <a class="dropdown-item" href="../../darts-2026/index.html">
+ <span class="dropdown-text">Darts: PDC World Championship 2026/27</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <a class="flex-grow-1 no-decor" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+          <h1 class="quarto-secondary-nav-title">Validation</h1>
+        </a>     
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Section">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">← All events</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Tournament</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../darts-2026/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Forecast</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../darts-2026/bracket.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Bracket</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../darts-2026/ratings.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Elo ratings</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Results</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../darts-2026/how-it-went.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">How it went</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../darts-2026/evaluation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Evaluation</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Method</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../darts-2026/method/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">How it works</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../darts-2026/method/ratings.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ratings</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../darts-2026/method/match-probability.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Match probability</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../darts-2026/method/market-odds.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Market odds</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../darts-2026/method/simulation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Simulation and team</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../darts-2026/method/validation.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Validation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../darts-2026/method/experiments.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Experiments</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../darts-2026/method/model-card.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Model card</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<!-- Shown at the top of every page of this event (see _metadata.yml), so a page reached by a direct link says which event it belongs to. No link: the same file serves pages at different depths. -->
+<p class="sc-event-label">Darts · PDC World Championship 2026/27</p>
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title d-none d-lg-block">Validation</h1>
+<p class="subtitle lead">How I tested the rating model before using it, what the tests show, and what they cannot show.</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+<nav id="TOC" role="doc-toc" aria-labelledby="toc-title">
+    <h2 id="toc-title">Contents</h2>
+   
+  <ul>
+  <li><a href="#forecasts-made-with-only-the-past" id="toc-forecasts-made-with-only-the-past">Forecasts made with only the past</a></li>
+  <li><a href="#the-score" id="toc-the-score">The score</a></li>
+  <li><a href="#results" id="toc-results">Results</a></li>
+  <li><a href="#is-the-difference-real" id="toc-is-the-difference-real">Is the difference real?</a></li>
+  <li><a href="#calibration" id="toc-calibration">Calibration</a></li>
+  <li><a href="#where-the-model-is-off" id="toc-where-the-model-is-off">Where the model is off</a></li>
+  <li><a href="#what-the-tests-cannot-show" id="toc-what-the-tests-cannot-show">What the tests cannot show</a></li>
+  </ul>
+</nav>
+<section id="forecasts-made-with-only-the-past" class="level2">
+<h2 class="anchored" data-anchor-id="forecasts-made-with-only-the-past">Forecasts made with only the past</h2>
+<p>A test only means something if the model could not have seen the answer. Elo makes this easy, because it learns one match at a time. I go through all matches in date order; for each match I first record the forecast from the current ratings, and only then let the result update them. Every test forecast therefore uses only results from before that match (walk-forward testing).</p>
+<p>The test period runs from 1 July 2025 to early November 2026: 8,029 tour-level matches, of which 887 at majors and the World Championship. Those 887 are closest to the tournament I forecast, so they are the main measure.</p>
+<p>To guard against a change that looks good by luck in one period, I also split the test period into six quarters and kept a change only if it helped in most of them (rolling-origin evaluation). This mattered at least once: a personal bonus for players who play better on stage than on the floor looked convincing on one holdout period and turned out to be noise across the six quarters (experiments 005 and 006).</p>
+</section>
+<section id="the-score" class="level2">
+<h2 class="anchored" data-anchor-id="the-score">The score</h2>
+<p>Each forecast is scored by the log loss: minus the logarithm of the probability the model gave to the player who actually won, averaged over the <span class="math inline">n</span> matches,</p>
+<p><span id="eq-log-loss"><span class="math display">
+\text{log loss} = -\frac{1}{n} \sum_{j=1}^{n} \ln p_j ,
+\tag{1}</span></span></p>
+<p>where <span class="math inline">p_j</span> is the probability given to the winner of match <span class="math inline">j</span> before it was played. Lower is better; a forecast of 50% for every match scores <span class="math inline">\ln 2 = 0.693</span>. The log loss is minimised, on average, by stating the true probabilities, and it punishes confident mistakes hard: giving the eventual winner 10% costs 2.30, giving them 40% costs 0.92. That suits this use, because an overconfident model leads to bad picks.</p>
+</section>
+<section id="results" class="level2">
+<h2 class="anchored" data-anchor-id="results">Results</h2>
+<p>Each released version, scored over the whole test period. The versions are rebuilt by switching the later additions off, and all numbers are recomputed from the data by one script.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Model</th>
+<th>Majors + World Championship (887)</th>
+<th>All tour-level matches (8,029)</th>
+<th>Favourite won (majors)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>50% for every match</td>
+<td>0.693</td>
+<td>0.693</td>
+<td>–</td>
+</tr>
+<tr class="even">
+<td>Plain Elo (start 1500, <span class="math inline">K</span> 32 / 24)</td>
+<td>0.6378</td>
+<td>0.6311</td>
+<td>63.1%</td>
+</tr>
+<tr class="odd">
+<td>v1: <span class="math inline">K</span> by event type, inactivity decline</td>
+<td>0.6326</td>
+<td>0.6290</td>
+<td>62.9%</td>
+</tr>
+<tr class="even">
+<td>v1.1: batch-fit starting ratings</td>
+<td>0.6196</td>
+<td>0.6248</td>
+<td>65.5%</td>
+</tr>
+<tr class="odd">
+<td>v1.2: margin of victory</td>
+<td>0.6166</td>
+<td>0.6227</td>
+<td>66.8%</td>
+</tr>
+<tr class="even">
+<td><strong>v1.3.1: lower <span class="math inline">K</span> for top players</strong></td>
+<td><strong>0.6154</strong></td>
+<td><strong>0.6224</strong></td>
+<td>66.7%</td>
+</tr>
+</tbody>
+</table>
+<figure class="sc-figure figure"><svg class="sc-fig" viewbox="0 0 640 250" role="img" aria-label="Log loss per model version" font-family="var(--sc-font-ui)" font-size="12"><line x1="110.0" y1="24.0" x2="110.0" y2="204.0" class="grid"></line><text x="110.0" y="220.0" text-anchor="middle" class="tick">0.61</text><line x1="232.5" y1="24.0" x2="232.5" y2="204.0" class="grid"></line><text x="232.5" y="220.0" text-anchor="middle" class="tick">0.62</text><line x1="355.0" y1="24.0" x2="355.0" y2="204.0" class="grid"></line><text x="355.0" y="220.0" text-anchor="middle" class="tick">0.63</text><line x1="477.5" y1="24.0" x2="477.5" y2="204.0" class="grid"></line><text x="477.5" y="220.0" text-anchor="middle" class="tick">0.64</text><line x1="600.0" y1="24.0" x2="600.0" y2="204.0" class="grid"></line><text x="600.0" y="220.0" text-anchor="middle" class="tick">0.65</text><text x="100.0" y="45.0" text-anchor="end" class="label">Plain Elo</text><line x1="368.5" y1="41.0" x2="450.6" y2="41.0" class="link"></line><circle cx="368.5" cy="41.0" r="5" class="dot-hollow"><title>Plain Elo: 0.6311 on all 8,029 matches</title></circle><circle cx="450.6" cy="41.0" r="5" class="dot"><title>Plain Elo: 0.6378 on the 887 major matches</title></circle><text x="100.0" y="79.0" text-anchor="end" class="label">v1</text><line x1="342.8" y1="75.0" x2="386.9" y2="75.0" class="link"></line><circle cx="342.8" cy="75.0" r="5" class="dot-hollow"><title>v1: 0.6290 on all 8,029 matches</title></circle><circle cx="386.9" cy="75.0" r="5" class="dot"><title>v1: 0.6326 on the 887 major matches</title></circle><text x="100.0" y="113.0" text-anchor="end" class="label">v1.1</text><line x1="227.6" y1="109.0" x2="291.3" y2="109.0" class="link"></line><circle cx="291.3" cy="109.0" r="5" class="dot-hollow"><title>v1.1: 0.6248 on all 8,029 matches</title></circle><circle cx="227.6" cy="109.0" r="5" class="dot"><title>v1.1: 0.6196 on the 887 major matches</title></circle><text x="100.0" y="147.0" text-anchor="end" class="label">v1.2</text><line x1="190.9" y1="143.0" x2="265.6" y2="143.0" class="link"></line><circle cx="265.6" cy="143.0" r="5" class="dot-hollow"><title>v1.2: 0.6227 on all 8,029 matches</title></circle><circle cx="190.9" cy="143.0" r="5" class="dot"><title>v1.2: 0.6166 on the 887 major matches</title></circle><text x="100.0" y="181.0" text-anchor="end" class="label">v1.3.1</text><line x1="176.1" y1="177.0" x2="261.9" y2="177.0" class="link"></line><circle cx="261.9" cy="177.0" r="5" class="dot-hollow"><title>v1.3.1: 0.6224 on all 8,029 matches</title></circle><circle cx="176.1" cy="177.0" r="5" class="dot"><title>v1.3.1: 0.6154 on the 887 major matches</title></circle><circle cx="116" cy="10" r="5" class="dot"></circle><text x="126.0" y="14.0" text-anchor="start" class="label">majors + World Championship (887)</text><circle cx="360" cy="10" r="5" class="dot-hollow"></circle><text x="370.0" y="14.0" text-anchor="start" class="label">all tour-level matches (8,029)</text><text x="355.0" y="244.0" text-anchor="middle" class="axis">mean log loss (lower is better)</text></svg><figcaption>Mean log loss of each model version in the walk-forward test. A forecast of 50% for every match would score 0.693, far to the right of the range shown.</figcaption></figure>
+<p>The plain Elo is set up the way most public darts ratings are: everyone starts at 1500, <span class="math inline">K</span> is 32 at majors and 24 elsewhere, and the forecast is Elo’s own expected score. The largest steps came from the batch-fit starting ratings (v1.1) and from tuning the step sizes (v1).<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+</section>
+<section id="is-the-difference-real" class="level2">
+<h2 class="anchored" data-anchor-id="is-the-difference-real">Is the difference real?</h2>
+<p>A handful of surprising matches can move a mean log loss. To see how much of a difference is down to the particular matches in the test, I draw 887 matches at random from the 887, with replacement, compute the difference again, and repeat this 2,000 times (a bootstrap).</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Comparison</th>
+<th>Improvement</th>
+<th>95% interval</th>
+<th>Newer model better in</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>v1.3.1 against plain Elo</td>
+<td>0.022</td>
+<td>0.007 to 0.037</td>
+<td>100% of resamples</td>
+</tr>
+<tr class="even">
+<td>v1.1 against v1</td>
+<td>0.013</td>
+<td>−0.001 to 0.027</td>
+<td>96% of resamples</td>
+</tr>
+<tr class="odd">
+<td>v1.2 against v1.1</td>
+<td>0.003</td>
+<td>−0.001 to 0.007</td>
+<td>91% of resamples</td>
+</tr>
+<tr class="even">
+<td>v1.3.1 against v1.2</td>
+<td>0.001</td>
+<td>−0.001 to 0.003</td>
+<td>92% of resamples</td>
+</tr>
+</tbody>
+</table>
+<figure class="sc-figure figure"><svg class="sc-fig" viewbox="0 0 640 215" role="img" aria-label="Bootstrap intervals of the improvement between model versions" font-family="var(--sc-font-ui)" font-size="12"><line x1="150.0" y1="16.0" x2="150.0" y2="176.0" class="grid"></line><text x="150.0" y="192.0" text-anchor="middle" class="tick">-0.01</text><line x1="240.0" y1="16.0" x2="240.0" y2="176.0" class="grid"></line><text x="240.0" y="192.0" text-anchor="middle" class="tick">+0.00</text><line x1="330.0" y1="16.0" x2="330.0" y2="176.0" class="grid"></line><text x="330.0" y="192.0" text-anchor="middle" class="tick">+0.01</text><line x1="420.0" y1="16.0" x2="420.0" y2="176.0" class="grid"></line><text x="420.0" y="192.0" text-anchor="middle" class="tick">+0.02</text><line x1="510.0" y1="16.0" x2="510.0" y2="176.0" class="grid"></line><text x="510.0" y="192.0" text-anchor="middle" class="tick">+0.03</text><line x1="600.0" y1="16.0" x2="600.0" y2="176.0" class="grid"></line><text x="600.0" y="192.0" text-anchor="middle" class="tick">+0.04</text><line x1="240.0" y1="16.0" x2="240.0" y2="176.0" class="zero"></line><text x="140.0" y="40.0" text-anchor="end" class="label">v1.3.1 vs Plain Elo</text><g><title>v1.3.1 vs Plain Elo: gain +0.0223, 95% interval +0.0073 to +0.0370, newer model better in 100% of resamples</title><line x1="305.7" y1="36.0" x2="573.0" y2="36.0" class="whisker"></line><circle cx="440.7" cy="36.0" r="5" class="dot"></circle></g><text x="140.0" y="80.0" text-anchor="end" class="label">v1.1 vs v1</text><g><title>v1.1 vs v1: gain +0.0129, 95% interval -0.0011 to +0.0272, newer model better in 96% of resamples</title><line x1="230.1" y1="76.0" x2="484.8" y2="76.0" class="whisker"></line><circle cx="356.1" cy="76.0" r="5" class="dot"></circle></g><text x="140.0" y="120.0" text-anchor="end" class="label">v1.2 vs v1.1</text><g><title>v1.2 vs v1.1: gain +0.0031, 95% interval -0.0014 to +0.0073, newer model better in 91% of resamples</title><line x1="227.4" y1="116.0" x2="305.7" y2="116.0" class="whisker"></line><circle cx="267.9" cy="116.0" r="5" class="dot"></circle></g><text x="140.0" y="160.0" text-anchor="end" class="label">v1.3.1 vs v1.2</text><g><title>v1.3.1 vs v1.2: gain +0.0012, 95% interval -0.0005 to +0.0030, newer model better in 92% of resamples</title><line x1="235.5" y1="156.0" x2="267.0" y2="156.0" class="whisker"></line><circle cx="250.8" cy="156.0" r="5" class="dot"></circle></g><text x="375.0" y="209.0" text-anchor="middle" class="axis">improvement in mean log loss</text></svg><figcaption>Improvement in mean log loss on the 887 major matches, with 95% intervals from 2,000 bootstrap resamples. Right of the dashed line, the newer model is better.</figcaption></figure>
+<p>The gain over a plain Elo, 0.022 with a 95% interval of 0.007 to 0.037, is clearly larger than the noise in the matches. The steps after the batch fit are small, and their intervals include zero; I kept them because they helped in 5 or 6 of the 6 quarters, which luck rarely produces, and because the lower <span class="math inline">K</span> for top players corrected an implausible ranking (<a href="../../darts-2026/method/ratings.html#step-size-by-event">ratings</a>).</p>
+</section>
+<section id="calibration" class="level2">
+<h2 class="anchored" data-anchor-id="calibration">Calibration</h2>
+<p>A forecast of 70% should come true about 70% of the time. Over all 8,029 test matches, the favourites won within about one percentage point of the predicted probability in every band:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Model says</th>
+<th>Matches</th>
+<th>Mean prediction</th>
+<th>Favourite won</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>50%–55%</td>
+<td>1,437</td>
+<td>52.5%</td>
+<td>53.2%</td>
+</tr>
+<tr class="even">
+<td>55%–60%</td>
+<td>1,493</td>
+<td>57.5%</td>
+<td>58.7%</td>
+</tr>
+<tr class="odd">
+<td>60%–70%</td>
+<td>2,592</td>
+<td>64.7%</td>
+<td>64.6%</td>
+</tr>
+<tr class="even">
+<td>70%–80%</td>
+<td>1,657</td>
+<td>74.4%</td>
+<td>73.7%</td>
+</tr>
+<tr class="odd">
+<td>80%–90%</td>
+<td>709</td>
+<td>83.9%</td>
+<td>83.2%</td>
+</tr>
+<tr class="even">
+<td>90%–100%</td>
+<td>141</td>
+<td>93.0%</td>
+<td>92.2%</td>
+</tr>
+</tbody>
+</table>
+<figure class="sc-figure figure"><svg class="sc-fig" viewbox="0 0 640 370" role="img" aria-label="Calibration of the model on 8,029 test matches" font-family="var(--sc-font-ui)" font-size="12"><line x1="56.0" y1="16.0" x2="56.0" y2="330.0" class="grid"></line><text x="56.0" y="346.0" text-anchor="middle" class="tick">50%</text><line x1="164.8" y1="16.0" x2="164.8" y2="330.0" class="grid"></line><text x="164.8" y="346.0" text-anchor="middle" class="tick">60%</text><line x1="273.6" y1="16.0" x2="273.6" y2="330.0" class="grid"></line><text x="273.6" y="346.0" text-anchor="middle" class="tick">70%</text><line x1="382.4" y1="16.0" x2="382.4" y2="330.0" class="grid"></line><text x="382.4" y="346.0" text-anchor="middle" class="tick">80%</text><line x1="491.2" y1="16.0" x2="491.2" y2="330.0" class="grid"></line><text x="491.2" y="346.0" text-anchor="middle" class="tick">90%</text><line x1="600.0" y1="16.0" x2="600.0" y2="330.0" class="grid"></line><text x="600.0" y="346.0" text-anchor="middle" class="tick">100%</text><line x1="56.0" y1="330.0" x2="600.0" y2="330.0" class="grid"></line><text x="48.0" y="334.0" text-anchor="end" class="tick">50%</text><line x1="56.0" y1="267.2" x2="600.0" y2="267.2" class="grid"></line><text x="48.0" y="271.2" text-anchor="end" class="tick">60%</text><line x1="56.0" y1="204.4" x2="600.0" y2="204.4" class="grid"></line><text x="48.0" y="208.4" text-anchor="end" class="tick">70%</text><line x1="56.0" y1="141.6" x2="600.0" y2="141.6" class="grid"></line><text x="48.0" y="145.6" text-anchor="end" class="tick">80%</text><line x1="56.0" y1="78.8" x2="600.0" y2="78.8" class="grid"></line><text x="48.0" y="82.8" text-anchor="end" class="tick">90%</text><line x1="56.0" y1="16.0" x2="600.0" y2="16.0" class="grid"></line><text x="48.0" y="20.0" text-anchor="end" class="tick">100%</text><line x1="56.0" y1="330.0" x2="600.0" y2="16.0" class="diagonal"></line><g><title>50%–55%: 1,437 matches, predicted 52.5%, won 53.2% (95% interval 50.7% to 55.8%)</title><line x1="83.7" y1="325.9" x2="83.7" y2="293.5" class="whisker"></line><circle cx="83.7" cy="309.7" r="5.7" class="dot"></circle></g><g><title>55%–60%: 1,493 matches, predicted 57.5%, won 58.7% (95% interval 56.2% to 61.2%)</title><line x1="137.8" y1="290.8" x2="137.8" y2="259.4" class="whisker"></line><circle cx="137.8" cy="275.1" r="5.7" class="dot"></circle></g><g><title>60%–70%: 2,592 matches, predicted 64.7%, won 64.6% (95% interval 62.8% to 66.5%)</title><line x1="216.3" y1="249.7" x2="216.3" y2="226.6" class="whisker"></line><circle cx="216.3" cy="238.2" r="6.7" class="dot"></circle></g><g><title>70%–80%: 1,657 matches, predicted 74.4%, won 73.7% (95% interval 71.6% to 75.8%)</title><line x1="321.6" y1="194.5" x2="321.6" y2="167.9" class="whisker"></line><circle cx="321.6" cy="181.2" r="5.9" class="dot"></circle></g><g><title>80%–90%: 709 matches, predicted 83.9%, won 83.2% (95% interval 80.5% to 86.0%)</title><line x1="425.3" y1="138.7" x2="425.3" y2="104.1" class="whisker"></line><circle cx="425.3" cy="121.4" r="4.7" class="dot"></circle></g><g><title>90%–100%: 141 matches, predicted 93.0%, won 92.2% (95% interval 87.8% to 96.6%)</title><line x1="523.5" y1="92.8" x2="523.5" y2="37.2" class="whisker"></line><circle cx="523.5" cy="65.0" r="3.5" class="dot"></circle></g><text x="567.4" y="19.4" text-anchor="end" class="note">perfect calibration</text><text x="328.0" y="364.0" text-anchor="middle" class="axis">predicted probability of the favourite</text><text transform="translate(14 173.0) rotate(-90)" text-anchor="middle" class="axis">observed win rate</text></svg><figcaption>Calibration of v1.3.1 on the 8,029 test matches. Each point is a band of predicted probabilities, with its size proportional to the number of matches; the bar shows the 95% interval of the observed win rate.</figcaption></figure>
+<p>I also checked whether making every forecast slightly more or less confident would score better. It would not: the best such adjustment gained at most 0.0004 (experiment 012).</p>
+</section>
+<section id="where-the-model-is-off" class="level2">
+<h2 class="anchored" data-anchor-id="where-the-model-is-off">Where the model is off</h2>
+<ul>
+<li><strong>Tour players against outsiders:</strong> 69.9% predicted, 65.7% won (1,442 matches). The correction on the <a href="../../darts-2026/method/match-probability.html#correction-for-tour-players-against-outsiders">match probability page</a> is there for this.</li>
+<li><strong>The World Championship itself:</strong> favourites were given 75.0% and won 70.1%. That is one edition of 127 matches, with a margin of about 8 percentage points either way on the observed rate, so it may have been a year with many upsets. The other long formats show no consistent pattern.</li>
+<li><strong>Recent form:</strong> the player in better recent form wins about 2 percentage points more often than the ratings say. Small, but consistent; a separate form term is a candidate for the next version.</li>
+<li><strong>Missing inputs:</strong> the model has no three-dart averages (they need a paid data plan), and knows nothing about injuries or who throws first.</li>
+</ul>
+</section>
+<section id="what-the-tests-cannot-show" class="level2">
+<h2 class="anchored" data-anchor-id="what-the-tests-cannot-show">What the tests cannot show</h2>
+<p>I tried about forty variants on the same 16 months of data. Even with six periods, the best of many attempts looks a little better than it will be on new data, and the bootstrap measures the luck in the matches, not this selection effect. So I expect the real gain to be somewhat smaller than measured. The 2025/26 World Championship also lies inside the period I tuned on, so its score is slightly optimistic.</p>
+<p>For a clean answer I froze the model before the draw and fixed a test in advance: the 2026/27 World Championship itself, reported on the <a href="../../darts-2026/evaluation.html#round-by-round">evaluation page</a> round by round. A second test I had planned, on the matches played between the freeze and the World Championship, was dropped before any of those matches was scored; their results only update the ratings.</p>
+
+
+</section>
+
+
+<div id="quarto-appendix" class="default"><section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes"><h2 class="anchored quarto-appendix-heading">Footnotes</h2>
+
+<ol>
+<li id="fn1"><p>The earlier model card listed the plain Elo at 0.6439 and the gain at 0.028. That baseline turned the plain ratings into match probabilities through a conversion fitted on leg scores, which experiment 002 had shown to be worse. Measured against the plain Elo’s own formula the gain is 0.022; I report the smaller figure.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section></div></main> <!-- /main -->
+<script>
+
+// Small page behaviour for the generated Scoracle pages. No libraries. Every page works
+
+// without it: the tables, the bracket and all sections are in the HTML.
+
+
+
+// Tables with a search box (ranking, heatmap). The heatmap also has buttons that choose a
+
+// group of players; searching always looks through all players.
+
+function setUpFilters() {
+
+  const rows = document.querySelectorAll("table.sc-filterable tbody tr");
+
+  if (!rows.length) return;
+
+  const buttons = document.querySelectorAll(".sc-filters:not(.sc-tabs) button");
+
+  const search = document.querySelector(".sc-filters input");
+
+  let group = buttons.length ? "top" : "all";
+
+
+
+  function apply() {
+
+    const query = search ? search.value.trim().toLowerCase() : "";
+
+    rows.forEach((row) => {
+
+      const inGroup = group === "all" || row.classList.contains(group);
+
+      row.hidden = query ? !row.dataset.name.includes(query) : !inGroup;
+
+    });
+
+  }
+
+
+
+  buttons.forEach((button) => {
+
+    button.addEventListener("click", () => {
+
+      group = button.dataset.show;
+
+      buttons.forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
+
+      if (search) search.value = "";
+
+      apply();
+
+    });
+
+  });
+
+  if (search) search.addEventListener("input", apply);
+
+}
+
+
+
+// Heatmap: a line chart of the selected players' chance per round. The numbers are read
+
+// from the table rows (data-chances), so the chart always shows what the table shows.
+
+// Clicking a row adds or removes a player; four at most, told apart by colour, by a solid
+
+// or dashed line and by the name at the end of the line.
+
+function setUpCompare() {
+
+  const holder = document.querySelector(".sc-compare");
+
+  const table = document.querySelector("table.sc-comparable");
+
+  if (!holder || !table) return;
+
+  const NS = "http://www.w3.org/2000/svg";
+
+  const rounds = holder.dataset.rounds.split("|");
+
+  const rows = new Map();
+
+  table.querySelectorAll("tbody tr").forEach((row) => rows.set(row.dataset.label, row));
+
+  // Four fixed places: a player keeps its line style while others come and go.
+
+  const places = [null, null, null, null];
+
+  holder.dataset.selected.split("|").filter((name) => rows.has(name))
+
+    .slice(0, 4).forEach((name, i) => (places[i] = name));
+
+  let oldest = 0; // the place that is given away when a fifth player is clicked
+
+  const note = holder.querySelector("p");
+
+  const svg = document.createElementNS(NS, "svg");
+
+  holder.insertBefore(svg, note);
+
+
+
+  const W = 760, H = 280, left = 44, right = 600, top = 14, bottom = 232;
+
+  const x = (i) => left + (i * (right - left)) / (rounds.length - 1);
+
+  const y = (v) => bottom - (v / 100) * (bottom - top);
+
+  function add(tag, attrs, text) {
+
+    const node = document.createElementNS(NS, tag);
+
+    for (const key in attrs) node.setAttribute(key, attrs[key]);
+
+    if (text !== undefined) node.textContent = text;
+
+    svg.appendChild(node);
+
+    return node;
+
+  }
+
+
+
+  function draw() {
+
+    svg.replaceChildren();
+
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+
+    svg.setAttribute("role", "img");
+
+    const selected = places.filter(Boolean);
+
+    svg.setAttribute("aria-label", "Probability of winning each round: " + selected.join(", "));
+
+    [0, 25, 50, 75, 100].forEach((v) => {
+
+      add("line", { x1: left, x2: right, y1: y(v), y2: y(v), class: "grid" });
+
+      add("text", { x: left - 8, y: y(v) + 4, "text-anchor": "end" }, v + "%");
+
+    });
+
+    rounds.forEach((name, i) =>
+
+      add("text", { x: x(i), y: bottom + 18, "text-anchor": "middle" }, name.replace("-finals", "-final"))
+
+    );
+
+    // Names at the line ends, pushed apart where the lines end close together.
+
+    const ends = places
+
+      .map((name, s) => name && { name, s, values: rows.get(name).dataset.chances.split(",").map(Number) })
+
+      .filter(Boolean)
+
+      .sort((a, b) => b.values.at(-1) - a.values.at(-1));
+
+    let lastY = -Infinity;
+
+    ends.forEach((series) => {
+
+      series.labelY = Math.max(y(series.values.at(-1)) + 4, lastY + 14);
+
+      lastY = series.labelY;
+
+    });
+
+    ends.forEach(({ name, s, values, labelY }) => {
+
+      const points = values.map((v, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(v).toFixed(1)}`);
+
+      add("path", { d: points.join(" "), class: "s" + s });
+
+      values.forEach((v, i) => {
+
+        const dot = add("circle", { cx: x(i), cy: y(v), r: 4, class: "s" + s });
+
+        const tip = document.createElementNS(NS, "title");
+
+        tip.textContent = `${name}, ${rounds[i]}: ${v}%`;
+
+        dot.appendChild(tip);
+
+      });
+
+      add("text", { x: right + 12, y: labelY, class: "name" }, `${name}  ${values.at(-1)}%`);
+
+    });
+
+    rows.forEach((row, name) => row.classList.toggle("compared", selected.includes(name)));
+
+  }
+
+
+
+  table.querySelector("tbody").addEventListener("click", (event) => {
+
+    const row = event.target.closest("tr");
+
+    if (!row) return;
+
+    const name = row.dataset.label;
+
+    const at = places.indexOf(name);
+
+    const free = places.indexOf(null);
+
+    if (at >= 0) places[at] = null;
+
+    else if (free >= 0) places[free] = name;
+
+    else { places[oldest] = name; oldest = (oldest + 1) % places.length; }
+
+    draw();
+
+  });
+
+  draw();
+
+}
+
+
+
+// Bracket: pointing at a player marks that player in every round and dims the others, so a
+
+// path through the tournament is easy to follow. A click or tap keeps the path marked
+
+// until the next click.
+
+function setUpBracket() {
+
+  const slots = document.querySelectorAll(".sc-slot[data-player]");
+
+  if (!slots.length) return;
+
+  let pinned = null;
+
+  function mark(player) {
+
+    slots.forEach((slot) => slot.classList.toggle("trace", slot.dataset.player === player));
+
+    document.querySelectorAll(".sc-bracket").forEach((b) => b.classList.toggle("sc-tracing", !!player));
+
+  }
+
+  slots.forEach((slot) => {
+
+    slot.addEventListener("mouseenter", () => mark(slot.dataset.player));
+
+    slot.addEventListener("mouseleave", () => mark(pinned));
+
+    slot.addEventListener("click", (event) => {
+
+      if (slot.closest("a")) return; // a section box is a link: let it open the section
+
+      event.stopPropagation();
+
+      pinned = pinned === slot.dataset.player ? null : slot.dataset.player;
+
+      mark(pinned);
+
+    });
+
+  });
+
+}
+
+
+
+// Bracket: show one section of the draw at a time. A link to #section-3 (the section boxes
+
+// in the overview) opens that section.
+
+function setUpSections() {
+
+  const tabs = document.querySelector(".sc-tabs");
+
+  if (!tabs) return;
+
+  const buttons = tabs.querySelectorAll("button");
+
+  const sections = document.querySelectorAll('section[id^="section-"]');
+
+  function show(which) {
+
+    sections.forEach((s) => (s.hidden = which !== "all" && s.id !== "section-" + which));
+
+    buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.section === which)));
+
+  }
+
+  buttons.forEach((b) => b.addEventListener("click", () => show(b.dataset.section)));
+
+  function fromHash() {
+
+    const found = location.hash.match(/^#section-(\d+)$/);
+
+    if (!found) return false;
+
+    show(found[1]);
+
+    document.getElementById("section-" + found[1]).scrollIntoView();
+
+    return true;
+
+  }
+
+  window.addEventListener("hashchange", fromHash);
+
+  if (!fromHash()) show("1");
+
+  window.addEventListener("beforeprint", () => show("all"));
+
+}
+
+
+
+document.addEventListener("DOMContentLoaded", () => {
+
+  setUpFilters();
+
+  setUpCompare();
+
+  setUpBracket();
+
+  setUpSections();
+
+});
+
+</script>
+
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/owmat\.github\.io\/scoracle");
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../../darts-2026/method/simulation.html" class="pagination-link" aria-label="Simulation and team">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Simulation and team</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../../darts-2026/method/experiments.html" class="pagination-link" aria-label="Experiments">
+        <span class="nav-page-text">Experiments</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Scoracle · forecasts only; picks are entered in Scorito by hand</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p><a href="https://github.com/OWMat/scoracle">Source code</a> · built with <a href="https://quarto.org">Quarto</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>
