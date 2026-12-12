@@ -81,10 +81,10 @@ website:
 
 format:
   html:
+    # Dark first: dark is the default for every visitor; the toggle switches and remembers.
     theme:
-      light: [default, assets/light.scss, assets/scoracle.scss]
       dark: [default, assets/dark.scss, assets/scoracle.scss]
-    respect-user-color-scheme: true
+      light: [default, assets/light.scss, assets/scoracle.scss]
     css: assets/fonts.css
     include-after-body: assets/scoracle-js.html
     html-math-method: katex
