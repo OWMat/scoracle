@@ -24,7 +24,7 @@ from scoracle.sports.darts.walkforward import (
 
 V1 = EloConfig(
     seed_until=None, mov_weight=0, elite_rating=None
-)  # frozen model v1 (git tag darts-elo-v1)
+)  # frozen model v1 (version darts-elo-v1)
 SEED = date(2025, 3, 1)  # end of the warm-up period, which is never evaluated
 VARIANTS = {
     "v1 (baseline)": V1,

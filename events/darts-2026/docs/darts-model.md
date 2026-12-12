@@ -118,7 +118,8 @@ dropped before any of those matches was scored; their results only update the ra
 
 **Bottom line:** the gain over a plain Elo is clearly larger than chance, and the main
 choices were consistent across periods. I expect the real gain to be somewhat smaller than
-measured, because of the selection effect. The unseen test will tell.
+measured, because of the selection effect. The 2026/27 World Championship, played after the
+model was frozen, is the out-of-sample test of this expectation.
 
 ## Known limitations
 
@@ -137,12 +138,12 @@ measured, because of the selection effect. The unseen test will tell.
 uv run python scripts/darts/audit_darts_data.py       # check the data
 uv run python scripts/darts/walk_forward.py           # evaluate the current model
 uv run python scripts/darts/validation_report.py      # versions, bootstrap, calibration
-uv run python scripts/darts/elo_ranking.py            # write reports/darts-elo-ranking.md
+uv run python scripts/darts/elo_ranking.py            # write reports/darts-elo-ranking.md and .csv
 ```
 
 ## Versions
 
-| Version | Git tag | Change |
+| Version | Name | Change |
 |---|---|---|
 | v1 | `darts-elo-v1` | Tuned Elo (K per event type, inactivity), cleaned data |
 | v1.1 | `darts-elo-v1.1` | Batch-fit starting ratings; inactivity towards the outsider level |

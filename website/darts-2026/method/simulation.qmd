@@ -57,7 +57,7 @@ a player's strength in round 4 depends on how they got there.
 The simulation gives, for every player, the probability of winning their match in each
 round. Multiplied by the Scorito points for that round and the player's category, and added
 up over the rounds, that is the player's expected points
-([how it works](index.qmd#what-the-game-rewards)). This is where the categories come in: a
+([how it works](index.qmd#rules-and-scoring)). This is where the categories come in: a
 category F player with a 40% chance in round 1 can be worth more than a category A player
 with 90%, because the F win pays several times as much.
 
@@ -67,13 +67,15 @@ Scorito asks for a fixed number of players per category and sets no budget. The 
 is then simply the players with the most expected points within each category. A game with
 a budget would turn the choice into an optimisation problem (an integer program).
 
-Two players in my team can meet each other. That costs nothing in expected points: each
-player's expected points already include every opponent in their path, teammates too.
+Two players in my team can meet each other. That costs nothing in their expected points:
+each player's expected points already include every opponent in their path, teammates too.
+It does cost something through the captain, who is chosen among the team players still in;
+that effect is small and is measured below.
 
 ## The captain
 
-The captain's points count three times in rounds 1 to 4 and four times from the
-quarter-finals. Who the best captain is depends on which of my players are still in and whom
+The captain's points count three or four times
+([rules and scoring](index.qmd#rules-and-scoring)). Who the best captain is depends on which of my players are still in and whom
 they face, so it cannot be valued per player before the tournament. The simulation therefore
 plays the captain choice as well: in each simulated round the captain is the team player
 with the highest probability of winning that round's match × points for their category ×
@@ -85,8 +87,16 @@ from the captain.
 
 I also tried choosing the team by its simulated total including the captain, instead of by
 expected points. On a placeholder draw this gained at most 0.3%, within the noise of the
-simulation, and on the real draw nothing (−0.3 ± 5.8 points on 3,276), so I kept the
-simpler method (experiment 013).
+simulation, and on the real draw −0.3 ± 5.8 points on 3,276 (experiment 013). A larger
+search with moving ratings, on 20,000 simulated tournaments and checked on 50,000 fresh
+ones, did find a gain: a package of three swaps towards players spread wider over the
+bracket, the same average and about +50 points at the 90th and 99th percentile of the
+total. Tested one by one, only one of the three cost nothing measurable in the ordinary
+tournaments; another made the worst 10% of tournaments about 20 points worse. I entered
+that one swap, Kevin Doets for Ross Smith, on 10 December 2026 and reversed it on
+11 December before the first match, when its gain in the mean (+1.4, −0.8 to +3.4) failed
+the confirmation rule on the odds of 11 December, 14:28. The team is the expected-points team
+(experiment 016).
 
 ## During the tournament
 

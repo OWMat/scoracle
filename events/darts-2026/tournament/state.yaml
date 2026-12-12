@@ -288,11 +288,33 @@ aliases:
 # scripts/darts/fetch_darts_results.py (Wikipedia) and scripts/darts/darts_result.py (by hand).
 
 # Our Scorito team once it's entered (20 names). null = the script proposes a team.
-my_team: null
+# Entered on 10 Dec 2026 with Ross Smith -> Kevin Doets (experiment 016); the swap failed
+# its re-test on the final odds, so on 11 Dec 2026 back to the expected-points team.
+my_team:
+  - Luke Humphries
+  - Luke Littler
+  - Gerwyn Price
+  - Gary Anderson
+  - Nathan Aspinall
+  - Ross Smith
+  - Martin Schindler
+  - Danny Noppert
+  - Chris Dobey
+  - Niels Zonneveld
+  - Dirk van Duijvenbode
+  - Damon Heta
+  - Kim Huybrechts
+  - Jeffrey de Graaf
+  - Karel Sedláček
+  - Lukas Wenig
+  - Daniel Klose
+  - Cam Crabtree
+  - Derek Coulson
+  - Greg Ritchie
 
 # The captain we chose per round, filled in as we go, e.g. {R1: Player Name, R2: Other Name}.
 # The forecast of the team total counts these captains for those rounds.
-captains: {}
+captains: {R1: Lukas Wenig}
 
 # What Scorito shows for my team after each round, typed over from the game: my total, my
 # place in the general ranking and the number of teams in it. Only shown on the website

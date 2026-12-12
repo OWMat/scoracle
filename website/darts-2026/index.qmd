@@ -8,7 +8,8 @@ page-layout: full
 ---
 
 In Scorito's darts game I select 20 players before the first match, with a fixed number
-from each category A to F, and a captain in every round whose points are multiplied. The
+from each category A to F, and a captain in every round whose points are multiplied
+([rules and scoring](method/index.qmd#rules-and-scoring)). The
 forecast below gives each player's probability of winning a match in each round. The team
 follows from those probabilities and the points table; the [method](method/index.qmd)
 describes each step.

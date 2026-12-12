@@ -438,17 +438,20 @@ def test_results_page_scores_the_forecast_and_the_team(tmp_path: Path) -> None:
     )
 
 
-def test_section_card_shows_the_two_most_likely_players_or_the_winner() -> None:
+def test_section_card_shows_the_favourite_of_each_half_or_the_winner() -> None:
     import site_forecast
 
     def player(name: str, chance: float, in_team: bool = False) -> dict:
         return {"name": name, "in_team": in_team, "chances": {"R4": chance}}
 
-    card = site_forecast.section_card(3, [player("A", 0.2), player("B", 0.5, True)], "R4")
-    assert card.index(">B<") < card.index(">A<") and 'href="#section-3"' in card
-    assert "1 of my picks" in card and "50%" in card
-    decided = site_forecast.section_card(1, [player("A", 1.0), player("B", 0.0)], "R4")
-    assert "through" in decided and ">B<" not in decided
+    # A and B share the top half, so the second favourite B cannot reach the last match
+    # against A; the box shows A against C, the favourite of the bottom half, in draw order.
+    section = [player("A", 0.4, True), player("B", 0.3), player("C", 0.2), player("D", 0.1)]
+    card = site_forecast.section_card(3, section, "R4")
+    assert ">B<" not in card and card.index(">A<") < card.index(">C<")
+    assert 'href="#section-3"' in card and "1 of my picks" in card and "40%" in card
+    decided = site_forecast.section_card(1, [player("A", 0.0), player("B", 1.0)], "R4")
+    assert "through" in decided and ">A<" not in decided
 
 
 def test_site_figures_are_inline_svg_with_separated_labels() -> None:

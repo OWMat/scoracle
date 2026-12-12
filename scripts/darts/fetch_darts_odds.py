@@ -101,11 +101,14 @@ def main() -> None:
         try:
             prices = parse_match_odds(raw_odds, bookmaker)
         except OddsFormatError as error:
-            sys.exit(
-                f"Could not read the {bookmaker} odds: {error}.\nThe raw response is in "
-                f"{raw_path}; `parse_match_odds` in src/scoracle/sources/oddspapi.py needs "
-                "adjusting to it."
+            # One bookmaker's response must not cost the others' prices (11 Dec 2026:
+            # Pinnacle's first response listed a fixture without any odds).
+            print(
+                f"Skipped {bookmaker}: could not read its odds ({error}). The raw response is "
+                f"in {raw_path}; `parse_match_odds` in src/scoracle/sources/oddspapi.py may "
+                "need adjusting to it."
             )
+            continue
         for price in prices:
             fixture = upcoming.get(price.fixture_id)
             if fixture is None:

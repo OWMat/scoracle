@@ -23,7 +23,7 @@ from scoracle.sports.darts.backtest import load_matches
 from scoracle.sports.darts.elo import WORLD_CHAMPIONSHIP_ID, EloConfig
 from scoracle.sports.darts.walkforward import Prediction, format_aware_probability, walk_forward
 
-V1_3_1 = EloConfig()  # frozen model (git tag darts-elo-v1.3.1)
+V1_3_1 = EloConfig()  # frozen model (version darts-elo-v1.3.1)
 MAJOR_GROUPS = ("Majors", "World Championship")
 NEW_EDITION_AFTER_DAYS = 4  # a longer gap within one competition starts a new tournament
 PREMIER_LEAGUE = "cp_ATC49K"  # weekly league nights, not one knockout tournament

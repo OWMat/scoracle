@@ -47,6 +47,7 @@ within a row, not always between rows.
 | [013](experiments/013-captain-aware-team.qmd) | Should the team be chosen with the captain in mind? | A search over team swaps gains at most 0.3% on fresh simulations on the placeholder draw, and nothing on the real draw (−0.3 ± 5.8 points on 3,276) | Parked |
 | [014](experiments/014-ratings-move-during-tournament.qmd) | Should ratings move inside a simulated tournament? | On 358 later-round matches at majors: 0.5936 → 0.5895, better in 85% of resamples; title chances less extreme, picks nearly unchanged | Promoted |
 | [015](experiments/015-margin-removal.qmd) | How should the bookmaker's margin be removed from the odds? | No darts odds with results to test on; published comparisons favour Shin's method over normalisation. On 13 priced matches it lowers outsiders at 12% to 24% by 1.3 to 1.8 points. On the real round 1 prices it changes one pick and the round 1 captain, both through one match priced by one bookmaker | Promoted (judgement call) |
+| [016](experiments/016-team-for-a-high-total.qmd) | Should the team aim for a high total instead of the highest average? | A search on the 90th percentile of the simulated team total swaps three of 20 players for ones spread wider over the bracket: +45 points at the 90th percentile, +55 at the 99th, no loss on the average (50,000 fresh tournaments). Tested one by one, one swap (Doets for Ross Smith) costs nothing measurable and gains in the tail; another lowers the worst 10% of tournaments by about 20 points | Parked: one of three swaps promoted on 10 December 2026, reversed on 11 December after failing its re-test |
 
 Experiments 001 to 006 ran before a data audit removed 302 duplicate matches; the settings
 they adopted were rechecked on the clean data before version 1 was frozen. The released
@@ -54,12 +55,12 @@ versions are compared on one common test on the [validation page](validation.qmd
 
 ## Summary
 
-Of the fifteen experiments, six were promoted in full and two in part; experiment 006
-rejected its own proposal but led to data fixes; three were dropped, two were parked, and
+Of the sixteen experiments, six were promoted in full and two in part; experiment 006
+rejected its own proposal but led to data fixes; three were dropped, three were parked, and
 one was a review. Across them about forty variants were evaluated.
 
 ## Version history
 
-The released versions and their git tags are listed in the
-[model card](model-card.qmd#versions). Version 1.3.1 is frozen for the 2026/27 World
-Championship. Any later change requires a new experiment, a version bump and a new tag.
+The released versions are listed in the [model card](model-card.qmd#versions). Version
+1.3.1 is frozen for the 2026/27 World Championship. Any later change requires a new
+experiment and a new version.

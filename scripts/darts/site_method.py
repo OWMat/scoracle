@@ -11,6 +11,8 @@ from pathlib import Path
 from event import EVENT, SITE_FOLDER
 from site_html import FROZEN, raw
 
+from scoracle.games.rules import load_rules
+
 # Existing documents that are published as they are: source -> page that includes them.
 COPIED_DOCS = {
     EVENT / "docs" / "darts-model.md": "method/model-card.qmd",
@@ -82,6 +84,49 @@ def render_validation_tables(report: dict) -> dict[str, str]:
         "validation-bootstrap.md": "\n".join(gains) + "\n",
         "validation-calibration.md": "\n".join(bands) + "\n",
     }
+
+
+# --- Scorito's rules (from the event's rules file) --------------------------------------------
+
+ROUND_NAMES = {
+    "R1": "Round 1",
+    "R2": "Round 2",
+    "R3": "Round 3",
+    "R4": "Round 4",
+    "QF": "Quarter-final",
+    "SF": "Semi-final",
+    "F": "Final",
+}
+
+
+def render_rules(rules_file: Path) -> str:
+    """The points table (with the captain multiplier) and the category sizes, as markdown
+    tables. Drawn from the same file the forecast reads, so the page cannot drift from it."""
+    rules = load_rules(rules_file)
+    categories = rules.get("categories")
+    points = rules.get("points_per_round")
+    multiplier = rules.get("captain_multiplier")
+    sizes = rules.get("players_per_category")
+    header = "| Win in | " + " | ".join(categories) + " | Captain |"
+    align = "|---|" + "---:|" * len(categories) + "---:|"
+    rows = [
+        f"| {ROUND_NAMES[r]} | "
+        + " | ".join(str(points[r][c]) for c in categories)
+        + f" | × {multiplier[r]} |"
+        for r in rules.get("rounds")
+    ]
+    team = (
+        "| Category | "
+        + " | ".join(categories)
+        + " | Team |\n"
+        + "|---|"
+        + "---:|" * (len(categories) + 1)
+        + "\n"
+        + "| Players | "
+        + " | ".join(str(sizes[c]) for c in categories)
+        + f" | {rules.get('team_size')} |"
+    )
+    return "\n".join([header, align, *rows]) + "\n\n" + team + "\n"
 
 
 # --- existing documents -----------------------------------------------------------------------

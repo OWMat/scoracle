@@ -39,7 +39,7 @@ are kept on record: the [darts experiments](darts-2026/method/experiments.qmd) l
 | Code | Python 3.12, with DuckDB for data and Pydantic for validated inputs |
 | Tests | pytest; the model code and the scoring rules are covered by unit tests |
 | Data (darts) | DartsAPI (match results), OddsPapi (bookmaker odds), Wikipedia (live results) |
-| Reproducibility | each model version is a git tag; experiments pin their baseline settings |
+| Reproducibility | each model version has a name that is stored with every rating run and forecast; experiments pin their baseline settings |
 | Website | Quarto, built from the report files; figures drawn as SVG from the same data |
 
 The source code is published together with this site.

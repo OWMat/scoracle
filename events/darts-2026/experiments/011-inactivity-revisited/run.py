@@ -25,7 +25,7 @@ from scoracle.sports.darts.walkforward import (
     walk_forward,
 )
 
-# Model v1.3.1 (git tag darts-elo-v1.3.1), pinned explicitly so this keeps reproducing.
+# Model v1.3.1 (version darts-elo-v1.3.1), pinned explicitly so this keeps reproducing.
 V1_3_1 = EloConfig(
     inactivity_grace_days=60,
     inactivity_half_life_days=180.0,

@@ -12,8 +12,10 @@ Verified on darts on 2026-11-14 (Grand Slam, tournament 597): Pinnacle prices th
 winner in market 191 with "home" / "away" labels, from about 2.6 days before a match;
 Unibet.nl and Toto.nl had prices more than 4 days ahead. bet365 returned 2 fixtures, both
 suspended, with numeric outcome ids in player order.
-Not verified: that the World Championship gets odds. `parse_match_odds` stops with a clear
-error if a response looks different, and the raw response is always saved first.
+Verified on the 2026/27 World Championship (tournament 616) in December 2026: Unibet.nl and
+Toto.nl priced round 1 on every fetch from 4 December; Pinnacle listed no prices before the first
+match. `parse_match_odds` stops with a clear error if a response looks different, and the
+raw response is always saved first.
 """
 
 import json

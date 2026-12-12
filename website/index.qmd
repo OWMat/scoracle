@@ -91,7 +91,7 @@ Principles
 ```{=html}
 <div class="sc-cards sc-plain">
 <div class="sc-card"><b>Forecasts only</b><p>Scoracle produces probabilities and a recommended entry. I enter the picks in Scorito by hand. Nothing in the project logs in to Scorito, submits picks or collects data from Scorito's website.</p></div>
-<div class="sc-card"><b>Frozen before the event</b><p>The rating model used for an event is fixed with a version tag before the draw. Changes require an experiment with an out-of-sample test chosen in advance, and a new version.</p></div>
+<div class="sc-card"><b>Frozen before the event</b><p>The rating model used for an event is frozen under a version name before the draw. Changes require an experiment with an out-of-sample test chosen in advance, and a new version.</p></div>
 <div class="sc-card"><b>Scored afterwards</b><p>Every match forecast is stored with its time stamp before the match. After the event the forecasts are scored against the results, including the ones that were wrong. A single tournament carries a large random component, which limits what one event can show.</p></div>
 </div>
 ```

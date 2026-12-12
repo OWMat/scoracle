@@ -26,7 +26,7 @@ from scoracle.sports.darts.elo import (
 )
 from scoracle.sports.darts.walkforward import Prediction, walk_forward
 
-V1_3_1 = EloConfig()  # frozen model (git tag darts-elo-v1.3.1)
+V1_3_1 = EloConfig()  # frozen model (version darts-elo-v1.3.1)
 MAJOR_GROUPS = ("Majors", "World Championship")
 BANDS = [(0.5, 0.55), (0.55, 0.6), (0.6, 0.7), (0.7, 0.8), (0.8, 0.9), (0.9, 1.01)]
 FORM_MATCHES = 10

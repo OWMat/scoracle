@@ -26,5 +26,5 @@ than a year ago stands lower. The forecast uses the Elo rating; the Order of Mer
 only through the seeding of the draw.
 
 A player enters the ranking after 30 matches in the data. Tournament players with fewer
-matches are marked *few matches*: the model rates them at the outsider level of 1457, and
-for their matches the forecast relies mostly on bookmaker odds.
+matches are marked *few matches*: their ratings start at the outsider level of 1457 and rest
+on few results, so for their matches the forecast relies mostly on bookmaker odds.

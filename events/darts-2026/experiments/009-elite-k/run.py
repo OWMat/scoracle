@@ -20,7 +20,7 @@ from scoracle.sports.darts.walkforward import (
     walk_forward,
 )
 
-V1_2 = EloConfig(elite_rating=None)  # model v1.2 (git tag darts-elo-v1.2)
+V1_2 = EloConfig(elite_rating=None)  # model v1.2 (version darts-elo-v1.2)
 VARIANTS = {
     "v1.2": V1_2,
     "elite >= 2100, K x 0.75": replace(V1_2, elite_rating=2100, elite_k_multiplier=0.75),

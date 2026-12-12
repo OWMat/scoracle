@@ -3,16 +3,30 @@ title: How it works
 subtitle: How I go from two years of match results to a team of 20 and a captain per round.
 ---
 
-## What the game rewards
+## Rules and scoring
 
-Before the tournament I select 20 of the 128 players, with a fixed number from each
-category A to F. Every match a selected player wins earns points, and the points depend on
-the round and on the player's category: a win by an outsider in category F is worth several
-times a win by a favourite in category A.^[In the 2026/27 table a win in round 1 is worth
-10 points for an A player and 75 for an F player; the points rise per round and are capped
-at 180, so from the quarter-finals categories D to F are worth the same.] In every round one of my
-players is captain, and the captain's points count three times in rounds 1 to 4 and four
-times from the quarter-finals.
+Scorito's darts game for the 2026/27 World Championship
+([game information](https://www.scorito.com/gameinfo/317)) has these rules:
+
+- **The team.** Before the first match I select 20 of the 128 players, with a fixed number
+  from each of six categories. Scorito assigns the categories, mainly by ranking: A holds
+  the favourites, F the outsiders. There is no budget, and the rules provide for no changes
+  to the team once the first match has started.
+- **Points.** Every match a selected player wins earns points that depend on the round and
+  on the player's category. A win by walkover counts as a win; a player replaced before his
+  first match scores nothing.
+- **The captain.** In every round one of my players can be captain, and his points for that
+  round are multiplied. The captain can be changed until his match in that round starts.
+- **The ranking.** Teams are ranked by their total; on equal totals the earlier
+  registration ranks higher.
+
+Points for a win, by round and category, and the captain's multiplier:
+
+{{< include ../_generated/rules.md >}}
+
+A win by an outsider is thus worth several times a win by a favourite: 75 points against 10
+in round 1. The points rise per round and are capped at 180, so from the quarter-finals
+categories D to F are worth the same.
 
 The value of a pick is therefore its expected number of points:
 
@@ -51,8 +65,7 @@ can meet in each round, and on how likely each of those opponents is to get ther
 ## After each round
 
 The team is entered once, before the first match. From then on the only decision left is
-the captain for the next round.^[Scorito's rules for the 2026/27 game provide for no
-transfers during the tournament.] After every round the same steps run again on what
+the captain for the next round ([rules and scoring](#rules-and-scoring)). After every round the same steps run again on what
 is left of the bracket:
 
 1. **Results.** The played matches are entered. They fix that part of the bracket, and they

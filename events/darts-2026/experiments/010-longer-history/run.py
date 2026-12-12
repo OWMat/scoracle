@@ -20,7 +20,7 @@ from scoracle.sports.darts.walkforward import (
     walk_forward,
 )
 
-V1_3_1 = EloConfig()  # frozen model v1.3.1 (git tag darts-elo-v1.3.1)
+V1_3_1 = EloConfig()  # frozen model v1.3.1 (version darts-elo-v1.3.1)
 NOW_FROM, EXTRA_FROM = date(2024, 11, 1), date(2023, 11, 1)
 VARIANTS: dict[str, tuple[date, EloConfig]] = {
     "v1.3.1 (data from Nov 2024)": (NOW_FROM, V1_3_1),

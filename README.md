@@ -66,15 +66,15 @@ and in the model card (`events/darts-2026/docs/darts-model.md`).
 
 An excerpt from `events/darts-2026/reports/wc-forecast.md`: the probability of winning a
 match in each round, from 100,000 simulated tournaments on the real draw, with the bookmaker
-odds of 9 December 2026.
+odds of 11 December 2026, 17:24 (Dutch time), the last forecast before the first match.
 
 | Player | Cat | Elo | wins R1 | wins R4 | wins QF | wins SF | wins F |
 |---|---|---:|---:|---:|---:|---:|---:|
-| Luke Humphries | A | 2236 | 94% | 71% | 60% | 38% | 32% |
-| Luke Littler | A | 2213 | 96% | 62% | 50% | 32% | 28% |
-| Gerwyn Price | A | 2179 | 93% | 43% | 28% | 18% | 5.3% |
-| Nathan Aspinall | B | 2058 | 83% | 37% | 14% | 5.6% | 3.6% |
-| Michael van Gerwen | A | 2053 | 95% | 39% | 21% | 12% | 3.3% |
+| Luke Humphries | A | 2236 | 93% | 70% | 58% | 36% | 31% |
+| Luke Littler | A | 2213 | 96% | 62% | 51% | 34% | 29% |
+| Gerwyn Price | A | 2179 | 93% | 42% | 28% | 17% | 5.1% |
+| Nathan Aspinall | B | 2058 | 83% | 37% | 13% | 5.4% | 3.4% |
+| Kevin Doets | B | 2079 | 96% | 21% | 13% | 5.2% | 3.3% |
 
 ## Running it
 

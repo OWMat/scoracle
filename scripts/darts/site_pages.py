@@ -23,7 +23,7 @@ from pathlib import Path
 
 import site_how_it_went
 import yaml
-from event import REPORTS, SITE_FOLDER, STATE_FILE
+from event import REPORTS, RULES_FILE, SITE_FOLDER, STATE_FILE
 from site_evaluation import load_predictions, render_results
 from site_figures import FIGURES, rank_scatter
 from site_forecast import (
@@ -41,6 +41,7 @@ from site_method import (
     copied_doc,
     read_experiments,
     render_experiment_tiles,
+    render_rules,
     render_validation_tables,
     write_experiment_pages,
 )
@@ -97,6 +98,7 @@ def generate(reports: Path = REPORTS, site_folder: Path = SITE_FOLDER) -> int:
         "results.md": render_results(data, load_predictions(reports)),
         "ranking.md": render_ranking(ranking, data),
         "team.md": render_team(data),
+        "rules.md": render_rules(RULES_FILE),
     }
     files |= {
         Path(target).stem + ".md": copied_doc(source, target)

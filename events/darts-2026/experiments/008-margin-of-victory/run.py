@@ -16,7 +16,7 @@ from scoracle.sports.darts.walkforward import (
     walk_forward,
 )
 
-V1_1 = EloConfig(mov_weight=0, elite_rating=None)  # model v1.1 (git tag darts-elo-v1.1)
+V1_1 = EloConfig(mov_weight=0, elite_rating=None)  # model v1.1 (version darts-elo-v1.1)
 VARIANTS = {
     "v1.1 (win/loss only)": V1_1,
     "margin, gentle (0.5)": replace(V1_1, mov_weight=0.5),

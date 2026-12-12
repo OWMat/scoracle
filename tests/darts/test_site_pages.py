@@ -345,3 +345,12 @@ def test_every_fragment_is_written_before_and_during_the_tournament(data: dict) 
     for state in (data, played(data)):
         fragments = site_how_it_went.fragments(state, data, {}, {}, [])
         assert len(fragments) == 7 and all(text.strip() for text in fragments.values())
+
+
+def test_rules_tables_follow_the_rules_file():
+    import event  # noqa: PLC0415  (scripts/darts/event.py, on the path set above)
+
+    text = site_method.render_rules(event.RULES_FILE)
+    assert "| Round 1 | 10 | 15 | 25 | 35 | 50 | 75 | × 3 |" in text
+    assert "| Final | 125 | 180 | 180 | 180 | 180 | 180 | × 4 |" in text
+    assert "| Players | 3 | 3 | 3 | 3 | 4 | 4 | 20 |" in text

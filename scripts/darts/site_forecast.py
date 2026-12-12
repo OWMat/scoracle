@@ -250,12 +250,21 @@ def render_match(match: Match, data: dict, players: dict[str, dict]) -> str:
 
 
 def section_card(number: int, section_players: list[dict], round_name: str) -> str:
-    """One section of the draw in short: the two players most likely to come out of it.
-    Links to the section's own bracket further down the page."""
-    ranked = sorted(section_players, key=lambda p: -p["chances"][round_name])
-    decided = ranked[0]["chances"][round_name] >= 1
+    """One section of the draw in short: its most likely last match, the favourite of each
+    half of the section (players in draw order), each with the chance of coming out of the
+    section. Two favourites from the same half can never meet in that match, so the section's
+    second favourite overall is not shown when he shares a half with the first. Links to the
+    section's own bracket further down the page."""
+
+    def chance(player: dict) -> float:
+        return player["chances"][round_name]
+
+    half = len(section_players) // 2
+    finalists = [max(side, key=chance) for side in (section_players[:half], section_players[half:])]
+    winner = max(finalists, key=chance)
+    decided = chance(winner) >= 1
     rows = []
-    for player in ranked[: 1 if decided else 2]:
+    for player in [winner] if decided else finalists:
         classes = "sc-slot" + (" pick" if player["in_team"] else "") + (" won" if decided else "")
         number_text = "through" if decided else pct(player["chances"][round_name])
         rows.append(
@@ -454,8 +463,9 @@ def render_bracket(data: dict) -> str:
         blocks += [
             "## The whole tournament",
             "The draw has eight sections of sixteen players. Each section plays four rounds "
-            "and sends one player to the quarter-finals. A section box shows the two players "
-            "most likely to come through; it opens that section's matches below. Pointing at "
+            "and sends one player to the quarter-finals. A section box shows its most likely "
+            "last match, the favourite of each half, with each player's chance of coming "
+            "through; it opens that section's matches below. Pointing at "
             "a player, or tapping one, marks that player's path through the bracket.",
             raw(render_columns(finals, data, players, lead=("Sections · rounds 1–4", cards))),
             # Without JavaScript the buttons do nothing and every section stays visible.
