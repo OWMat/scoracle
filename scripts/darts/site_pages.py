@@ -89,15 +89,18 @@ def generate(reports: Path = REPORTS, site_folder: Path = SITE_FOLDER) -> int:
     validation = json.loads(validation_file.read_text(encoding="utf-8"))
     experiments = read_experiments(SITE_FOLDER / EXPERIMENTS_ON_SITE[1])
     files = {
-        "summary.md": render_summary(data, before),
+        "summary.md": render_summary(before, before),  # pre-tournament: nothing here moves
         "home.md": render_home(data, before, validation, experiments),
         "experiment-tiles.md": render_experiment_tiles(experiments),
-        "figure-rank-scatter.md": raw(rank_scatter(data, ranking / "darts-elo-ranking.csv")) + "\n",
+        # The ratings page shows the ratings the team was chosen on, so it reads the forecast
+        # before the first match; during the tournament only the results pages move.
+        "figure-rank-scatter.md": raw(rank_scatter(before, ranking / "darts-elo-ranking.csv"))
+        + "\n",
         "heatmap.md": render_chances(before),
-        "bracket.md": render_bracket(data),
+        "bracket.md": render_bracket(data, load_predictions(reports)),
         "results.md": render_results(data, load_predictions(reports)),
-        "ranking.md": render_ranking(ranking, data),
-        "team.md": render_team(data),
+        "ranking.md": render_ranking(ranking, before),
+        "team.md": render_team(before),  # the team as chosen; what it earned: How it went
         "rules.md": render_rules(RULES_FILE),
     }
     files |= {

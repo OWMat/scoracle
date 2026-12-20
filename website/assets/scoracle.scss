@@ -231,6 +231,23 @@ table.sc-table { border-collapse: collapse; font-size: 0.82rem; font-variant-num
 .sc-slot + .sc-slot { border-top: 1px solid var(--sc-line); }
 .sc-slot .who { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .sc-slot .num { font-variant-numeric: tabular-nums; color: var(--sc-fg-light); }
+// The legend under the bracket: one entry per line on a phone, in columns when there is room.
+.sc-key.sc-bracket-key { display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: 6px 24px; padding: 10px 12px; border: 1px solid var(--sc-line); border-radius: 7px;
+  margin: 12px 0 18px; }
+.sc-key.sc-bracket-key > span { display: flex; align-items: center; gap: 10px; }
+.sc-sample { display: inline-flex; align-items: center; gap: 6px; flex: 0 0 104px;
+  justify-content: space-between; padding: 1px 7px; border: 1px solid var(--sc-line);
+  border-left: 3px solid transparent; border-radius: 4px; font-size: 0.74rem;
+  font-variant-numeric: tabular-nums; color: var(--sc-fg); }
+.sc-sample.pick { border-left-color: var(--sc-pick); background: var(--sc-surface-2); }
+.sc-sample i { color: var(--sc-muted); }
+.sc-sample .pre { margin-left: auto; margin-right: 0; }
+.sc-sample .num { color: var(--sc-fg-light); }
+// The forecast before a played match, in grey before the sets (also in the key).
+.sc-slot .num .pre, .sc-key .pre { font-weight: 400; color: var(--sc-muted);
+  font-variant-numeric: tabular-nums; margin-right: 6px; }
 .sc-slot.pick { border-left-color: var(--sc-pick); background: var(--sc-surface-2); }
 .sc-slot.won .who, .sc-slot.won .num { font-weight: 700; color: var(--sc-fg); }
 .sc-slot.lost .who, .sc-slot.lost .num { color: var(--sc-muted); }
@@ -463,7 +480,7 @@ svg.sc-fig .band.mid { fill: var(--sc-h4); }
 .sc-grid .c.won { background: var(--sc-h5); color: var(--sc-ink-high); font-weight: 600; }
 .sc-grid .c.lost { border: 1px solid var(--sc-line); color: var(--sc-muted); }
 .sc-grid .c.cap { outline: 2px solid var(--sc-pick); outline-offset: -2px; }
-.sc-key i { display: inline-block; width: 22px; height: 12px; border-radius: 3px; margin-right: 5px;
+.sc-key i:empty { display: inline-block; width: 22px; height: 12px; border-radius: 3px; margin-right: 5px;
   vertical-align: -1px; }
 .sc-key i.won { background: var(--sc-h5); }
 .sc-key i.lost { border: 1px solid var(--sc-line); }

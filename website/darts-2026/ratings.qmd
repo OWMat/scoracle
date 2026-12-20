@@ -5,6 +5,11 @@ toc: false
 page-layout: full
 ---
 
+The ratings below are those of the forecast before the first match, on results up to
+30 November 2026: the ratings my team was chosen on. Results from the World Championship
+itself move the ratings inside later forecasts, but not on this page; their effect shows on
+the [bracket](bracket.qmd) and [How it went](how-it-went.qmd).
+
 {{< include _generated/ranking.md >}}
 
 The world ranking (the PDC Order of Merit) sums prize money over two years; the Elo rating

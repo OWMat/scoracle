@@ -7,12 +7,25 @@ toc: false
 page-layout: full
 ---
 
-In Scorito's darts game I select 20 players before the first match, with a fixed number
-from each category A to F, and a captain in every round whose points are multiplied
-([rules and scoring](method/index.qmd#rules-and-scoring)). The
-forecast below gives each player's probability of winning a match in each round. The team
-follows from those probabilities and the points table; the [method](method/index.qmd)
-describes each step.
+Scorito's game for the World Championship asks every participant for a team of 20 of the
+128 players, chosen before the first match and fixed from then on. Scorito places each
+player in one of six categories, from A for the favourites to F for the outsiders, and a
+team holds three players from each of A to D and four from each of E and F. Every match a
+selected player wins earns points that increase with the round and with the category: a
+round 1 win is worth 10 points for an A player and 75 for an F player, and from round 4 a
+win is worth up to 180. In every round one player of the team is captain, and the captain's
+points in that round count three times, from the quarter-finals four times. The captain
+can be changed until his match in that round starts. Teams are ranked by their total
+([rules and scoring](method/index.qmd#rules-and-scoring)).
+
+The forecast below gives each player's probability of winning a match in each round.
+Combined with the points table, these probabilities give each player's expected points;
+my team is the selection with the highest expected total that the category rules allow,
+and my captain in each round is the player with the highest expected captain points. The
+[method](method/index.qmd) describes each step. This page shows the forecast as it stood
+before the first match and does not change during the tournament. The
+[bracket](bracket.qmd) shows the latest forecast, and [How it went](how-it-went.qmd) and
+the [evaluation](evaluation.qmd) score the team and the forecasts.
 
 {{< include _generated/summary.md >}}
 

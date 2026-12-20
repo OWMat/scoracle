@@ -321,7 +321,8 @@ captains: {R1: Lukas Wenig}
 # ("How it went"); a rebuild of the site is enough, the forecast does not use it. E.g.
 #   R1: {points_total: 310, place: 9400, teams: 46200}
 #   R2: {points_total: 680, place: 4100, teams: 46200}
-scorito: {}
+scorito:
+  R1: {points_total: 545, place: 22809, teams: 48433}
 
 # Weight of bookmaker odds against the model (0 = model only, 1 = odds only).
 market_weight: 0.7

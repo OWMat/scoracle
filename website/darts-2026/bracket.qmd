@@ -1,11 +1,13 @@
 ---
 title: Bracket
-subtitle: >-
-  All 127 matches. A match whose two players are known shows each player's probability of
-  winning it; a match further ahead shows the players most likely to get there and each
-  one's probability of reaching it; a finished match shows the score in sets.
+subtitle: All 127 matches, with the results so far and the latest forecast.
 toc: false
 page-layout: full
 ---
+
+Each section box holds sixteen players and opens that section's bracket below; pointing at a
+player marks their path. The percentages come from the latest forecast, which includes the
+results and the bookmaker odds; the forecast my team was chosen on stays on the
+[forecast page](index.qmd).
 
 {{< include _generated/bracket.md >}}

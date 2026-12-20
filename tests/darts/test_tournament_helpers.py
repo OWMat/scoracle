@@ -45,6 +45,9 @@ DIRECTORY = {"p1": "Luke Littler", "p2": "Karel Sedláček", "p3": "Gian van Vee
 def test_names_match_without_accents_capitals_or_punctuation() -> None:
     assert name_key("Karel Sedláček") == name_key("  karel SEDLACEK ") == "karel sedlacek"
     assert name_key("William O'Connor") == "william oconnor"
+    # Letters NFKD does not split into a base letter and an accent.
+    assert name_key("Sebastian Białecki") == name_key("Sebastian Bialecki")
+    assert name_key("Søren Æbelø") == "soren aebelo"
     directory = Directory(DIRECTORY)
     assert directory.id_of("karel sedlacek") == "p2"
     assert directory.unknown == set()

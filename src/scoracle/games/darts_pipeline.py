@@ -64,12 +64,20 @@ def load_assumptions(path: str | Path) -> Assumptions:
     )
 
 
+# Letters that Unicode treats as letters of their own rather than accented ones, so NFKD
+# leaves them alone ('Białecki' would not match 'Bialecki'). Applied after casefold.
+_UNACCENTED = str.maketrans(
+    {"ł": "l", "ø": "o", "đ": "d", "ð": "d", "ı": "i", "æ": "ae", "œ": "oe"}
+)
+
+
 def name_key(name: str) -> str:
     """A name reduced to what should match across sources: no accents, capitals or
-    punctuation. 'Karel Sedláček' and 'karel sedlacek' give the same key."""
+    punctuation. 'Karel Sedláček' and 'karel sedlacek' give the same key, and so do
+    'Sebastian Białecki' and 'Sebastian Bialecki'."""
     plain = unicodedata.normalize("NFKD", name)
     letters = "".join(c for c in plain if c.isalnum() or c.isspace())
-    return " ".join(letters.casefold().split())
+    return " ".join(letters.casefold().translate(_UNACCENTED).split())
 
 
 class PlayerDirectory:

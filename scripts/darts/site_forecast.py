@@ -171,6 +171,8 @@ class Match:
     winner: str | None = None
     score: str | None = None
     walkover: bool = False
+    # For a played match: each player's chance in the last forecast logged before it.
+    forecast: dict[str, float] | None = None
 
 
 def build_rounds(data: dict) -> list[list[Match]]:
@@ -233,6 +235,12 @@ def render_match(match: Match, data: dict, players: dict[str, dict]) -> str:
             won = match.winner == slot.name
             classes.append("won" if won else "lost")
             num = scores[0 if won else 1]
+            if match.forecast and slot.name in match.forecast:
+                before = pct(match.forecast[slot.name])
+                num = (
+                    f'<span class="pre" title="Forecast before the match">{before}</span>'
+                    f"<span>{num}</span>"
+                )
         else:
             num = pct(player["chances"][match.round])
         captain = data["captains"].get(match.round) == slot.name
@@ -431,20 +439,34 @@ def render_team(data: dict) -> str:
     return fragment(*blocks)
 
 
-def render_bracket(data: dict) -> str:
+# The legend under the bracket: each entry is a small sample drawn like the bracket itself.
+BRACKET_KEY = raw(
+    '<div class="sc-key sc-bracket-key">'
+    '<span><span class="sc-sample pick">Name</span>my pick</span>'
+    '<span><span class="sc-sample">★ Name</span>my captain</span>'
+    '<span><span class="sc-sample"><b>Name</b><span class="pre">71%</span><b>3</b></span>'
+    "played: forecast before it, sets won</span>"
+    '<span><span class="sc-sample">Name<span class="num">58%</span></span>'
+    "next match: chance of winning</span>"
+    '<span><span class="sc-sample"><i>Name?</i><span class="num">40%</span></span>'
+    "later: most likely to get there</span>"
+    "</div>"
+)
+
+
+def render_bracket(
+    data: dict, predictions: dict[tuple[str, frozenset[str]], dict[str, float]] | None = None
+) -> str:
+    """The whole tournament, then one bracket per section. `predictions` (from the
+    prediction log) gives played matches the forecast that stood before them."""
     players = {p["name"]: p for p in data["players"]}
     all_rounds = build_rounds(data)
+    for match in (m for rnd in all_rounds for m in rnd if m.winner):
+        pair = frozenset(slot.name for slot in match.slots)
+        match.forecast = (predictions or {}).get((match.round, pair))
     names = [r["name"] for r in data["rounds"]]
     section_rounds = 4 if len(names) == 7 else 0  # the 128 draw: sections of 16, then finals
-    blocks = [
-        preview_note(data),
-        raw(
-            '<div class="sc-key"><span><span class="sc-dot"></span>my pick</span>'
-            "<span>★ my captain</span><span><b>bold</b> won</span>"
-            "<span><i>Name?</i> most likely to get there, with the chance of getting there"
-            "</span></div>"
-        ),
-    ]
+    blocks = [preview_note(data)]
     n_sections = len(all_rounds[0]) // 8 if section_rounds else 0
     finals = [(names[i], all_rounds[i]) for i in range(section_rounds, len(names))]
     if n_sections:
@@ -461,13 +483,8 @@ def render_bracket(data: dict) -> str:
             for n in range(1, n_sections + 1)
         )
         blocks += [
-            "## The whole tournament",
-            "The draw has eight sections of sixteen players. Each section plays four rounds "
-            "and sends one player to the quarter-finals. A section box shows its most likely "
-            "last match, the favourite of each half, with each player's chance of coming "
-            "through; it opens that section's matches below. Pointing at "
-            "a player, or tapping one, marks that player's path through the bracket.",
             raw(render_columns(finals, data, players, lead=("Sections · rounds 1–4", cards))),
+            BRACKET_KEY,
             # Without JavaScript the buttons do nothing and every section stays visible.
             raw(
                 '<div class="sc-filters sc-tabs" role="group" aria-label="Which section to '
@@ -476,7 +493,7 @@ def render_bracket(data: dict) -> str:
             ),
         ]
     else:
-        blocks += ["## Bracket", raw(render_columns(finals, data, players))]
+        blocks += [raw(render_columns(finals, data, players)), BRACKET_KEY]
     for section in range(n_sections):
         columns = []
         for i in range(section_rounds):

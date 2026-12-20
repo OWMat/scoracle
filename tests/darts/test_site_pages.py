@@ -354,3 +354,14 @@ def test_rules_tables_follow_the_rules_file():
     assert "| Round 1 | 10 | 15 | 25 | 35 | 50 | 75 | × 3 |" in text
     assert "| Final | 125 | 180 | 180 | 180 | 180 | 180 | × 4 |" in text
     assert "| Players | 3 | 3 | 3 | 3 | 4 | 4 | 20 |" in text
+
+
+def test_a_played_match_shows_the_forecast_that_stood_before_it(data: dict) -> None:
+    predictions = {
+        ("SF", frozenset(("Ann Able", "Bob Baker"))): {"Ann Able": 0.8, "Bob Baker": 0.2}
+    }
+    bracket = site_forecast.render_bracket(with_semi_final(data), predictions)
+    assert 'title="Forecast before the match">80%</span><span>6</span>' in bracket
+    assert 'title="Forecast before the match">20%</span><span>2</span>' in bracket
+    # Without a logged forecast the score stands alone.
+    assert "Forecast before the match" not in site_forecast.render_bracket(with_semi_final(data))

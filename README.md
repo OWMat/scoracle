@@ -64,8 +64,9 @@ and in the model card (`events/darts-2026/docs/darts-model.md`).
 
 ### Example output
 
-An excerpt from `events/darts-2026/reports/wc-forecast.md`: the probability of winning a
-match in each round, from 100,000 simulated tournaments on the real draw, with the bookmaker
+An excerpt from the forecast before the tournament, stored in
+`events/darts-2026/reports/wc-bracket-before.json`: the probability of winning a match in
+each round, from 100,000 simulated tournaments on the real draw, with the bookmaker
 odds of 11 December 2026, 17:24 (Dutch time), the last forecast before the first match.
 
 | Player | Cat | Elo | wins R1 | wins R4 | wins QF | wins SF | wins F |

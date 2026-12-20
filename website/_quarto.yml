@@ -51,16 +51,16 @@ website:
         # The way back from any page of the event to the list of events on the home page.
         - text: "← All events"
           href: index.qmd
-        # Three groups, in the order of the questions a visitor has: what is forecast, how
-        # it turned out, how it is made.
-        - section: Tournament
+        # Three groups: what was decided before the first match (fixed from then on), the
+        # results (and the live bracket), and how it is made.
+        - section: Pre-tournament
           contents:
             - text: Forecast
               href: darts-2026/index.qmd
-            - darts-2026/bracket.qmd
             - darts-2026/ratings.qmd
         - section: Results
           contents:
+            - darts-2026/bracket.qmd
             - darts-2026/how-it-went.qmd
             - darts-2026/evaluation.qmd
         - section: Method
