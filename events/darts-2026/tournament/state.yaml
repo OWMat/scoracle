@@ -315,7 +315,7 @@ my_team:
 
 # The captain we chose per round, filled in as we go, e.g. {R1: Player Name, R2: Other Name}.
 # The forecast of the team total counts these captains for those rounds.
-captains: {R1: Lukas Wenig, R2: Jeffrey de Graaf}
+captains: {R1: Lukas Wenig, R2: Jeffrey de Graaf, R3: Cam Crabtree}
 
 # What Scorito shows for my team after each round, typed over from the game: my total, my
 # place in the general ranking and the number of teams in it. Only shown on the website

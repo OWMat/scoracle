@@ -89,7 +89,7 @@ The change counts everything: the player's own lost points, but also teammates i
 
 | If this player loses their next match | Team average | Change | Most likely captains in that round |
 |---|---:|---:|---|
-| Cam Crabtree (F) | 2412 | -284 (-11%) | Martin Schindler (100%) |
+| Cam Crabtree (F) | 2351 | -345 (-13%) | Cam Crabtree (100%) |
 | Luke Littler (A) | 2523 | -172 (-6%) | Cam Crabtree (100%) |
 | Luke Humphries (A) | 2655 | -41 (-2%) | Cam Crabtree (100%) |
 
