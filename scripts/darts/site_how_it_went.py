@@ -1,16 +1,14 @@
 """The "How it went" page: my Scorito team against what the forecast expected.
 
-`fragments(data, before, predictions, standings, team_log)` returns the page's generated parts, one
-per section, as Markdown fragments (see site_pages.py for how pages include them):
+`fragments(data, before, predictions, standings)` returns the page's generated parts, one per
+section, as Markdown fragments (see site_pages.py for how pages include them):
 
 - `data`: reports/wc-bracket.json, the tournament as it stands (results, captains, team);
 - `before`: reports/wc-bracket-before.json, the forecast before the first match, with the
   simulated distribution of the team total (`team_forecast`, written by darts_forecast.py);
 - `predictions`: the match probabilities stored before each match (wc-prediction-log.csv);
 - `standings`: Scorito's own numbers after each round, typed into tournament/state.yaml
-  under `scorito` (total points, place, number of teams);
-- `team_log`: the forecast of my final total from every run after the team was locked
-  (reports/wc-team-forecast-log.csv, written by darts_forecast.py).
+  under `scorito` (total points, place, number of teams).
 
 Every part has a state for "nothing played yet", so the page reads as intended from the
 first publication and fills in round by round.
@@ -551,92 +549,10 @@ def histogram_figure(data: dict, before: dict, standings: dict) -> str:
     return raw(figure(svg(height, body, "My team total in the simulated tournaments"), caption))
 
 
-def forecast_by_round(team_log: list[dict]) -> dict[int, dict]:
-    """Per stage (0 = before the first match, k = after round k is complete), the last
-    forecast of the final total that was logged at that stage."""
-    stages: dict[int, dict] = {}
-    for row in sorted(team_log, key=lambda row: row["logged_at"]):
-        stage = int(row["completed_rounds"])
-        if stage == 0 and int(row["results_entered"]):
-            continue  # round 1 under way: neither "before" nor "after round 1"
-        stages[stage] = row
-    return stages
-
-
-def progress_figure(data: dict, before: dict, team_log: list[dict]) -> str:
-    """The forecast of my final total after each round, with the points scored so far."""
-    stages = forecast_by_round(team_log)
-    if not stages:
-        return raw(
-            '<p class="sc-note sc-status"><span class="sc-badge">Not yet</span> From the '
-            "first forecast after the team is locked, this figure shows the forecast of the "
-            "final total after every round, next to the points scored so far.</p>"
-        )
-    rounds = round_names(data)
-    labels = ["Before", *(SHORT_ROUNDS.get(r, ROUND_LABELS[r]) for r in rounds)]
-    team = picks(data, before)
-    so_far, scored = [0.0], 0.0
-    for rnd in rounds:
-        wins, bonus = round_points(team, rnd)
-        scored += wins + bonus
-        so_far.append(scored)
-    left, right, top, bottom, height = 56, 616, 16, 236, 272
-    slot = (right - left) / len(labels)
-    centre = [left + slot * (i + 0.5) for i in range(len(labels))]
-    top_value = nice_ceiling(max(float(row["p95"]) for row in stages.values()))
-    y = Axis(0, top_value, bottom, top)
-    body = y_ticks(y, [top_value * q / 4 for q in range(5)], left, right, ",.0f")
-    body += [
-        text(c, bottom + 18, label, "middle", "tick")
-        for c, label in zip(centre, labels, strict=True)
-    ]
-    half = min(14.0, slot / 4)
-    for stage, row in stages.items():
-        c = centre[stage]
-        p5, p25, p50, p75, p95 = (float(row[k]) for k in ("p5", "p25", "p50", "p75", "p95"))
-        tip = (
-            f"{labels[stage]}: final total forecast {p50:,.0f} (median); half of the simulated "
-            f"tournaments between {p25:,.0f} and {p75:,.0f}, nine in ten between {p5:,.0f} and "
-            f"{p95:,.0f}"
-        )
-        body += [
-            f'<rect x="{c - half:.1f}" y="{y(p95):.1f}" width="{2 * half:.1f}" '
-            f'height="{y(p5) - y(p95):.1f}" rx="4" class="band"><title>{tip}</title></rect>',
-            f'<rect x="{c - half:.1f}" y="{y(p75):.1f}" width="{2 * half:.1f}" '
-            f'height="{y(p25) - y(p75):.1f}" rx="4" class="band mid"><title>{tip}</title></rect>',
-            line(c - half - 4, y(p50), c + half + 4, y(p50), "expected"),
-        ]
-    last = max(stages)
-    for i in range(1, last + 1):
-        body.append(line(centre[i - 1], y(so_far[i - 1]), centre[i], y(so_far[i]), "whisker"))
-    for i in range(last + 1):
-        body.append(
-            f'<circle cx="{centre[i]:.1f}" cy="{y(so_far[i]):.1f}" r="5" class="dot ring">'
-            f"<title>{labels[i]}: {so_far[i]:,.0f} points scored</title></circle>"
-        )
-    label_x = centre[last] + half + 8
-    y_scored, y_forecast = y(so_far[last]), y(float(stages[last]["p50"]))
-    if abs(y_scored - y_forecast) < 14:  # after the final both are the final total
-        body.append(text(label_x, y_scored + 4, "final total", "start", "label"))
-    else:
-        body.append(text(label_x, y_scored + 4, "scored", "start", "label"))
-        body.append(text(label_x, y_forecast + 4, "forecast", "start", "label"))
-    caption = (
-        "Bands: the forecast of my final total at each stage, from the simulated tournaments "
-        "(inner band half of them, outer band nine in ten, line the median); the points "
-        "already scored are part of every simulated total. Points: what my team had scored "
-        "by then, captain included. As rounds are played the forecast narrows towards the "
-        "final total."
-    )
-    return raw(figure(svg(height, body, "The forecast of my final total, round by round"), caption))
-
-
 # --- putting it together ----------------------------------------------------------------------
 
 
-def fragments(
-    data: dict, before: dict, predictions: dict, standings: dict, team_log: list[dict]
-) -> dict[str, str]:
+def fragments(data: dict, before: dict, predictions: dict, standings: dict) -> dict[str, str]:
     return {
         "went-summary.md": render_summary(data, before, standings),
         "went-rounds.md": fragment(
@@ -647,5 +563,4 @@ def fragments(
         "went-team.md": fragment(team_grid(data, before)),
         "went-picks.md": fragment(raw(picks_figure(data, before))),
         "went-distribution.md": fragment(histogram_figure(data, before, standings)),
-        "went-progress.md": fragment(progress_figure(data, before, team_log)),
     }

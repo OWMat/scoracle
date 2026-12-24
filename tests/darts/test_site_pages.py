@@ -312,39 +312,10 @@ def test_histogram_marks_my_total_only_when_the_tournament_is_over(data: dict) -
     )
 
 
-def log_row(logged_at: str, completed: int, results: int, median: float) -> dict:
-    spread = {"p5": median - 20, "p25": median - 5, "p50": median, "p75": median + 5}
-    return {
-        "logged_at": logged_at, "completed_rounds": str(completed),
-        "results_entered": str(results), "simulations": "1000", "mean": str(median),
-        **{k: str(v) for k, v in spread.items()}, "p95": str(median + 20),
-    }  # fmt: skip
-
-
-def test_forecast_by_round_keeps_the_last_forecast_of_each_stage() -> None:
-    rows = [
-        log_row("2026-12-10T10:00", 0, 0, 50),
-        log_row("2026-12-11T10:00", 0, 0, 52),  # deadline day: this is "before"
-        log_row("2026-12-14T10:00", 0, 1, 40),  # round under way: no stage
-        log_row("2026-12-20T10:00", 1, 2, 60),
-    ]
-    stages = site_how_it_went.forecast_by_round(rows)
-    assert sorted(stages) == [0, 1]
-    assert stages[0]["p50"] == "52" and stages[1]["p50"] == "60"
-
-
-def test_progress_figure_shows_the_forecast_and_the_points_scored(data: dict) -> None:
-    assert "Not yet" in site_how_it_went.progress_figure(data, data, [])
-    rows = [log_row("2026-12-11T10:00", 0, 0, 50), log_row("2026-12-20T10:00", 1, 2, 60)]
-    html = site_how_it_went.progress_figure(played(data), data, rows)
-    assert html.count('class="band mid"') == 2
-    assert "Semi-final: 30 points scored" in html  # Ann's win, captain included
-
-
 def test_every_fragment_is_written_before_and_during_the_tournament(data: dict) -> None:
     for state in (data, played(data)):
-        fragments = site_how_it_went.fragments(state, data, {}, {}, [])
-        assert len(fragments) == 7 and all(text.strip() for text in fragments.values())
+        fragments = site_how_it_went.fragments(state, data, {}, {})
+        assert len(fragments) == 6 and all(text.strip() for text in fragments.values())
 
 
 def test_rules_tables_follow_the_rules_file():

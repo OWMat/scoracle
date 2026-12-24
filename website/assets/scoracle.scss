@@ -464,8 +464,6 @@ p:has(> a.sc-back) { margin: 0 0 0.6rem; }
 // --- how it went -------------------------------------------------------------------------------
 svg.sc-fig .expected { stroke: var(--sc-fg); stroke-width: 3; }
 svg.sc-fig .expected.early { stroke: var(--sc-muted); stroke-width: 2; stroke-dasharray: 5 4; }
-svg.sc-fig .band { fill: var(--sc-h2); }
-svg.sc-fig .band.mid { fill: var(--sc-h4); }
 // The team, match by match: one row per pick, one cell per round.
 .sc-grid { display: grid; gap: 3px; align-items: center; min-width: 620px;
   font-family: var(--sc-font-ui); font-size: 0.78rem; font-variant-numeric: tabular-nums; }

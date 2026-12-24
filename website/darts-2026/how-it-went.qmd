@@ -32,14 +32,6 @@ win weighted by its probability ([simulation and team](method/simulation.qmd#exp
 
 {{< include _generated/went-picks.md >}}
 
-## The forecast round by round
-
-After every round the forecast runs again with the results so far, and simulates only what
-is still to be played. The figure shows how the forecast of my final total moved, next to
-the points the team had scored at each stage.
-
-{{< include _generated/went-progress.md >}}
-
 ## The total among the simulated tournaments
 
 A single tournament has a large random component: the same team, with the same

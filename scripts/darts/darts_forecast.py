@@ -66,8 +66,8 @@ from scoracle.sports.darts.tournament import (
 )
 
 PREDICTION_LOG = REPORTS / "wc-prediction-log.csv"
-# Once the team is locked, every run adds the forecast of the team's final total here, so
-# the website can show how that forecast moved round by round.
+# Once the team is locked, every run adds the forecast of the team's final total here,
+# for the review after the tournament.
 TEAM_LOG_FILE = "wc-team-forecast-log.csv"
 TEAM_LOG_COLUMNS = [
     "logged_at", "completed_rounds", "results_entered", "simulations",

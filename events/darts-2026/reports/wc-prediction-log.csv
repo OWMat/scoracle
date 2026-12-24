@@ -961,3 +961,19 @@ logged_at,model,round,player_a,player_b,p_a,from_odds,market_weight,p_model,p_ma
 2026-12-20T09:59+01:00,darts-elo-v1.3.1,R2,Ryan Joyce,Nitin Kumar,0.8615,1,0.7,0.8763,0.8547
 2026-12-20T09:59+01:00,darts-elo-v1.3.1,R2,Wessel Nijman,Max Hopp,0.802,1,0.7,0.7381,0.8255
 2026-12-20T09:59+01:00,darts-elo-v1.3.1,R2,Damon Heta,Dave Chisnall,0.6901,1,0.7,0.6607,0.7022
+2026-12-24T09:24+01:00,darts-elo-v1.3.1,R3,Luke Littler,Scott Williams,0.9302,1,0.7,0.9038,0.9393
+2026-12-24T09:24+01:00,darts-elo-v1.3.1,R3,Cor Dekker,Kevin Doets,0.1192,1,0.7,0.1035,0.1265
+2026-12-24T09:24+01:00,darts-elo-v1.3.1,R3,Beau Greaves,Jack Drayton,0.7495,1,0.7,0.8411,0.7009
+2026-12-24T09:24+01:00,darts-elo-v1.3.1,R3,Callan Rydz,Rob Cross,0.2993,1,0.7,0.2616,0.3164
+2026-12-24T09:24+01:00,darts-elo-v1.3.1,R3,Luke Humphries,Ritchie Edhouse,0.94,1,0.7,0.9613,0.9278
+2026-12-24T09:24+01:00,darts-elo-v1.3.1,R3,Adam Gawlas,Jermaine Wattimena,0.2422,1,0.7,0.2095,0.2572
+2026-12-24T09:24+01:00,darts-elo-v1.3.1,R3,Archie Self,Andrew Gilding,0.571,1,0.7,0.474,0.6114
+2026-12-24T09:24+01:00,darts-elo-v1.3.1,R3,Martin Schindler,Krzysztof Ratajski,0.6088,1,0.7,0.6683,0.5822
+2026-12-24T09:24+01:00,darts-elo-v1.3.1,R3,Gian van Veen,Daryl Gurney,0.8249,1,0.7,0.7739,0.8439
+2026-12-24T09:24+01:00,darts-elo-v1.3.1,R3,Justin Hood,Gary Anderson,0.3089,1,0.7,0.3524,0.2912
+2026-12-24T09:24+01:00,darts-elo-v1.3.1,R3,Ross Smith,Niels Zonneveld,0.6274,1,0.7,0.5995,0.6391
+2026-12-24T09:24+01:00,darts-elo-v1.3.1,R3,Stephen Bunting,Raymond van Barneveld,0.7937,1,0.7,0.7292,0.8176
+2026-12-24T09:24+01:00,darts-elo-v1.3.1,R3,Alan Soutar,Niko Springer,0.4034,1,0.7,0.3171,0.4427
+2026-12-24T09:24+01:00,darts-elo-v1.3.1,R3,Cam Crabtree,Man Lok Leung,0.6321,1,0.7,0.8141,0.535
+2026-12-24T09:24+01:00,darts-elo-v1.3.1,R3,Michael van Gerwen,Ryan Joyce,0.7796,1,0.7,0.7576,0.7886
+2026-12-24T09:24+01:00,darts-elo-v1.3.1,R3,Max Hopp,Dave Chisnall,0.5039,1,0.7,0.4348,0.5336

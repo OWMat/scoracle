@@ -16,7 +16,6 @@ The fragments are built per page group:
 - site_figures.py: the SVG figures; site_html.py: what they all share.
 """
 
-import csv
 import json
 import shutil
 from pathlib import Path
@@ -45,15 +44,6 @@ from site_method import (
     render_validation_tables,
     write_experiment_pages,
 )
-
-
-def load_team_log(reports: Path) -> list[dict]:
-    """The forecast of my final total from every run after the team was locked."""
-    path = reports / "wc-team-forecast-log.csv"
-    if not path.exists():
-        return []
-    with path.open(encoding="utf-8", newline="") as handle:
-        return list(csv.DictReader(handle))
 
 
 def load_standings(reports: Path) -> dict[str, dict]:
@@ -109,7 +99,7 @@ def generate(reports: Path = REPORTS, site_folder: Path = SITE_FOLDER) -> int:
     }
     files |= render_validation_tables(validation)
     files |= site_how_it_went.fragments(
-        data, before, load_predictions(reports), load_standings(reports), load_team_log(reports)
+        data, before, load_predictions(reports), load_standings(reports)
     )
     files |= {f"figure-{name}.md": raw(draw(validation)) + "\n" for name, draw in FIGURES.items()}
     for name, content in files.items():

@@ -283,6 +283,7 @@ replacements: []
 # The draw, results and odds keep the first name; the rating comes from the second.
 aliases:
   David Cameron: Dave Cameron
+  Rob Owen: Robert Owen # DartsAPI has him twice; nearly all his matches are under this name
 
 # Results are not kept here: they are in results.csv in this folder, written by
 # scripts/darts/fetch_darts_results.py (Wikipedia) and scripts/darts/darts_result.py (by hand).
@@ -314,7 +315,7 @@ my_team:
 
 # The captain we chose per round, filled in as we go, e.g. {R1: Player Name, R2: Other Name}.
 # The forecast of the team total counts these captains for those rounds.
-captains: {R1: Lukas Wenig}
+captains: {R1: Lukas Wenig, R2: Jeffrey de Graaf}
 
 # What Scorito shows for my team after each round, typed over from the game: my total, my
 # place in the general ranking and the number of teams in it. Only shown on the website
@@ -323,6 +324,7 @@ captains: {R1: Lukas Wenig}
 #   R2: {points_total: 680, place: 4100, teams: 46200}
 scorito:
   R1: {points_total: 545, place: 22809, teams: 48433}
+  R2: {points_total: 810, place: 33491, teams: 48419}
 
 # Weight of bookmaker odds against the model (0 = model only, 1 = odds only).
 market_weight: 0.7
