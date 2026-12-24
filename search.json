@@ -24,7 +24,7 @@
     "href": "index.html#events",
     "title": "Scoracle",
     "section": "Events",
-    "text": "Events\nEach event is a project of its own, with its own model, validation and pages. The numbers in an event’s box belong to that event only.\n\n\nDarts Current event\n\n\nPDC World Championship 2026/27 →\n128 players, 127 matches, 11 December 2026 to 3 January 2027. Scorito’s game asks for a team of 20 players before the first match, with a fixed number from each of six categories (A for the favourites to F for the outsiders), and a captain in every round. A win by a lower-category player is worth more points.\nForecast after round 1. 64 of 127 matches played; 14 of my 20 picks are still in, with 545 Scorito points so far. Title probabilities as forecast before the first match:\n\n\n\n\nPlayer\nCat.\n\nP(title)\n\n\n\n\nLuke Humphries\nA\n\n31%\n\n\nLuke Littler\nA\n\n29%\n\n\nGerwyn Price\nA\n\n5.1%\n\n\nNathan Aspinall\nB\n\n3.4%\n\n\nKevin Doets\nB\n\n3.3%\n\n\n\n\nElo model plus bookmaker odds for 64 matches (market weight 70%) · model darts-elo-v1.3.1 · forecast before the first match\nThe rating model, tested before use\n0.615log loss on 887 matches at majors; 0.638 for a plain Elo rating0.022lower than the plain Elo rating; 95% interval 0.007 to 0.0378,029past matches forecast with only the results before them16experiments; 6 changed the forecast, 2 more in part\nForecast →BracketEloHow it wentEvaluationMethodExperiments\n\n\nPlanned for 2027, in order of their start:\n\nTennisAustralian Open · 128 players in each singles draw, hard courtJanuary\nFormula 12027 season · a prediction for every race weekend instead of one tournamentMarch to December\nTennisRoland Garros · the same draw format on clayMay to June\nTennisWimbledon · grass, the third surface of the tennis yearJune to July\nCyclingTour de France · a team of riders chosen before the start, three weeksJuly\n\n\nPrinciples",
+    "text": "Events\nEach event is a project of its own, with its own model, validation and pages. The numbers in an event’s box belong to that event only.\n\n\nDarts Current event\n\n\nPDC World Championship 2026/27 →\n128 players, 127 matches, 11 December 2026 to 3 January 2027. Scorito’s game asks for a team of 20 players before the first match, with a fixed number from each of six categories (A for the favourites to F for the outsiders), and a captain in every round. A win by a lower-category player is worth more points.\nForecast after round 2. 96 of 127 matches played; 7 of my 20 picks are still in, with 810 Scorito points so far. Title probabilities as forecast before the first match:\n\n\n\n\nPlayer\nCat.\n\nP(title)\n\n\n\n\nLuke Humphries\nA\n\n31%\n\n\nLuke Littler\nA\n\n29%\n\n\nGerwyn Price\nA\n\n5.1%\n\n\nNathan Aspinall\nB\n\n3.4%\n\n\nKevin Doets\nB\n\n3.3%\n\n\n\n\nElo model plus bookmaker odds for 64 matches (market weight 70%) · model darts-elo-v1.3.1 · forecast before the first match\nThe rating model, tested before use\n0.615log loss on 887 matches at majors; 0.638 for a plain Elo rating0.022lower than the plain Elo rating; 95% interval 0.007 to 0.0378,029past matches forecast with only the results before them16experiments; 6 changed the forecast, 2 more in part\nForecast →BracketEloHow it wentEvaluationMethodExperiments\n\n\nPlanned for 2027, in order of their start:\n\nTennisAustralian Open · 128 players in each singles draw, hard courtJanuary\nFormula 12027 season · a prediction for every race weekend instead of one tournamentMarch to December\nTennisRoland Garros · the same draw format on clayMay to June\nTennisWimbledon · grass, the third surface of the tennis yearJune to July\nCyclingTour de France · a team of riders chosen before the start, three weeksJuly\n\n\nPrinciples",
     "crumbs": [
       "← All events"
     ]
@@ -765,7 +765,7 @@
     "href": "darts-2026/evaluation.html#round-by-round",
     "title": "Evaluation",
     "section": "The World Championship, round by round",
-    "text": "The World Championship, round by round\nEvery match forecast is stored before the match. After each round the forecasts of that round are scored against the results.\nElo model plus bookmaker odds for 96 matches (market weight 70%) · model darts-elo-v1.3.1 · forecast after round 1\nRound 164 matchesfavourite won 47 of 64log loss 0.563545 pointsRound 232 matchesnot played yetRound 316 matchesnot played yetRound 48 matchesnot played yetQuarter-finals4 matchesnot played yetSemi-finals2 matchesnot played yetFinal1 matchnot played yet\n\n\n\n\nRound\nMatches\nFavourite won\nMean P(winner)\nLog loss\nCaptain\nMy points\n\n\n\n\nRound 1\n64\n47 of 64\n65%\n0.563\nLukas Wenig (won)\n545\n\n\nTotal\n64\n47 of 64\n65%\n0.563\n–\n545\n\n\n\n\nFavourite won counts the matches won by the player to whom the forecast assigned more than 50%. Mean P(winner) is the average probability assigned to the eventual winner. Points include the captain’s multiplier.\nThe World Championship is a small sample: 127 matches, of which seven in the last three rounds. With 127 instead of 887 matches, a bootstrap interval is about \\sqrt{887/127} \\approx 2.6 times as wide, roughly ±0.04 on a difference in log loss, so the tournament on its own can only reveal large differences between models (validation).",
+    "text": "The World Championship, round by round\nEvery match forecast is stored before the match. After each round the forecasts of that round are scored against the results.\nElo model plus bookmaker odds for 112 matches (market weight 70%) · model darts-elo-v1.3.1 · forecast after round 2\nRound 164 matchesfavourite won 47 of 64log loss 0.563545 pointsRound 232 matchesfavourite won 20 of 32log loss 0.652265 pointsRound 316 matchesnot played yetRound 48 matchesnot played yetQuarter-finals4 matchesnot played yetSemi-finals2 matchesnot played yetFinal1 matchnot played yet\n\n\n\n\nRound\nMatches\nFavourite won\nMean P(winner)\nLog loss\nCaptain\nMy points\n\n\n\n\nRound 1\n64\n47 of 64\n65%\n0.563\nLukas Wenig (won)\n545\n\n\nRound 2\n32\n20 of 32\n58%\n0.652\nJeffrey de Graaf (lost)\n265\n\n\nTotal\n96\n67 of 96\n63%\n0.592\n–\n810\n\n\n\n\nFavourite won counts the matches won by the player to whom the forecast assigned more than 50%. Mean P(winner) is the average probability assigned to the eventual winner. Points include the captain’s multiplier.\nThe World Championship is a small sample: 127 matches, of which seven in the last three rounds. With 127 instead of 887 matches, a bootstrap interval is about \\sqrt{887/127} \\approx 2.6 times as wide, roughly ±0.04 on a difference in log loss, so the tournament on its own can only reveal large differences between models (validation).",
     "crumbs": [
       "Results",
       "Evaluation"
@@ -815,7 +815,7 @@
     "href": "darts-2026/bracket.html",
     "title": "Bracket",
     "section": "",
-    "text": "Darts · PDC World Championship 2026/27\nEach section box holds sixteen players and opens that section’s bracket below; pointing at a player marks their path. The percentages come from the latest forecast, which includes the results and the bookmaker odds; the forecast my team was chosen on stays on the forecast page.\nElo model plus bookmaker odds for 96 matches (market weight 70%) · model darts-elo-v1.3.1 · forecast after round 1",
+    "text": "Darts · PDC World Championship 2026/27\nEach section box holds sixteen players and opens that section’s bracket below; pointing at a player marks their path. The percentages come from the latest forecast, which includes the results and the bookmaker odds; the forecast my team was chosen on stays on the forecast page.\nElo model plus bookmaker odds for 112 matches (market weight 70%) · model darts-elo-v1.3.1 · forecast after round 2",
     "crumbs": [
       "Results",
       "Bracket"
@@ -826,7 +826,7 @@
     "href": "darts-2026/bracket.html#section-1",
     "title": "Bracket",
     "section": "Section 1",
-    "text": "Section 1\nRound 1Round 2Round 3Round 4Luke Littler A96%3Christian Kist E4.1%0Maik Kuivenhoven E74%2Adam Sevada F26%3Joe Cullen D35%3Tommy Morris E65%1Scott Williams E65%3Jeffrey de Zwaan F35%0Chris Dobey C83%2Cor Dekker F17%3Ian White E80%3Kam Weng Cheng F20%0Kevin Doets B96%3Dawid Herberg F4.2%0Connor Scutt E73%3Carl Wilson F27%1Luke Littler A96%Adam Sevada F4.5%Joe Cullen D46%Scott Williams E54%Cor Dekker F50%Ian White E50%Kevin Doets B76%Connor Scutt E24%Luke Littler?96%Scott Williams?54%Ian White?50%Kevin Doets?76%Luke Littler?86%Kevin Doets?67%",
+    "text": "Section 1\nRound 1Round 2Round 3Round 4Luke Littler A96%3Christian Kist E4.1%0Maik Kuivenhoven E74%2Adam Sevada F26%3Joe Cullen D35%3Tommy Morris E65%1Scott Williams E65%3Jeffrey de Zwaan F35%0Chris Dobey C83%2Cor Dekker F17%3Ian White E80%3Kam Weng Cheng F20%0Kevin Doets B96%3Dawid Herberg F4.2%0Connor Scutt E73%3Carl Wilson F27%1Luke Littler A95%3Adam Sevada F4.5%0Joe Cullen D47%0Scott Williams E53%3Cor Dekker F49%3Ian White E51%1Kevin Doets B77%3Connor Scutt E23%1Luke Littler A93%Scott Williams E7.0%Cor Dekker F12%Kevin Doets B88%Luke Littler?93%Kevin Doets?88%",
     "crumbs": [
       "Results",
       "Bracket"
@@ -837,7 +837,7 @@
     "href": "darts-2026/bracket.html#section-2",
     "title": "Bracket",
     "section": "Section 2",
-    "text": "Section 2\nRound 1Round 2Round 3Round 4James Wade B68%0Beau Greaves E32%3Gabriel Clemens E76%3Mal Cuming F24%2Cameron Menzies D82%0Jack Drayton F18%3Jeffrey de Graaf E87%3David Fidler F13%0Nathan Aspinall B83%3Jimmy van Schie E17%1Callan Rydz E71%3Kaya Baysal F29%0Rob Cross D70%3Derek Coulson F30%0Ricardo Pietreczko E56%3Daniel Klose F44%0Beau Greaves E65%Gabriel Clemens E35%Jack Drayton F29%Jeffrey de Graaf E71%Nathan Aspinall B80%Callan Rydz E20%Rob Cross D73%Ricardo Pietreczko E27%Beau Greaves?65%Jeffrey de Graaf?71%Nathan Aspinall?80%Rob Cross?73%Beau Greaves?47%Nathan Aspinall?53%",
+    "text": "Section 2\nRound 1Round 2Round 3Round 4James Wade B68%0Beau Greaves E32%3Gabriel Clemens E76%3Mal Cuming F24%2Cameron Menzies D82%0Jack Drayton F18%3Jeffrey de Graaf E87%3David Fidler F13%0Nathan Aspinall B83%3Jimmy van Schie E17%1Callan Rydz E71%3Kaya Baysal F29%0Rob Cross D70%3Derek Coulson F30%0Ricardo Pietreczko E56%3Daniel Klose F44%0Beau Greaves E65%3Gabriel Clemens E35%2Jack Drayton F30%3★ Jeffrey de Graaf E70%2Nathan Aspinall B80%1Callan Rydz E20%3Rob Cross D73%3Ricardo Pietreczko E27%0Beau Greaves E75%Jack Drayton F25%Callan Rydz E30%Rob Cross D70%Beau Greaves?75%Rob Cross?70%",
     "crumbs": [
       "Results",
       "Bracket"
@@ -848,7 +848,7 @@
     "href": "darts-2026/bracket.html#section-3",
     "title": "Bracket",
     "section": "Section 3",
-    "text": "Section 3\nRound 1Round 2Round 3Round 4Luke Humphries A93%3Owen Bates E6.6%0Bradley Brooks E70%3Paul Krohne F30%2William O'Connor D91%3Lihao Wen F9.1%0Ritchie Edhouse E42%3Darius Labanauskas E58%1Josh Rock C77%1Adam Gawlas E23%3James Hurrell E46%2Charlie Manby E54%3Jermaine Wattimena C91%3Jesus Salate F8.6%0Ricky Evans E53%3Darryl Pilgrim E47%0Luke Humphries A88%Bradley Brooks E12%William O'Connor D67%Ritchie Edhouse E33%Adam Gawlas E31%Charlie Manby E69%Jermaine Wattimena C68%Ricky Evans E32%Luke Humphries?88%William O'Connor?67%Charlie Manby?69%Jermaine Wattimena?68%Luke Humphries?80%Jermaine Wattimena?44%",
+    "text": "Section 3\nRound 1Round 2Round 3Round 4Luke Humphries A93%3Owen Bates E6.6%0Bradley Brooks E70%3Paul Krohne F30%2William O'Connor D91%3Lihao Wen F9.1%0Ritchie Edhouse E42%3Darius Labanauskas E58%1Josh Rock C77%1Adam Gawlas E23%3James Hurrell E46%2Charlie Manby E54%3Jermaine Wattimena C91%3Jesus Salate F8.6%0Ricky Evans E53%3Darryl Pilgrim E47%0Luke Humphries A88%3Bradley Brooks E12%0William O'Connor D67%2Ritchie Edhouse E33%3Adam Gawlas E31%3Charlie Manby E69%1Jermaine Wattimena C68%3Ricky Evans E32%0Luke Humphries A94%Ritchie Edhouse E5.9%Adam Gawlas E24%Jermaine Wattimena C76%Luke Humphries?94%Jermaine Wattimena?76%",
     "crumbs": [
       "Results",
       "Bracket"
@@ -859,7 +859,7 @@
     "href": "darts-2026/bracket.html#section-4",
     "title": "Bracket",
     "section": "Section 4",
-    "text": "Section 4\nRound 1Round 2Round 3Round 4Jonny Clayton B78%2Joe Hunt E22%3Cristo Reyes E66%1Archie Self E34%3Andrew Gilding D84%3Lok Yin Lee F16%0Kim Huybrechts E84%0Haruki Muramatsu F16%3Martin Schindler C80%3Mario Vandenbogaerde E20%1Karel Sedláček E89%3David Munyua F11%0Krzysztof Ratajski C80%3Jim Long E20%0Sebastian Bialecki E84%1Christian Perez F16%3Joe Hunt E48%Archie Self E52%Andrew Gilding D72%Haruki Muramatsu F28%Martin Schindler C67%Karel Sedláček E33%Krzysztof Ratajski C84%Christian Perez F16%Archie Self?52%Andrew Gilding?72%Martin Schindler?67%Krzysztof Ratajski?84%Andrew Gilding?38%Martin Schindler?48%",
+    "text": "Section 4\nRound 1Round 2Round 3Round 4Jonny Clayton B78%2Joe Hunt E22%3Cristo Reyes E66%1Archie Self E34%3Andrew Gilding D84%3Lok Yin Lee F16%0Kim Huybrechts E84%0Haruki Muramatsu F16%3Martin Schindler C80%3Mario Vandenbogaerde E20%1Karel Sedláček E89%3David Munyua F11%0Krzysztof Ratajski C80%3Jim Long E20%0Sebastian Bialecki E84%1Christian Perez F16%3Joe Hunt E48%2Archie Self E52%3Andrew Gilding D72%3Haruki Muramatsu F28%1Martin Schindler C67%3Karel Sedláček E33%0Krzysztof Ratajski C84%3Christian Perez F16%1Archie Self E57%Andrew Gilding D43%Martin Schindler C61%Krzysztof Ratajski C39%Archie Self?57%Martin Schindler?61%",
     "crumbs": [
       "Results",
       "Bracket"
@@ -870,7 +870,7 @@
     "href": "darts-2026/bracket.html#section-5",
     "title": "Bracket",
     "section": "Section 5",
-    "text": "Section 5\nRound 1Round 2Round 3Round 4Gian van Veen A94%3Fred Krueger F6.2%0Peter Wright E30%1Henry Coates E70%3Daryl Gurney D81%3Andras Borbely F19%0Mensur Suljović E83%3Stef Kosters F17%0Danny Noppert C92%3Brayden Hall F8.1%2Justin Hood E82%3Daniel Larsson F18%1Gary Anderson B87%3Jurjen van der Velde E13%0Michael Smith E60%3Brody Klinge F40%0Gian van Veen A68%Henry Coates E32%Daryl Gurney D49%Mensur Suljović E51%Danny Noppert C58%Justin Hood E42%Gary Anderson B72%Michael Smith E28%Gian van Veen?68%Mensur Suljović?51%Danny Noppert?58%Gary Anderson?72%Gian van Veen?51%Gary Anderson?42%",
+    "text": "Section 5\nRound 1Round 2Round 3Round 4Gian van Veen A94%3Fred Krueger F6.2%0Peter Wright E30%1Henry Coates E70%3Daryl Gurney D81%3Andras Borbely F19%0Mensur Suljović E83%3Stef Kosters F17%0Danny Noppert C92%3Brayden Hall F8.1%2Justin Hood E82%3Daniel Larsson F18%1Gary Anderson B87%3Jurjen van der Velde E13%0Michael Smith E60%3Brody Klinge F40%0Gian van Veen A68%3Henry Coates E32%0Daryl Gurney D49%3Mensur Suljović E51%2Danny Noppert C58%1Justin Hood E42%3Gary Anderson B72%3Michael Smith E28%0Gian van Veen A82%Daryl Gurney D18%Justin Hood E31%Gary Anderson B69%Gian van Veen?82%Gary Anderson?69%",
     "crumbs": [
       "Results",
       "Bracket"
@@ -881,7 +881,7 @@
     "href": "darts-2026/bracket.html#section-6",
     "title": "Bracket",
     "section": "Section 6",
-    "text": "Section 6\nRound 1Round 2Round 3Round 4Ross Smith B91%3Rusty-Jake Rodriguez F9.0%1Rob Owen E67%3David Cameron F33%0Niels Zonneveld D92%3Gary Mawson F7.8%0Madars Razma E62%1Paolo Nebrida F38%3Stephen Bunting B85%3Motomu Sakai F15%0★ Lukas Wenig E90%3Vicky Pruim F10%0Dirk van Duijvenbode D93%3Rudie Van Staden F6.6%1Raymond van Barneveld E85%3Gemma Hayter F15%1Ross Smith B85%Rob Owen E15%Niels Zonneveld D86%Paolo Nebrida F14%Stephen Bunting B75%Lukas Wenig E25%Dirk van Duijvenbode D73%Raymond van Barneveld E27%Ross Smith?85%Niels Zonneveld?86%Stephen Bunting?75%Dirk van Duijvenbode?73%Ross Smith?49%Dirk van Duijvenbode?44%",
+    "text": "Section 6\nRound 1Round 2Round 3Round 4Ross Smith B91%3Rusty-Jake Rodriguez F9.0%1Rob Owen E67%3David Cameron F33%0Niels Zonneveld D92%3Gary Mawson F7.8%0Madars Razma E62%1Paolo Nebrida F38%3Stephen Bunting B85%3Motomu Sakai F15%0★ Lukas Wenig E90%3Vicky Pruim F10%0Dirk van Duijvenbode D93%3Rudie Van Staden F6.6%1Raymond van Barneveld E85%3Gemma Hayter F15%1Ross Smith B85%3Rob Owen E15%1Niels Zonneveld D86%3Paolo Nebrida F14%2Stephen Bunting B75%3Lukas Wenig E25%0Dirk van Duijvenbode D73%1Raymond van Barneveld E27%3Ross Smith B63%Niels Zonneveld D37%Stephen Bunting B79%Raymond van Barneveld E21%Ross Smith?63%Stephen Bunting?79%",
     "crumbs": [
       "Results",
       "Bracket"
@@ -892,7 +892,7 @@
     "href": "darts-2026/bracket.html#section-7",
     "title": "Bracket",
     "section": "Section 7",
-    "text": "Section 7\nRound 1Round 2Round 3Round 4Gerwyn Price A93%2Raymond Smith F7.4%3Alan Soutar E60%3Alexander Merkx E40%0Niko Springer D54%3Tom Bissell E46%2Brendan Dolan E70%2Ryuta Arihara F30%3Ryan Searle C56%3Tom Sykes D44%2Mickey Mansell E63%0Cam Crabtree F37%3Luke Woodhouse C86%3Ben Robb F14%1Richard Veenstra E73%0Man Lok Leung F27%3Raymond Smith F42%Alan Soutar E58%Niko Springer D80%Ryuta Arihara F20%Ryan Searle C74%Cam Crabtree F26%Luke Woodhouse C83%Man Lok Leung F17%Alan Soutar?58%Niko Springer?80%Ryan Searle?74%Luke Woodhouse?83%Niko Springer?55%Ryan Searle?54%",
+    "text": "Section 7\nRound 1Round 2Round 3Round 4Gerwyn Price A93%2Raymond Smith F7.4%3Alan Soutar E60%3Alexander Merkx E40%0Niko Springer D54%3Tom Bissell E46%2Brendan Dolan E70%2Ryuta Arihara F30%3Ryan Searle C56%3Tom Sykes D44%2Mickey Mansell E63%0Cam Crabtree F37%3Luke Woodhouse C86%3Ben Robb F14%1Richard Veenstra E73%0Man Lok Leung F27%3Raymond Smith F42%2Alan Soutar E58%3Niko Springer D79%3Ryuta Arihara F21%1Ryan Searle C74%1Cam Crabtree F26%3Luke Woodhouse C83%2Man Lok Leung F17%3Alan Soutar E40%Niko Springer D60%Cam Crabtree F63%Man Lok Leung F37%Niko Springer?60%Cam Crabtree?63%",
     "crumbs": [
       "Results",
       "Bracket"
@@ -903,7 +903,7 @@
     "href": "darts-2026/bracket.html#section-8",
     "title": "Bracket",
     "section": "Section 8",
-    "text": "Section 8\nRound 1Round 2Round 3Round 4Michael van Gerwen A95%3Jose Marques F4.6%0Keane Barry E80%3Fallon Sherrock F20%1Ryan Joyce D83%3Leon Weber F17%2Mike De Decker E83%2Nitin Kumar F17%3Wessel Nijman B90%3Jamai van den Herik F10%2Max Hopp E63%3Greg Ritchie F37%2Damon Heta D82%3Anton Ostlund F18%2Dave Chisnall D89%3Lisa Ashton F11%0Michael van Gerwen A79%Keane Barry E21%Ryan Joyce D86%Nitin Kumar F14%Wessel Nijman B80%Max Hopp E20%Damon Heta D69%Dave Chisnall D31%Michael van Gerwen?79%Ryan Joyce?86%Wessel Nijman?80%Damon Heta?69%Michael van Gerwen?62%Wessel Nijman?52%",
+    "text": "Section 8\nRound 1Round 2Round 3Round 4Michael van Gerwen A95%3Jose Marques F4.6%0Keane Barry E80%3Fallon Sherrock F20%1Ryan Joyce D83%3Leon Weber F17%2Mike De Decker E83%2Nitin Kumar F17%3Wessel Nijman B90%3Jamai van den Herik F10%2Max Hopp E63%3Greg Ritchie F37%2Damon Heta D82%3Anton Ostlund F18%2Dave Chisnall D89%3Lisa Ashton F11%0Michael van Gerwen A79%3Keane Barry E21%1Ryan Joyce D86%3Nitin Kumar F14%0Wessel Nijman B80%0Max Hopp E20%3Damon Heta D69%1Dave Chisnall D31%3Michael van Gerwen A78%Ryan Joyce D22%Max Hopp E50%Dave Chisnall D50%Michael van Gerwen?78%Max Hopp?50%",
     "crumbs": [
       "Results",
       "Bracket"
@@ -914,7 +914,7 @@
     "href": "darts-2026/how-it-went.html",
     "title": "How it went",
     "section": "",
-    "text": "Darts · PDC World Championship 2026/27\nThis page follows the team through the tournament. Whether the forecasts themselves were good, apart from what my team made of them, is on the evaluation page.\nElo model plus bookmaker odds for 96 matches (market weight 70%) · model darts-elo-v1.3.1 · forecast after round 1",
+    "text": "Darts · PDC World Championship 2026/27\nThis page follows the team through the tournament. Whether the forecasts themselves were good, apart from what my team made of them, is on the evaluation page.\nElo model plus bookmaker odds for 112 matches (market weight 70%) · model darts-elo-v1.3.1 · forecast after round 2",
     "crumbs": [
       "Results",
       "How it went"
@@ -925,7 +925,7 @@
     "href": "darts-2026/how-it-went.html#points-per-round",
     "title": "How it went",
     "section": "Points per round",
-    "text": "Points per round\nA win by a player in my team earns the points of that round for the player’s category; the points of the captain count three or four times. The expectation is the same sum with each win weighted by its probability (simulation and team).\n0200400600800Round 1Round 1: 445 from wins, 100 extra from the captain545Round 1: 600 expected before the tournamentRound 1: 600 expected just before the roundRound 2Round 2: 542 expected before the tournamentRound 2: 367 expected just before the roundRound 3Round 3: 456 expected before the tournamentRound 4Round 4: 425 expected before the tournamentQuarter-finalQuarter-finals: 444 expected before the tournamentSemi-finalSemi-finals: 408 expected before the tournamentFinalFinal: 387 expected before the tournamentpoints from winsextra from the captainexpected before the roundexpected before the tournamentPoints of my team per round. The dashed line is the expectation before the first match, the captain's extra included; the solid line is the expectation from the match probabilities stored just before that round, for the picks still in and the captain I chose.\n\n\n\n\nRound\nCaptain\nPicks that won\nPoints\nExpected\nTotal\nPlace\nTop\n\n\n\n\nRound 1\nLukas Wenig (won)\n14 of 20\n545\n600\n545\n22,809\n47%\n\n\nRound 2\n–\n–\n–\n367\n–\n–\n–\n\n\nRound 3\n–\n–\n–\n456\n–\n–\n–\n\n\nRound 4\n–\n–\n–\n425\n–\n–\n–\n\n\nQuarter-finals\n–\n–\n–\n444\n–\n–\n–\n\n\nSemi-finals\n–\n–\n–\n408\n–\n–\n–\n\n\nFinal\n–\n–\n–\n387\n–\n–\n–\n\n\n\nExpected: from the match probabilities stored just before the round; for a round whose matches are not known yet, the expectation before the tournament. Points are computed from the results; points table: scorito. Place and number of teams are read from Scorito after each round.",
+    "text": "Points per round\nA win by a player in my team earns the points of that round for the player’s category; the points of the captain count three or four times. The expectation is the same sum with each win weighted by its probability (simulation and team).\n0200400600800Round 1Round 1: 445 from wins, 100 extra from the captain545Round 1: 600 expected before the tournamentRound 1: 600 expected just before the roundRound 2Round 2: 265 from wins, 0 extra from the captain265Round 2: 542 expected before the tournamentRound 2: 473 expected just before the roundRound 3Round 3: 456 expected before the tournamentRound 3: 246 expected just before the roundRound 4Round 4: 425 expected before the tournamentQuarter-finalQuarter-finals: 444 expected before the tournamentSemi-finalSemi-finals: 408 expected before the tournamentFinalFinal: 387 expected before the tournamentpoints from winsextra from the captainexpected before the roundexpected before the tournamentPoints of my team per round. The dashed line is the expectation before the first match, the captain's extra included; the solid line is the expectation from the match probabilities stored just before that round, for the picks still in and the captain I chose.\n\n\n\n\nRound\nCaptain\nPicks that won\nPoints\nExpected\nTotal\nPlace\nTop\n\n\n\n\nRound 1\nLukas Wenig (won)\n14 of 20\n545\n600\n545\n22,809\n47%\n\n\nRound 2\nJeffrey de Graaf (lost)\n7 of 14\n265\n473\n810\n33,491\n69%\n\n\nRound 3\n–\n–\n–\n246\n–\n–\n–\n\n\nRound 4\n–\n–\n–\n425\n–\n–\n–\n\n\nQuarter-finals\n–\n–\n–\n444\n–\n–\n–\n\n\nSemi-finals\n–\n–\n–\n408\n–\n–\n–\n\n\nFinal\n–\n–\n–\n387\n–\n–\n–\n\n\n\nExpected: from the match probabilities stored just before the round; for a round whose matches are not known yet, the expectation before the tournament. Points are computed from the results; points table: scorito. Place and number of teams are read from Scorito after each round.",
     "crumbs": [
       "Results",
       "How it went"
@@ -936,7 +936,7 @@
     "href": "darts-2026/how-it-went.html#place-in-scoritos-ranking",
     "title": "How it went",
     "section": "Place in Scorito’s ranking",
-    "text": "Place in Scorito’s ranking\n0%15%29%44%59%Round 1Round 2Round 3Round 4Quarter-finalSemi-finalFinalAfter round 1: place 22,809 of 48,433 teamstop 47%My place in Scorito's ranking after each round, as the share of all teams at or above it: the higher the point, the better.",
+    "text": "Place in Scorito’s ranking\n0%22%43%65%86%Round 1Round 2Round 3Round 4Quarter-finalSemi-finalFinalAfter round 1: place 22,809 of 48,433 teamstop 47%After round 2: place 33,491 of 48,419 teamstop 69%My place in Scorito's ranking after each round, as the share of all teams at or above it: the higher the point, the better.",
     "crumbs": [
       "Results",
       "How it went"
@@ -947,7 +947,7 @@
     "href": "darts-2026/how-it-went.html#the-team-match-by-match",
     "title": "How it went",
     "section": "The team, match by match",
-    "text": "The team, match by match\nPlayerR1R2R3R4QFSFFPointsALuke Humphries1010ALuke Littler1010AGerwyn Pricelost0BGary Anderson1515BRoss Smith1515BNathan Aspinall1515CMartin Schindler2525CDanny Noppert2525CChris Dobeylost0DNiels Zonneveld3535DDirk van Duijvenbode3535DDamon Heta3535EKim Huybrechtslost0EJeffrey de Graaf5050EKarel Sedláček5050ELukas Wenig150150FDaniel Kloselost0FCam Crabtree7575FDerek Coulsonlost0FGreg Ritchielost0won, with the points earnedcaptain in that roundlost",
+    "text": "The team, match by match\nPlayerR1R2R3R4QFSFFPointsALuke Humphries101525ALuke Littler101525AGerwyn Pricelost0BGary Anderson152540BRoss Smith152540BNathan Aspinall15lost15CMartin Schindler253560CDanny Noppert25lost25CChris Dobeylost0DNiels Zonneveld355085DDirk van Duijvenbode35lost35DDamon Heta35lost35EKim Huybrechtslost0EJeffrey de Graaf50lost50EKarel Sedláček50lost50ELukas Wenig150lost150FDaniel Kloselost0FCam Crabtree75100175FDerek Coulsonlost0FGreg Ritchielost0won, with the points earnedcaptain in that roundlost",
     "crumbs": [
       "Results",
       "How it went"
@@ -958,18 +958,7 @@
     "href": "darts-2026/how-it-went.html#each-pick-against-its-expectation",
     "title": "How it went",
     "section": "Each pick against its expectation",
-    "text": "Each pick against its expectation\n050100150200Luke HumphriesLuke Humphries (A): 170 expected, 10 scoredLuke LittlerLuke Littler (A): 160 expected, 10 scoredGerwyn PriceGerwyn Price (A): 89 expected, 0 scoredGary AndersonGary Anderson (B): 112 expected, 15 scoredRoss SmithRoss Smith (B): 102 expected, 15 scoredNathan AspinallNathan Aspinall (B): 97 expected, 15 scoredMartin SchindlerMartin Schindler (C): 107 expected, 25 scoredDanny NoppertDanny Noppert (C): 89 expected, 25 scoredChris DobeyChris Dobey (C): 84 expected, 0 scoredNiels ZonneveldNiels Zonneveld (D): 166 expected, 35 scoredDirk van DuijvenbodeDirk van Duijvenbode (D): 151 expected, 35 scoredDamon HetaDamon Heta (D): 112 expected, 35 scoredKim HuybrechtsKim Huybrechts (E): 115 expected, 0 scoredJeffrey de GraafJeffrey de Graaf (E): 109 expected, 50 scoredKarel SedláčekKarel Sedláček (E): 101 expected, 50 scoredLukas WenigLukas Wenig (E): 92 expected, 50 scoredDaniel KloseDaniel Klose (F): 58 expected, 0 scoredCam CrabtreeCam Crabtree (F): 50 expected, 75 scoredDerek CoulsonDerek Coulson (F): 45 expected, 0 scoredGreg RitchieGreg Ritchie (F): 42 expected, 0 scoredexpected before the first matchscoredpoints from winsPoints from wins per pick, without the captain's multiplier, against the expected points before the first match. A pick far to the right of its circle did better than forecast; a circle without a bar is a pick that did not win a match.",
-    "crumbs": [
-      "Results",
-      "How it went"
-    ]
-  },
-  {
-    "objectID": "darts-2026/how-it-went.html#the-forecast-round-by-round",
-    "href": "darts-2026/how-it-went.html#the-forecast-round-by-round",
-    "title": "How it went",
-    "section": "The forecast round by round",
-    "text": "The forecast round by round\nAfter every round the forecast runs again with the results so far, and simulates only what is still to be played. The figure shows how the forecast of my final total moved, next to the points the team had scored at each stage.\nNot yet From the first forecast after the team is locked, this figure shows the forecast of the final total after every round, next to the points scored so far.",
+    "text": "Each pick against its expectation\n050100150200Luke HumphriesLuke Humphries (A): 170 expected, 25 scoredLuke LittlerLuke Littler (A): 160 expected, 25 scoredGerwyn PriceGerwyn Price (A): 89 expected, 0 scoredGary AndersonGary Anderson (B): 112 expected, 40 scoredRoss SmithRoss Smith (B): 102 expected, 40 scoredNathan AspinallNathan Aspinall (B): 97 expected, 15 scoredMartin SchindlerMartin Schindler (C): 107 expected, 60 scoredDanny NoppertDanny Noppert (C): 89 expected, 25 scoredChris DobeyChris Dobey (C): 84 expected, 0 scoredNiels ZonneveldNiels Zonneveld (D): 166 expected, 85 scoredDirk van DuijvenbodeDirk van Duijvenbode (D): 151 expected, 35 scoredDamon HetaDamon Heta (D): 112 expected, 35 scoredKim HuybrechtsKim Huybrechts (E): 115 expected, 0 scoredJeffrey de GraafJeffrey de Graaf (E): 109 expected, 50 scoredKarel SedláčekKarel Sedláček (E): 101 expected, 50 scoredLukas WenigLukas Wenig (E): 92 expected, 50 scoredDaniel KloseDaniel Klose (F): 58 expected, 0 scoredCam CrabtreeCam Crabtree (F): 50 expected, 175 scoredDerek CoulsonDerek Coulson (F): 45 expected, 0 scoredGreg RitchieGreg Ritchie (F): 42 expected, 0 scoredexpected before the first matchscoredpoints from winsPoints from wins per pick, without the captain's multiplier, against the expected points before the first match. A pick far to the right of its circle did better than forecast; a circle without a bar is a pick that did not win a match.",
     "crumbs": [
       "Results",
       "How it went"
