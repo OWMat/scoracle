@@ -130,12 +130,14 @@ def parse_match_odds(
 ) -> list[MatchOdds]:
     """Match-winner prices per fixture, for player 1 ("home") and player 2 ("away").
 
-    Fixtures without this market, or with a suspended price, are skipped; a different
-    structure raises OddsFormatError.
+    Fixtures without this market, with a suspended price, or with a price for only one of
+    the players are skipped. A different structure raises OddsFormatError, and so does a
+    response in which one-sided fixtures are all there is: then the format has changed.
     """
     if not isinstance(raw, list):
         raise OddsFormatError(f"expected a list of fixtures, got {type(raw).__name__}")
     odds = []
+    one_sided = two_sided = 0
     for item in raw:
         try:
             markets = item["bookmakerOdds"][bookmaker]["markets"]
@@ -155,8 +157,14 @@ def parse_match_odds(
             prices = [float(side["price"]) for side in sides]
         except (KeyError, TypeError, ValueError, AttributeError) as error:
             raise OddsFormatError("the match-winner market has an unexpected structure") from error
+        if len(prices) == 1:  # one side taken down for now (first seen 30 Dec 2026)
+            one_sided += 1
+            continue
         if len(prices) != 2:
             raise OddsFormatError(f"expected 2 outcomes for a match winner, got {len(prices)}")
+        two_sided += 1
         if all(side.get("active", True) for side in sides):
             odds.append(MatchOdds(item["fixtureId"], bookmaker, prices[0], prices[1]))
+    if one_sided and not two_sided:
+        raise OddsFormatError("expected 2 outcomes for a match winner, got 1 in every fixture")
     return odds

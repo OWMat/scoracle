@@ -993,3 +993,34 @@ logged_at,model,round,player_a,player_b,p_a,from_odds,market_weight,p_model,p_ma
 2026-12-24T09:42+01:00,darts-elo-v1.3.1,R3,Cam Crabtree,Man Lok Leung,0.6321,1,0.7,0.8141,0.535
 2026-12-24T09:42+01:00,darts-elo-v1.3.1,R3,Michael van Gerwen,Ryan Joyce,0.7796,1,0.7,0.7576,0.7886
 2026-12-24T09:42+01:00,darts-elo-v1.3.1,R3,Max Hopp,Dave Chisnall,0.5039,1,0.7,0.4348,0.5336
+2026-12-29T09:23+01:00,darts-elo-v1.3.1,R3,Stephen Bunting,Raymond van Barneveld,0.7916,1,0.7,0.7292,0.8149
+2026-12-29T09:23+01:00,darts-elo-v1.3.1,R3,Cam Crabtree,Man Lok Leung,0.638,1,0.7,0.8141,0.544
+2026-12-29T09:23+01:00,darts-elo-v1.3.1,R3,Michael van Gerwen,Ryan Joyce,0.7875,1,0.7,0.7576,0.7995
+2026-12-29T09:23+01:00,darts-elo-v1.3.1,R3,Max Hopp,Dave Chisnall,0.4987,1,0.7,0.4348,0.5262
+2026-12-29T09:23+01:00,darts-elo-v1.3.1,R4,Luke Littler,Cor Dekker,0.9615,1,0.7,0.9741,0.9545
+2026-12-29T09:23+01:00,darts-elo-v1.3.1,R4,Beau Greaves,Rob Cross,0.376,1,0.7,0.3941,0.3684
+2026-12-29T09:23+01:00,darts-elo-v1.3.1,R4,Luke Humphries,Jermaine Wattimena,0.8307,1,0.7,0.864,0.8146
+2026-12-29T09:23+01:00,darts-elo-v1.3.1,R4,Andrew Gilding,Martin Schindler,0.2481,1,0.7,0.139,0.3095
+2026-12-29T09:23+01:00,darts-elo-v1.3.1,R4,Daryl Gurney,Gary Anderson,0.2068,1,0.7,0.2536,0.1888
+2026-12-29T18:05+01:00,darts-elo-v1.3.1,R3,Michael van Gerwen,Ryan Joyce,0.7894,1,0.7,0.7576,0.8021
+2026-12-29T18:05+01:00,darts-elo-v1.3.1,R4,Luke Littler,Cor Dekker,0.9623,1,0.7,0.9741,0.9557
+2026-12-29T18:05+01:00,darts-elo-v1.3.1,R4,Beau Greaves,Rob Cross,0.3611,1,0.7,0.3941,0.3473
+2026-12-29T18:05+01:00,darts-elo-v1.3.1,R4,Luke Humphries,Jermaine Wattimena,0.8327,1,0.7,0.864,0.8176
+2026-12-29T18:05+01:00,darts-elo-v1.3.1,R4,Andrew Gilding,Martin Schindler,0.2465,1,0.7,0.139,0.3069
+2026-12-29T18:05+01:00,darts-elo-v1.3.1,R4,Daryl Gurney,Gary Anderson,0.2068,1,0.7,0.2536,0.1888
+2026-12-29T18:05+01:00,darts-elo-v1.3.1,R4,Ross Smith,Stephen Bunting,0.5966,0,0.7,0.5966,
+2026-12-29T18:05+01:00,darts-elo-v1.3.1,R4,Alan Soutar,Cam Crabtree,0.5664,1,0.7,0.5595,0.5693
+2026-12-30T09:06+01:00,darts-elo-v1.3.1,R4,Luke Humphries,Jermaine Wattimena,0.8309,1,0.7,0.864,0.8149
+2026-12-30T09:06+01:00,darts-elo-v1.3.1,R4,Andrew Gilding,Martin Schindler,0.2353,1,0.7,0.139,0.2886
+2026-12-30T09:06+01:00,darts-elo-v1.3.1,R4,Daryl Gurney,Gary Anderson,0.2137,1,0.7,0.2536,0.1981
+2026-12-30T09:06+01:00,darts-elo-v1.3.1,R4,Ross Smith,Stephen Bunting,0.6074,1,0.7,0.5966,0.612
+2026-12-30T09:06+01:00,darts-elo-v1.3.1,R4,Alan Soutar,Cam Crabtree,0.5964,1,0.7,0.5595,0.6119
+2026-12-30T09:06+01:00,darts-elo-v1.3.1,R4,Ryan Joyce,Dave Chisnall,0.6064,1,0.7,0.6471,0.5884
+2026-12-30T09:06+01:00,darts-elo-v1.3.1,QF,Luke Littler,Rob Cross,0.8308,1,0.7,0.8658,0.8136
+2026-12-30T09:18+01:00,darts-elo-v1.3.1,R4,Luke Humphries,Jermaine Wattimena,0.8309,1,0.7,0.864,0.8149
+2026-12-30T09:18+01:00,darts-elo-v1.3.1,R4,Andrew Gilding,Martin Schindler,0.2353,1,0.7,0.139,0.2886
+2026-12-30T09:18+01:00,darts-elo-v1.3.1,R4,Daryl Gurney,Gary Anderson,0.2137,1,0.7,0.2536,0.1981
+2026-12-30T09:18+01:00,darts-elo-v1.3.1,R4,Ross Smith,Stephen Bunting,0.6074,1,0.7,0.5966,0.612
+2026-12-30T09:18+01:00,darts-elo-v1.3.1,R4,Alan Soutar,Cam Crabtree,0.5964,1,0.7,0.5595,0.6119
+2026-12-30T09:18+01:00,darts-elo-v1.3.1,R4,Ryan Joyce,Dave Chisnall,0.6064,1,0.7,0.6471,0.5884
+2026-12-30T09:18+01:00,darts-elo-v1.3.1,QF,Luke Littler,Rob Cross,0.8308,1,0.7,0.8658,0.8136

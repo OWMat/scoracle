@@ -5,7 +5,7 @@
  "placeholder_categories": false,
  "points_table": "scorito",
  "team_locked": true,
- "priced_matches": 112,
+ "priced_matches": 121,
  "market_weight": 0.7,
  "rounds": [
   {
@@ -107,168 +107,160 @@
  "captains": {
   "R1": "Lukas Wenig",
   "R2": "Jeffrey de Graaf",
-  "R3": "Cam Crabtree"
+  "R3": "Cam Crabtree",
+  "R4": "Martin Schindler"
  },
  "team_forecast": {
   "simulations": 100000,
-  "mean_total": 2695.5,
-  "mean_base": 1551.5,
+  "mean_total": 3186.1,
+  "mean_base": 1824.6,
   "captain_bonus": {
    "R1": 100.0,
    "R2": 0.0,
-   "R3": 190.0,
-   "R4": 146.1,
-   "QF": 188.7,
-   "SF": 243.1,
-   "F": 276.1
+   "R3": 300.0,
+   "R4": 152.6,
+   "QF": 187.3,
+   "SF": 319.6,
+   "F": 301.9
   },
   "percentiles": [
-   1170.0,
-   1370.0,
-   1450.0,
-   1520.0,
-   1600.0,
-   1665.0,
-   1755.0,
-   1815.0,
-   1865.0,
-   1900.0,
-   1935.0,
-   1970.0,
-   2005.0,
-   2035.0,
-   2065.0,
-   2080.0,
-   2100.0,
-   2115.0,
-   2140.0,
-   2165.0,
-   2185.0,
-   2200.0,
-   2215.0,
-   2240.0,
-   2265.0,
-   2295.0,
+   1850.0,
+   2015.0,
+   2150.0,
+   2250.0,
    2315.0,
-   2340.0,
-   2365.0,
    2380.0,
-   2400.0,
-   2415.0,
-   2440.0,
-   2455.0,
-   2465.0,
+   2430.0,
    2480.0,
-   2500.0,
-   2500.0,
-   2515.0,
-   2530.0,
    2550.0,
-   2555.0,
+   2550.0,
+   2550.0,
    2565.0,
-   2590.0,
-   2600.0,
    2615.0,
-   2635.0,
    2650.0,
-   2660.0,
-   2690.0,
-   2705.0,
+   2650.0,
+   2680.0,
+   2700.0,
+   2700.0,
    2730.0,
-   2750.0,
-   2765.0,
-   2790.0,
-   2805.0,
-   2820.0,
-   2835.0,
+   2745.0,
+   2780.0,
+   2800.0,
    2850.0,
-   2865.0,
+   2850.0,
+   2850.0,
    2880.0,
-   2895.0,
-   2915.0,
+   2900.0,
    2930.0,
    2950.0,
-   2955.0,
+   2950.0,
+   2950.0,
+   2950.0,
    2980.0,
-   2995.0,
-   3015.0,
+   2980.0,
+   3000.0,
+   3000.0,
+   3000.0,
    3030.0,
    3050.0,
-   3065.0,
-   3090.0,
    3100.0,
-   3115.0,
-   3140.0,
-   3150.0,
-   3170.0,
-   3195.0,
-   3210.0,
-   3240.0,
-   3255.0,
-   3295.0,
-   3320.0,
-   3350.0,
-   3390.0,
-   3420.0,
-   3460.0,
-   3495.0,
-   3520.0,
-   3555.0,
+   3130.0,
+   3130.0,
+   3160.0,
+   3180.0,
+   3180.0,
+   3215.0,
+   3215.0,
+   3230.0,
+   3250.0,
+   3250.0,
+   3250.0,
+   3280.0,
+   3280.0,
+   3300.0,
+   3300.0,
+   3300.0,
+   3300.0,
+   3300.0,
+   3315.0,
+   3345.0,
+   3375.0,
+   3395.0,
+   3400.0,
+   3430.0,
+   3430.0,
+   3465.0,
+   3480.0,
+   3480.0,
+   3480.0,
+   3500.0,
+   3540.0,
+   3550.0,
+   3550.0,
+   3550.0,
+   3550.0,
+   3550.0,
+   3580.0,
    3600.0,
+   3600.0,
+   3600.0,
+   3600.0,
+   3600.0,
+   3620.0,
    3650.0,
+   3660.0,
    3700.0,
-   3740.0,
-   3790.0,
-   3875.0,
-   3985.0,
-   4155.0
+   3705.0,
+   3730.0,
+   3730.0,
+   3780.0,
+   3780.0,
+   3815.0,
+   3850.0,
+   3885.0,
+   3910.0,
+   3960.0,
+   4000.0,
+   4150.0,
+   4200.0
   ],
   "histogram": {
-   "start": 800,
+   "start": 1400,
    "width": 100,
    "counts": [
-    47,
-    340,
-    343,
-    364,
-    412,
-    840,
-    1265,
-    1345,
-    1315,
-    1313,
-    2336,
-    2674,
-    3961,
-    5074,
-    4376,
-    4592,
-    6165,
-    7534,
-    6341,
-    4789,
-    6715,
-    6069,
-    5358,
-    5644,
-    3922,
-    3097,
-    2907,
-    2680,
-    2162,
-    2092,
-    1158,
-    847,
-    561,
-    570,
-    317,
-    200,
-    156,
-    76,
-    25,
-    13,
-    3,
-    2
+    31,
+    164,
+    169,
+    334,
+    460,
+    639,
+    1007,
+    667,
+    1275,
+    1468,
+    1919,
+    4492,
+    4365,
+    4324,
+    5624,
+    7873,
+    5176,
+    5344,
+    8439,
+    8379,
+    7459,
+    8115,
+    8126,
+    5414,
+    2832,
+    2816,
+    693,
+    955,
+    1117,
+    230,
+    57,
+    22,
+    15
    ]
   }
  },
@@ -277,17 +269,17 @@
    "name": "Luke Littler",
    "category": "A",
    "world_rank": 1,
-   "elo": 2217,
+   "elo": 2226,
    "in_team": true,
    "little_data": false,
    "chances": {
     "R1": 1.0,
     "R2": 1.0,
-    "R3": 0.93,
-    "R4": 0.7595,
-    "QF": 0.6937,
-    "SF": 0.4717,
-    "F": 0.3971
+    "R3": 1.0,
+    "R4": 1.0,
+    "QF": 0.831,
+    "SF": 0.5102,
+    "F": 0.4266
    }
   },
   {
@@ -379,17 +371,17 @@
    "name": "Scott Williams",
    "category": "E",
    "world_rank": 51,
-   "elo": 1898,
+   "elo": 1893,
    "in_team": false,
    "little_data": false,
    "chances": {
     "R1": 1.0,
     "R2": 1.0,
-    "R3": 0.07,
-    "R4": 0.0248,
-    "QF": 0.0123,
-    "SF": 0.0024,
-    "F": 0.0008
+    "R3": 0.0,
+    "R4": 0.0,
+    "QF": 0.0,
+    "SF": 0.0,
+    "F": 0.0
    }
   },
   {
@@ -430,16 +422,16 @@
    "name": "Cor Dekker",
    "category": "F",
    "world_rank": 80,
-   "elo": 1779,
+   "elo": 1830,
    "in_team": false,
    "little_data": false,
    "chances": {
     "R1": 1.0,
     "R2": 1.0,
-    "R3": 0.1186,
-    "R4": 0.0064,
-    "QF": 0.0019,
-    "SF": 0.0002,
+    "R3": 1.0,
+    "R4": 0.0,
+    "QF": 0.0,
+    "SF": 0.0,
     "F": 0.0
    }
   },
@@ -481,17 +473,17 @@
    "name": "Kevin Doets",
    "category": "B",
    "world_rank": 17,
-   "elo": 2087,
+   "elo": 2044,
    "in_team": false,
    "little_data": false,
    "chances": {
     "R1": 1.0,
     "R2": 1.0,
-    "R3": 0.8814,
-    "R4": 0.2092,
-    "QF": 0.1459,
-    "SF": 0.0506,
-    "F": 0.0259
+    "R3": 0.0,
+    "R4": 0.0,
+    "QF": 0.0,
+    "SF": 0.0,
+    "F": 0.0
    }
   },
   {
@@ -566,17 +558,17 @@
    "name": "Beau Greaves",
    "category": "E",
    "world_rank": 73,
-   "elo": 1989,
+   "elo": 1968,
    "in_team": false,
    "little_data": false,
    "chances": {
     "R1": 1.0,
     "R2": 1.0,
-    "R3": 0.7514,
-    "R4": 0.3254,
-    "QF": 0.0387,
-    "SF": 0.0067,
-    "F": 0.0016
+    "R3": 1.0,
+    "R4": 0.0,
+    "QF": 0.0,
+    "SF": 0.0,
+    "F": 0.0
    }
   },
   {
@@ -634,17 +626,17 @@
    "name": "Jack Drayton",
    "category": "F",
    "world_rank": null,
-   "elo": 1574,
+   "elo": 1570,
    "in_team": false,
    "little_data": true,
    "chances": {
     "R1": 1.0,
     "R2": 1.0,
-    "R3": 0.2486,
-    "R4": 0.063,
-    "QF": 0.0038,
-    "SF": 0.0004,
-    "F": 0.0001
+    "R3": 0.0,
+    "R4": 0.0,
+    "QF": 0.0,
+    "SF": 0.0,
+    "F": 0.0
    }
   },
   {
@@ -719,17 +711,17 @@
    "name": "Callan Rydz",
    "category": "E",
    "world_rank": 42,
-   "elo": 1854,
+   "elo": 1826,
    "in_team": false,
    "little_data": false,
    "chances": {
     "R1": 1.0,
     "R2": 1.0,
-    "R3": 0.3004,
-    "R4": 0.1464,
-    "QF": 0.0141,
-    "SF": 0.002,
-    "F": 0.0005
+    "R3": 0.0,
+    "R4": 0.0,
+    "QF": 0.0,
+    "SF": 0.0,
+    "F": 0.0
    }
   },
   {
@@ -753,17 +745,17 @@
    "name": "Rob Cross",
    "category": "D",
    "world_rank": 24,
-   "elo": 1964,
+   "elo": 2016,
    "in_team": false,
    "little_data": false,
    "chances": {
     "R1": 1.0,
     "R2": 1.0,
-    "R3": 0.6996,
-    "R4": 0.4653,
-    "QF": 0.0896,
-    "SF": 0.0242,
-    "F": 0.0098
+    "R3": 1.0,
+    "R4": 1.0,
+    "QF": 0.1689,
+    "SF": 0.0491,
+    "F": 0.0251
    }
   },
   {
@@ -821,17 +813,17 @@
    "name": "Luke Humphries",
    "category": "A",
    "world_rank": 4,
-   "elo": 2245,
+   "elo": 2249,
    "in_team": true,
    "little_data": false,
    "chances": {
     "R1": 1.0,
     "R2": 1.0,
-    "R3": 0.9412,
-    "R4": 0.8279,
-    "QF": 0.6806,
-    "SF": 0.3638,
-    "F": 0.2813
+    "R3": 1.0,
+    "R4": 0.8315,
+    "QF": 0.7037,
+    "SF": 0.3785,
+    "F": 0.3103
    }
   },
   {
@@ -923,17 +915,17 @@
    "name": "Ritchie Edhouse",
    "category": "E",
    "world_rank": 58,
-   "elo": 1791,
+   "elo": 1786,
    "in_team": false,
    "little_data": false,
    "chances": {
     "R1": 1.0,
     "R2": 1.0,
-    "R3": 0.0588,
-    "R4": 0.0254,
-    "QF": 0.0082,
-    "SF": 0.001,
-    "F": 0.0003
+    "R3": 0.0,
+    "R4": 0.0,
+    "QF": 0.0,
+    "SF": 0.0,
+    "F": 0.0
    }
   },
   {
@@ -974,17 +966,17 @@
    "name": "Adam Gawlas",
    "category": "E",
    "world_rank": 98,
-   "elo": 1779,
+   "elo": 1767,
    "in_team": false,
    "little_data": false,
    "chances": {
     "R1": 1.0,
     "R2": 1.0,
-    "R3": 0.2423,
-    "R4": 0.0162,
-    "QF": 0.0041,
-    "SF": 0.0003,
-    "F": 0.0001
+    "R3": 0.0,
+    "R4": 0.0,
+    "QF": 0.0,
+    "SF": 0.0,
+    "F": 0.0
    }
   },
   {
@@ -1025,17 +1017,17 @@
    "name": "Jermaine Wattimena",
    "category": "C",
    "world_rank": 20,
-   "elo": 1940,
+   "elo": 1953,
    "in_team": false,
    "little_data": false,
    "chances": {
     "R1": 1.0,
     "R2": 1.0,
-    "R3": 0.7577,
-    "R4": 0.1305,
-    "QF": 0.0615,
-    "SF": 0.0127,
-    "F": 0.0049
+    "R3": 1.0,
+    "R4": 0.1685,
+    "QF": 0.0943,
+    "SF": 0.0212,
+    "F": 0.011
    }
   },
   {
@@ -1144,34 +1136,34 @@
    "name": "Archie Self",
    "category": "E",
    "world_rank": 151,
-   "elo": 1629,
+   "elo": 1617,
    "in_team": false,
    "little_data": true,
    "chances": {
     "R1": 1.0,
     "R2": 1.0,
-    "R3": 0.5689,
-    "R4": 0.1489,
-    "QF": 0.0217,
-    "SF": 0.0032,
-    "F": 0.0009
+    "R3": 0.0,
+    "R4": 0.0,
+    "QF": 0.0,
+    "SF": 0.0,
+    "F": 0.0
    }
   },
   {
    "name": "Andrew Gilding",
    "category": "D",
    "world_rank": 28,
-   "elo": 1814,
+   "elo": 1825,
    "in_team": false,
    "little_data": false,
    "chances": {
     "R1": 1.0,
     "R2": 1.0,
-    "R3": 0.431,
-    "R4": 0.0672,
-    "QF": 0.0048,
-    "SF": 0.0003,
-    "F": 0.0001
+    "R3": 1.0,
+    "R4": 0.2368,
+    "QF": 0.0222,
+    "SF": 0.002,
+    "F": 0.0005
    }
   },
   {
@@ -1229,17 +1221,17 @@
    "name": "Martin Schindler",
    "category": "C",
    "world_rank": 12,
-   "elo": 2055,
+   "elo": 2066,
    "in_team": true,
    "little_data": false,
    "chances": {
     "R1": 1.0,
     "R2": 1.0,
-    "R3": 0.6091,
-    "R4": 0.4901,
-    "QF": 0.1472,
-    "SF": 0.0425,
-    "F": 0.021
+    "R3": 1.0,
+    "R4": 0.7632,
+    "QF": 0.1798,
+    "SF": 0.0391,
+    "F": 0.0199
    }
   },
   {
@@ -1297,17 +1289,17 @@
    "name": "Krzysztof Ratajski",
    "category": "C",
    "world_rank": 21,
-   "elo": 1925,
+   "elo": 1910,
    "in_team": false,
    "little_data": false,
    "chances": {
     "R1": 1.0,
     "R2": 1.0,
-    "R3": 0.3909,
-    "R4": 0.2938,
-    "QF": 0.0719,
-    "SF": 0.018,
-    "F": 0.0078
+    "R3": 0.0,
+    "R4": 0.0,
+    "QF": 0.0,
+    "SF": 0.0,
+    "F": 0.0
    }
   },
   {
@@ -1365,17 +1357,17 @@
    "name": "Gian van Veen",
    "category": "A",
    "world_rank": 2,
-   "elo": 2068,
+   "elo": 2050,
    "in_team": false,
    "little_data": false,
    "chances": {
     "R1": 1.0,
     "R2": 1.0,
-    "R3": 0.8242,
-    "R4": 0.5287,
-    "QF": 0.2942,
-    "SF": 0.1806,
-    "F": 0.0476
+    "R3": 0.0,
+    "R4": 0.0,
+    "QF": 0.0,
+    "SF": 0.0,
+    "F": 0.0
    }
   },
   {
@@ -1433,17 +1425,17 @@
    "name": "Daryl Gurney",
    "category": "D",
    "world_rank": 31,
-   "elo": 1825,
+   "elo": 1849,
    "in_team": false,
    "little_data": false,
    "chances": {
     "R1": 1.0,
     "R2": 1.0,
-    "R3": 0.1758,
-    "R4": 0.0581,
-    "QF": 0.0141,
-    "SF": 0.0044,
-    "F": 0.0003
+    "R3": 1.0,
+    "R4": 0.2132,
+    "QF": 0.037,
+    "SF": 0.0184,
+    "F": 0.0012
    }
   },
   {
@@ -1535,17 +1527,17 @@
    "name": "Justin Hood",
    "category": "E",
    "world_rank": 38,
-   "elo": 1925,
+   "elo": 1901,
    "in_team": false,
    "little_data": false,
    "chances": {
     "R1": 1.0,
     "R2": 1.0,
-    "R3": 0.3093,
-    "R4": 0.095,
-    "QF": 0.0279,
-    "SF": 0.0101,
-    "F": 0.0011
+    "R3": 0.0,
+    "R4": 0.0,
+    "QF": 0.0,
+    "SF": 0.0,
+    "F": 0.0
    }
   },
   {
@@ -1569,17 +1561,17 @@
    "name": "Gary Anderson",
    "category": "B",
    "world_rank": 18,
-   "elo": 2019,
+   "elo": 2036,
    "in_team": true,
    "little_data": false,
    "chances": {
     "R1": 1.0,
     "R2": 1.0,
-    "R3": 0.6907,
-    "R4": 0.3182,
-    "QF": 0.1445,
-    "SF": 0.0759,
-    "F": 0.0143
+    "R3": 1.0,
+    "R4": 0.7868,
+    "QF": 0.3394,
+    "SF": 0.2641,
+    "F": 0.0548
    }
   },
   {
@@ -1637,17 +1629,17 @@
    "name": "Ross Smith",
    "category": "B",
    "world_rank": 7,
-   "elo": 2071,
+   "elo": 2089,
    "in_team": true,
    "little_data": false,
    "chances": {
     "R1": 1.0,
     "R2": 1.0,
-    "R3": 0.6282,
-    "R4": 0.4053,
-    "QF": 0.2346,
-    "SF": 0.1437,
-    "F": 0.0399
+    "R3": 1.0,
+    "R4": 0.609,
+    "QF": 0.3995,
+    "SF": 0.3357,
+    "F": 0.0957
    }
   },
   {
@@ -1705,17 +1697,17 @@
    "name": "Niels Zonneveld",
    "category": "D",
    "world_rank": 26,
-   "elo": 1983,
+   "elo": 1959,
    "in_team": true,
    "little_data": false,
    "chances": {
     "R1": 1.0,
     "R2": 1.0,
-    "R3": 0.3718,
-    "R4": 0.2058,
-    "QF": 0.0982,
-    "SF": 0.0504,
-    "F": 0.0098
+    "R3": 0.0,
+    "R4": 0.0,
+    "QF": 0.0,
+    "SF": 0.0,
+    "F": 0.0
    }
   },
   {
@@ -1773,17 +1765,17 @@
    "name": "Stephen Bunting",
    "category": "B",
    "world_rank": 10,
-   "elo": 1977,
+   "elo": 1997,
    "in_team": false,
    "little_data": false,
    "chances": {
     "R1": 1.0,
     "R2": 1.0,
-    "R3": 0.7936,
-    "R4": 0.3496,
-    "QF": 0.1775,
-    "SF": 0.0973,
-    "F": 0.0215
+    "R3": 1.0,
+    "R4": 0.391,
+    "QF": 0.2241,
+    "SF": 0.1742,
+    "F": 0.0378
    }
   },
   {
@@ -1875,17 +1867,17 @@
    "name": "Raymond van Barneveld",
    "category": "E",
    "world_rank": 50,
-   "elo": 1838,
+   "elo": 1819,
    "in_team": false,
    "little_data": false,
    "chances": {
     "R1": 1.0,
     "R2": 1.0,
-    "R3": 0.2064,
-    "R4": 0.0394,
-    "QF": 0.009,
-    "SF": 0.0022,
-    "F": 0.0001
+    "R3": 0.0,
+    "R4": 0.0,
+    "QF": 0.0,
+    "SF": 0.0,
+    "F": 0.0
    }
   },
   {
@@ -1943,17 +1935,17 @@
    "name": "Alan Soutar",
    "category": "E",
    "world_rank": 56,
-   "elo": 1782,
+   "elo": 1826,
    "in_team": false,
    "little_data": false,
    "chances": {
     "R1": 1.0,
     "R2": 1.0,
-    "R3": 0.4042,
-    "R4": 0.2503,
-    "QF": 0.057,
-    "SF": 0.0109,
-    "F": 0.0007
+    "R3": 1.0,
+    "R4": 0.5979,
+    "QF": 0.2611,
+    "SF": 0.0504,
+    "F": 0.0034
    }
   },
   {
@@ -1977,17 +1969,17 @@
    "name": "Niko Springer",
    "category": "D",
    "world_rank": 30,
-   "elo": 1900,
+   "elo": 1856,
    "in_team": false,
    "little_data": false,
    "chances": {
     "R1": 1.0,
     "R2": 1.0,
-    "R3": 0.5958,
-    "R4": 0.4062,
-    "QF": 0.1115,
-    "SF": 0.027,
-    "F": 0.0024
+    "R3": 0.0,
+    "R4": 0.0,
+    "QF": 0.0,
+    "SF": 0.0,
+    "F": 0.0
    }
   },
   {
@@ -2096,17 +2088,17 @@
    "name": "Cam Crabtree",
    "category": "F",
    "world_rank": 67,
-   "elo": 1861,
+   "elo": 1868,
    "in_team": true,
    "little_data": false,
    "chances": {
     "R1": 1.0,
     "R2": 1.0,
-    "R3": 0.6332,
-    "R4": 0.2319,
-    "QF": 0.0364,
-    "SF": 0.0043,
-    "F": 0.0001
+    "R3": 1.0,
+    "R4": 0.4021,
+    "QF": 0.1283,
+    "SF": 0.0143,
+    "F": 0.0005
    }
   },
   {
@@ -2164,34 +2156,34 @@
    "name": "Man Lok Leung",
    "category": "F",
    "world_rank": null,
-   "elo": 1563,
+   "elo": 1556,
    "in_team": false,
    "little_data": true,
    "chances": {
     "R1": 1.0,
     "R2": 1.0,
-    "R3": 0.3668,
-    "R4": 0.1116,
-    "QF": 0.0164,
-    "SF": 0.0019,
-    "F": 0.0001
+    "R3": 0.0,
+    "R4": 0.0,
+    "QF": 0.0,
+    "SF": 0.0,
+    "F": 0.0
    }
   },
   {
    "name": "Michael van Gerwen",
    "category": "A",
    "world_rank": 6,
-   "elo": 2063,
+   "elo": 2037,
    "in_team": false,
    "little_data": false,
    "chances": {
     "R1": 1.0,
     "R2": 1.0,
-    "R3": 0.7808,
-    "R4": 0.6747,
-    "QF": 0.5869,
-    "SF": 0.3432,
-    "F": 0.1048
+    "R3": 0.0,
+    "R4": 0.0,
+    "QF": 0.0,
+    "SF": 0.0,
+    "F": 0.0
    }
   },
   {
@@ -2249,17 +2241,17 @@
    "name": "Ryan Joyce",
    "category": "D",
    "world_rank": 27,
-   "elo": 1890,
+   "elo": 1925,
    "in_team": false,
    "little_data": false,
    "chances": {
     "R1": 1.0,
     "R2": 1.0,
-    "R3": 0.2192,
-    "R4": 0.1464,
-    "QF": 0.0984,
-    "SF": 0.031,
-    "F": 0.0041
+    "R3": 1.0,
+    "R4": 0.6068,
+    "QF": 0.3919,
+    "SF": 0.1013,
+    "F": 0.0105
    }
   },
   {
@@ -2351,17 +2343,17 @@
    "name": "Max Hopp",
    "category": "E",
    "world_rank": 63,
-   "elo": 1859,
+   "elo": 1831,
    "in_team": false,
    "little_data": false,
    "chances": {
     "R1": 1.0,
     "R2": 1.0,
-    "R3": 0.5044,
-    "R4": 0.0877,
-    "QF": 0.0448,
-    "SF": 0.0076,
-    "F": 0.0004
+    "R3": 0.0,
+    "R4": 0.0,
+    "QF": 0.0,
+    "SF": 0.0,
+    "F": 0.0
    }
   },
   {
@@ -2419,17 +2411,17 @@
    "name": "Dave Chisnall",
    "category": "D",
    "world_rank": 33,
-   "elo": 1796,
+   "elo": 1824,
    "in_team": false,
    "little_data": false,
    "chances": {
     "R1": 1.0,
     "R2": 1.0,
-    "R3": 0.4956,
-    "R4": 0.0912,
-    "QF": 0.0487,
-    "SF": 0.0094,
-    "F": 0.0006
+    "R3": 1.0,
+    "R4": 0.3932,
+    "QF": 0.2187,
+    "SF": 0.0415,
+    "F": 0.0027
    }
   },
   {
@@ -3121,6 +3113,132 @@
    "winner": "Dave Chisnall",
    "loser": "Damon Heta",
    "score": "3-1",
+   "walkover": false
+  },
+  {
+   "round": "R3",
+   "winner": "Luke Littler",
+   "loser": "Scott Williams",
+   "score": "4-2",
+   "walkover": false
+  },
+  {
+   "round": "R3",
+   "winner": "Cor Dekker",
+   "loser": "Kevin Doets",
+   "score": "4-1",
+   "walkover": false
+  },
+  {
+   "round": "R3",
+   "winner": "Beau Greaves",
+   "loser": "Jack Drayton",
+   "score": "4-2",
+   "walkover": false
+  },
+  {
+   "round": "R3",
+   "winner": "Rob Cross",
+   "loser": "Callan Rydz",
+   "score": "4-0",
+   "walkover": false
+  },
+  {
+   "round": "R3",
+   "winner": "Luke Humphries",
+   "loser": "Ritchie Edhouse",
+   "score": "4-0",
+   "walkover": false
+  },
+  {
+   "round": "R3",
+   "winner": "Jermaine Wattimena",
+   "loser": "Adam Gawlas",
+   "score": "4-2",
+   "walkover": false
+  },
+  {
+   "round": "R3",
+   "winner": "Andrew Gilding",
+   "loser": "Archie Self",
+   "score": "4-2",
+   "walkover": false
+  },
+  {
+   "round": "R3",
+   "winner": "Martin Schindler",
+   "loser": "Krzysztof Ratajski",
+   "score": "4-2",
+   "walkover": false
+  },
+  {
+   "round": "R3",
+   "winner": "Daryl Gurney",
+   "loser": "Gian van Veen",
+   "score": "4-3",
+   "walkover": false
+  },
+  {
+   "round": "R3",
+   "winner": "Gary Anderson",
+   "loser": "Justin Hood",
+   "score": "4-1",
+   "walkover": false
+  },
+  {
+   "round": "R3",
+   "winner": "Ross Smith",
+   "loser": "Niels Zonneveld",
+   "score": "4-1",
+   "walkover": false
+  },
+  {
+   "round": "R3",
+   "winner": "Alan Soutar",
+   "loser": "Niko Springer",
+   "score": "4-1",
+   "walkover": false
+  },
+  {
+   "round": "R3",
+   "winner": "Stephen Bunting",
+   "loser": "Raymond van Barneveld",
+   "score": "4-1",
+   "walkover": false
+  },
+  {
+   "round": "R3",
+   "winner": "Cam Crabtree",
+   "loser": "Man Lok Leung",
+   "score": "4-2",
+   "walkover": false
+  },
+  {
+   "round": "R3",
+   "winner": "Dave Chisnall",
+   "loser": "Max Hopp",
+   "score": "4-2",
+   "walkover": false
+  },
+  {
+   "round": "R3",
+   "winner": "Ryan Joyce",
+   "loser": "Michael van Gerwen",
+   "score": "4-2",
+   "walkover": false
+  },
+  {
+   "round": "R4",
+   "winner": "Luke Littler",
+   "loser": "Cor Dekker",
+   "score": "4-1",
+   "walkover": false
+  },
+  {
+   "round": "R4",
+   "winner": "Rob Cross",
+   "loser": "Beau Greaves",
+   "score": "4-2",
    "walkover": false
   }
  ]

@@ -187,6 +187,16 @@ def test_odds_use_home_and_away_labels_and_skip_suspended_prices() -> None:
     assert parse_match_odds([odds_item({"191": suspended})], "pinnacle") == []
 
 
+def test_a_match_with_one_price_is_skipped_and_the_others_kept() -> None:
+    def market(*prices: float) -> dict:
+        sides = {str(191 + i): {"players": {"0": {"price": p}}} for i, p in enumerate(prices)}
+        return {"191": {"outcomes": sides}}
+
+    raw = [odds_item(market(1.2)), odds_item(market(1.5, 2.5))]
+    odds = parse_match_odds(raw, "pinnacle")
+    assert [(o.odds_1, o.odds_2) for o in odds] == [(1.5, 2.5)]
+
+
 def test_a_rate_limited_request_waits_and_tries_again(monkeypatch: pytest.MonkeyPatch) -> None:
     class Response(io.BytesIO):
         def __enter__(self) -> "Response":

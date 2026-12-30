@@ -54,6 +54,27 @@ def round_names(data: dict) -> list[str]:
     return [r["name"] for r in data["rounds"]]
 
 
+def round_sizes(data: dict) -> dict[str, int]:
+    """Number of matches per round: half the players, then half of that, ..."""
+    return {rnd: len(data["players"]) // 2**n for n, rnd in enumerate(round_names(data), start=1)}
+
+
+def matches_played(data: dict, rnd: str) -> int:
+    return sum(result["round"] == rnd for result in data["results"])
+
+
+def captain_outcome(data: dict, team: list["Pick"], rnd: str) -> str | None:
+    """What the captain I chose did in a round, or None without a captain. Rounds overlap,
+    so a captain can still have to play in a round that has started."""
+    captain = data["captains"].get(rnd)
+    if not captain:
+        return None
+    state = next((p.cells[rnd].state for p in team if p.player["name"] == captain), "")
+    if state:
+        return state
+    return "did not play" if matches_played(data, rnd) >= round_sizes(data)[rnd] else "to play"
+
+
 def picks(data: dict, before: dict) -> list[Pick]:
     """My team, by category and expected points, with what each pick did in every round."""
     earlier = {p["name"]: p for p in before["players"]}
@@ -100,12 +121,22 @@ def expected_before(data: dict, before: dict) -> dict[str, tuple[float, float | 
 
 def expected_at_round(data: dict, predictions: dict) -> dict[str, float]:
     """Per round, from the match probabilities stored just before it: the expected points
-    of the picks still in, with the multiplier for the captain I chose."""
+    of the picks still in, with the multiplier for the captain I chose. A round counts once
+    all its matches are known: rounds overlap, and a part of one would look like a low
+    expectation for the whole."""
     team = {p["name"]: p for p in data["players"] if p["in_team"]}
+    known = set(predictions) | {
+        (r["round"], frozenset((r["winner"], r["loser"]))) for r in data["results"]
+    }
+    complete = {
+        rnd
+        for rnd, size in round_sizes(data).items()
+        if sum(match[0] == rnd for match in known) >= size
+    }
     expected: dict[str, float] = {}
     for (rnd, _), chances in predictions.items():
         for name, chance in chances.items():
-            if name not in team or rnd not in data["points"]:
+            if name not in team or rnd not in complete:
                 continue
             factor = data["captain_multiplier"][rnd] if data["captains"].get(rnd) == name else 1
             points = data["points"][rnd][team[name]["category"]]
@@ -163,21 +194,25 @@ def render_summary(data: dict, before: dict, standings: dict) -> str:
     total = last.get("points_total") or computed
     finished = len(data["results"]) == len(data["players"]) - 1
     numbers = [(f"{total:,.0f}", f"Scorito points{'' if finished else ' so far'}")]
-    share = top_share(last)
-    if share is not None:
+    # The newest place entered: during a round that is the one after the round before it.
+    ranked = [rnd for rnd in played if top_share(standings.get(rnd, {})) is not None]
+    if ranked:
+        standing = standings[ranked[-1]]
+        when = "" if ranked[-1] == played[-1] else f" after {ROUND_LABELS[ranked[-1]].lower()}"
         numbers.append(
             (
-                share_text(share),
-                f"place {last['place']:,} of {last['teams']:,} teams in Scorito's ranking",
+                share_text(top_share(standing)),
+                f"place {standing['place']:,} of {standing['teams']:,} teams in Scorito's "
+                f"ranking{when}",
             )
         )
     winners = sum(any(c.state == "won" for c in pick.cells.values()) for pick in team)
     numbers.append((f"{winners} of {len(team)}", "picks that won at least one match"))
-    captain_rounds = [rnd for rnd in played if data["captains"].get(rnd)]
-    captain_wins = sum(any(pick.cells[rnd].bonus for pick in team) for rnd in captain_rounds)
-    if captain_rounds:
+    outcomes = [captain_outcome(data, team, rnd) for rnd in played]
+    decided = [outcome for outcome in outcomes if outcome not in (None, "to play")]
+    if decided:
         numbers.append(
-            (f"{captain_wins} of {len(captain_rounds)}", "rounds in which my captain won")
+            (f"{decided.count('won')} of {len(decided)}", "rounds in which my captain won")
         )
     blocks = [preview_note(data), tile_row(numbers)]
     if last.get("points_total") and abs(last["points_total"] - computed) > 0.5:
@@ -301,12 +336,10 @@ def rounds_table(data: dict, before: dict, predictions: dict, standings: dict) -
             continue
         wins, bonus = round_points(team, rnd)
         total += wins + bonus
-        captain = data["captains"].get(rnd)
-        captain_text = "–"
-        if captain:
-            cell = next((p.cells[rnd] for p in team if p.player["name"] == captain), None)
-            outcome = cell.state if cell and cell.state else "did not play"
-            captain_text = f"{escape(captain)} ({outcome})"
+        outcome = captain_outcome(data, team, rnd)
+        captain_text = f"{escape(data['captains'][rnd])} ({outcome})" if outcome else "–"
+        done, size = matches_played(data, rnd), round_sizes(data)[rnd]
+        label = ROUND_LABELS[rnd] + ("" if done >= size else f" ({done} of {size} played)")
         in_round = [p for p in team if p.cells[rnd].state]
         winners = sum(p.cells[rnd].state == "won" for p in in_round)
         standing = standings.get(rnd, {})
@@ -314,7 +347,7 @@ def rounds_table(data: dict, before: dict, predictions: dict, standings: dict) -
         place = f"{standing['place']:,}" if standing.get("place") else "–"
         top = share_text(share).removeprefix("top ") if share is not None else "–"
         rows.append(
-            f'<tr><td class="name">{ROUND_LABELS[rnd]}</td><td class="name">{captain_text}</td>'
+            f'<tr><td class="name">{label}</td><td class="name">{captain_text}</td>'
             f'<td>{winners} of {len(in_round)}</td><td class="strong">{wins + bonus:g}</td>'
             f"<td>{expected:,.0f}</td><td>{total:,.0f}</td><td>{place}</td><td>{top}</td></tr>"
         )

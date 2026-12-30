@@ -253,6 +253,11 @@ def test_expected_points_just_before_a_round_use_the_stored_probabilities(data: 
     assert expected == {"SF": pytest.approx(37.0)}
 
 
+def test_a_round_with_unknown_matches_has_no_expectation_yet(data: dict) -> None:
+    one_match = {("SF", frozenset(("Ann Able", "Bob Baker"))): {"Ann Able": 0.9, "Bob Baker": 0.1}}
+    assert site_how_it_went.expected_at_round(data, one_match) == {}
+
+
 def test_summary_before_the_tournament_shows_the_expectation(data: dict) -> None:
     summary = site_how_it_went.render_summary(data, data | {"team_forecast": FORECAST}, {})
     assert "40 from wins and 20 from the captain" in summary
@@ -276,6 +281,14 @@ def test_rounds_table_fills_a_played_round_and_keeps_the_others_open(data: dict)
     assert '<td class="strong">30</td>' in table
     assert "<td>400</td><td>50%</td>" in table
     assert table.count("<td>–</td>") >= 4  # the final is not played
+
+
+def test_a_captain_still_to_play_is_not_counted_or_called_absent(data: dict) -> None:
+    # Only the other semi-final is played, and the captain is already published.
+    started = with_semi_final(data) | {"captains": {"SF": "Di Dunn"}}
+    table = site_how_it_went.rounds_table(started, data, {}, {})
+    assert "Di Dunn (to play)" in table and "(1 of 2 played)" in table
+    assert "my captain won" not in site_how_it_went.render_summary(started, data, {})
 
 
 def test_standing_figure_waits_for_a_place_to_be_entered(data: dict) -> None:
