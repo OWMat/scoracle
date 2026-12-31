@@ -815,7 +815,7 @@
     "href": "darts-2026/bracket.html",
     "title": "Bracket",
     "section": "",
-    "text": "Darts · PDC World Championship 2026/27\nEach section box holds sixteen players and opens that section’s bracket below; pointing at a player marks their path. The percentages come from the latest forecast, which includes the results and the bookmaker odds; the forecast my team was chosen on stays on the forecast page.\nElo model plus bookmaker odds for 124 matches (market weight 70%) · model darts-elo-v1.3.1 · forecast after round 4",
+    "text": "Darts · PDC World Championship 2026/27\nEach section box covers sixteen players: it shows the round 4 match that decides the section and opens the section’s bracket below. Pointing at a player marks their path. The percentages come from the latest forecast, which includes the results and the bookmaker odds; the forecast my team was chosen on stays on the forecast page.\nElo model plus bookmaker odds for 124 matches (market weight 70%) · model darts-elo-v1.3.1 · forecast after round 4",
     "crumbs": [
       "Results",
       "Bracket"
