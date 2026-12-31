@@ -5,8 +5,8 @@ toc: false
 page-layout: full
 ---
 
-Each section box holds sixteen players and opens that section's bracket below; pointing at a
-player marks their path. The percentages come from the latest forecast, which includes the
+Each section box covers sixteen players: it shows the round 4 match that decides the section
+and opens the section's bracket below. Pointing at a player marks their path. The percentages come from the latest forecast, which includes the
 results and the bookmaker odds; the forecast my team was chosen on stays on the
 [forecast page](index.qmd).
 

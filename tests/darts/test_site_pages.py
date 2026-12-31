@@ -349,3 +349,19 @@ def test_a_played_match_shows_the_forecast_that_stood_before_it(data: dict) -> N
     assert 'title="Forecast before the match">20%</span><span>2</span>' in bracket
     # Without a logged forecast the score stands alone.
     assert "Forecast before the match" not in site_forecast.render_bracket(with_semi_final(data))
+
+
+def test_a_section_box_shows_its_last_match_like_the_brackets_below(data: dict) -> None:
+    players = {p["name"]: p for p in data["players"]}
+    pair = data["players"][:2]
+
+    def card(state: dict, forecast: dict[str, float] | None = None) -> str:
+        match = site_forecast.build_rounds(state)[0][0]
+        match.forecast = forecast
+        return site_forecast.section_card(1, pair, match, state, players)
+
+    played_card = card(with_semi_final(data), {"Ann Able": 0.8, "Bob Baker": 0.2})
+    assert "80%</span><span>6</span>" in played_card
+    assert "20%</span><span>2</span>" in played_card and "Bob Baker" in played_card
+    # Both players known, not played yet: each player's chance of winning the match.
+    assert '<span class="num">80%</span>' in card(data)

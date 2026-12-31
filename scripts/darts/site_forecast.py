@@ -212,7 +212,9 @@ def build_rounds(data: dict) -> list[list[Match]]:
     return all_rounds
 
 
-def render_match(match: Match, data: dict, players: dict[str, dict]) -> str:
+def match_rows(match: Match, data: dict, players: dict[str, dict]) -> str:
+    """The two players of a match: with the forecast before it and the sets once played, or
+    with each player's chance of winning it."""
     rows = []
     # Sets for the winner and the loser; a walkover has no score.
     scores = match.score.split("-") if match.score else ["w/o", ""]
@@ -254,38 +256,47 @@ def render_match(match: Match, data: dict, players: dict[str, dict]) -> str:
             f'<span class="sc-cat">{escape(player["category"])}</span></span>'
             f'<span class="num">{num}</span></div>'
         )
-    return f'<div class="sc-match">{"".join(rows)}</div>'
+    return "".join(rows)
 
 
-def section_card(number: int, section_players: list[dict], round_name: str) -> str:
-    """One section of the draw in short: its most likely last match, the favourite of each
-    half of the section (players in draw order), each with the chance of coming out of the
-    section. Two favourites from the same half can never meet in that match, so the section's
-    second favourite overall is not shown when he shares a half with the first. Links to the
-    section's own bracket further down the page."""
+def render_match(match: Match, data: dict, players: dict[str, dict]) -> str:
+    return f'<div class="sc-match">{match_rows(match, data, players)}</div>'
 
-    def chance(player: dict) -> float:
-        return player["chances"][round_name]
 
+def favourite_rows(section_players: list[dict], round_name: str) -> str:
+    """The most likely last match of a section: the favourite of each half (players in draw
+    order), each with the chance of coming out of the section. Two favourites from the same
+    half can never meet in that match, so the section's second favourite overall is not shown
+    when he shares a half with the first."""
     half = len(section_players) // 2
-    finalists = [max(side, key=chance) for side in (section_players[:half], section_players[half:])]
-    winner = max(finalists, key=chance)
-    decided = chance(winner) >= 1
     rows = []
-    for player in [winner] if decided else finalists:
-        classes = "sc-slot" + (" pick" if player["in_team"] else "") + (" won" if decided else "")
-        number_text = "through" if decided else pct(player["chances"][round_name])
+    for side in (section_players[:half], section_players[half:]):
+        player = max(side, key=lambda p: p["chances"][round_name])
         rows.append(
-            f'<div class="{classes}" data-player="{escape(player["name"])}">'
+            f'<div class="sc-slot{" pick" if player["in_team"] else ""}" '
+            f'data-player="{escape(player["name"])}">'
             f'<span class="who">{escape(player["name"])}</span>'
-            f'<span class="num">{number_text}</span></div>'
+            f'<span class="num">{pct(player["chances"][round_name])}</span></div>'
         )
+    return "".join(rows)
+
+
+def section_card(
+    number: int, section_players: list[dict], last_match: Match, data: dict, players: dict
+) -> str:
+    """One section of the draw in short: its last match, drawn like every other match once
+    both players are known, and as the favourite of each half until then. Links to the
+    section's own bracket further down the page."""
+    if all(slot.name for slot in last_match.slots):
+        rows = match_rows(last_match, data, players)
+    else:
+        rows = favourite_rows(section_players, last_match.round)
     picks = sum(p["in_team"] for p in section_players)
     note = f" · {picks} of my picks" if picks else ""
     return (
         f'<a class="sc-match sc-section" href="#section-{number}" '
         f'title="Open section {number}"><div class="sc-section-title">Section {number}{note}'
-        f"</div>{''.join(rows)}</a>"
+        f"</div>{rows}</a>"
     )
 
 
@@ -472,10 +483,8 @@ def render_bracket(
     if n_sections:
         size = len(data["players"]) // n_sections
         cards = [
-            section_card(
-                n + 1, data["players"][n * size : (n + 1) * size], names[section_rounds - 1]
-            )
-            for n in range(n_sections)
+            section_card(n + 1, data["players"][n * size : (n + 1) * size], match, data, players)
+            for n, match in enumerate(all_rounds[section_rounds - 1])
         ]
         tabs = "".join(
             f'<button data-section="{n}" aria-pressed="{str(n == 1).lower()}">'
