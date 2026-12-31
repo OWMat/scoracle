@@ -1024,3 +1024,7 @@ logged_at,model,round,player_a,player_b,p_a,from_odds,market_weight,p_model,p_ma
 2026-12-30T09:18+01:00,darts-elo-v1.3.1,R4,Alan Soutar,Cam Crabtree,0.5964,1,0.7,0.5595,0.6119
 2026-12-30T09:18+01:00,darts-elo-v1.3.1,R4,Ryan Joyce,Dave Chisnall,0.6064,1,0.7,0.6471,0.5884
 2026-12-30T09:18+01:00,darts-elo-v1.3.1,QF,Luke Littler,Rob Cross,0.8308,1,0.7,0.8658,0.8136
+2026-12-31T09:54+01:00,darts-elo-v1.3.1,QF,Luke Littler,Rob Cross,0.8258,1,0.7,0.8658,0.806
+2026-12-31T09:54+01:00,darts-elo-v1.3.1,QF,Luke Humphries,Andrew Gilding,0.9326,1,0.7,0.9556,0.9197
+2026-12-31T09:54+01:00,darts-elo-v1.3.1,QF,Gary Anderson,Ross Smith,0.5222,1,0.7,0.4057,0.5721
+2026-12-31T09:54+01:00,darts-elo-v1.3.1,QF,Alan Soutar,Ryan Joyce,0.4567,1,0.7,0.3835,0.4888
