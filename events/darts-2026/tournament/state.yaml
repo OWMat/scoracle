@@ -315,7 +315,7 @@ my_team:
 
 # The captain we chose per round, filled in as we go, e.g. {R1: Player Name, R2: Other Name}.
 # The forecast of the team total counts these captains for those rounds.
-captains: {R1: Lukas Wenig, R2: Jeffrey de Graaf, R3: Cam Crabtree, R4: Martin Schindler, QF: Gary Anderson}
+captains: {R1: Lukas Wenig, R2: Jeffrey de Graaf, R3: Cam Crabtree, R4: Martin Schindler, QF: Gary Anderson, SF: Ross Smith}
 
 # What Scorito shows for my team after each round, typed over from the game: my total, my
 # place in the general ranking and the number of teams in it. Only shown on the website
@@ -327,6 +327,7 @@ scorito:
   R2: {points_total: 810, place: 33491, teams: 48419}
   R3: {points_total: 1430, place: 20597, teams: 48406}
   R4: {points_total: 1600, place: 24921, teams: 48405}
+  QF: {points_total: 1800, place: 25217, teams: 48399}
 
 # Weight of bookmaker odds against the model (0 = model only, 1 = odds only).
 market_weight: 0.7

@@ -280,6 +280,14 @@ def test_player_name_reads_the_named_txt_parameter() -> None:
     assert player_name("{{#invoke:DartsRankings|PDCFlag|Luke Littler|avg=1}}") == "Luke Littler"
 
 
+def test_wikipedia_finals_bracket_may_be_a_plain_template() -> None:
+    from scoracle.sources.wikipedia import parse_brackets
+
+    plain = WIKITEXT.replace("{{#invoke:bracket|8TeamBracket", "{{8TeamBracket")
+    assert plain != WIKITEXT
+    assert parse_brackets(plain) == parse_brackets(WIKITEXT)
+
+
 def test_wikipedia_bracket_gives_draw_results_and_walkovers() -> None:
     from scoracle.sources.wikipedia import PageFormatError, parse_brackets
 

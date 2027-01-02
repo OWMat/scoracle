@@ -27,7 +27,8 @@ WORLD_CHAMPIONSHIP_PAGE = "2027 PDC World Darts Championship"  # the 2026/27 edi
 # Round names per bracket size: the sections play rounds 1-4, the finals bracket the rest.
 SECTION_ROUNDS = {1: "R1", 2: "R2", 3: "R3", 4: "R4"}
 FINALS_ROUNDS = {1: "QF", 2: "SF", 3: "F"}
-BRACKET = re.compile(r"\{\{#invoke:[Bb]racket\|(\d+)TeamBracket")
+# Editors use both spellings: {{#invoke:bracket|8TeamBracket and the plain {{8TeamBracket.
+BRACKET = re.compile(r"\{\{(?:#invoke:[Bb]racket\|)?(\d+)TeamBracket")
 # Spaces and tabs only around the value: an empty score must not swallow the next line.
 FIELD = re.compile(r"^\|[ \t]*RD(\d)-(team|score)(\d+)[ \t]*=[ \t]*(.*?)[ \t]*$", re.MULTILINE)
 
